@@ -1,0 +1,121 @@
+import type { Row } from "./shared";
+
+/** GitHub OAuth app scopes. Row = [scope, severity, capabilities, title, detail, abuse] */
+export const GITHUB: Row[] = [
+  ["(no scope)", 0, ["identity.basic"], "See your public profile", "Read-only access to public information only.", ""],
+  ["read:user", 0, ["identity.basic"], "Read your profile", "Your profile details, including private ones such as your plan.", ""],
+  ["user:email", 0, ["identity.email"], "See your email addresses", "All email addresses on your GitHub account.", ""],
+  ["user:follow", 1, ["community.join"], "Follow and unfollow people as you", "Change who you follow.", ""],
+  ["user", 2, ["identity.basic", "identity.email"], "Read and change your profile", "Edit your profile, emails and who you follow.", "Adds an attacker's email address to your account."],
+  ["public_repo", 3, ["code.write"], "Push to your public repositories", "Write access to code, issues and settings of every public repository you can push to.", "Slips malicious code into open-source projects that other people install."],
+  ["repo", 4, ["code.read", "code.write"], "Full control of all your repositories", "Read and write every public and private repository you can access, including organisation repos.", "Copies private source code and saved secrets, or pushes a back door."],
+  ["repo:status", 1, ["code.read"], "See and set commit statuses", "Build-status markers on commits.", ""],
+  ["repo_deployment", 2, ["code.ci"], "Manage deployments", "Create and inspect deployment statuses.", ""],
+  ["repo:invite", 2, ["code.write"], "Accept repository invitations as you", "Join repositories on your behalf.", ""],
+  ["security_events", 2, ["code.read"], "Read and write security alerts", "Code-scanning results for your repositories.", "Shows an attacker exactly where your code is vulnerable."],
+  ["workflow", 4, ["code.ci"], "Change GitHub Actions workflows", "Edit the automation files that build and release your code.", "Workflows run with your stored secrets. A changed workflow can leak every deploy key and cloud credential."],
+  ["write:packages", 3, ["store.publish"], "Publish packages as you", "Upload packages to GitHub Packages.", "Publishes a poisoned version of a package other people depend on."],
+  ["read:packages", 1, ["code.read"], "Download your packages", "Read packages from GitHub Packages.", ""],
+  ["delete:packages", 3, ["code.admin"], "Delete your packages", "Remove packages from GitHub Packages.", "Deletes releases others depend on."],
+  ["delete_repo", 4, ["code.admin"], "Delete your repositories", "Permanently delete any repository you administer.", "Wipes your projects. Few legitimate apps ever need this."],
+  ["admin:org", 4, ["code.admin", "directory.write"], "Full control of your organisations", "Manage members, teams and settings.", "Adds an attacker as an organisation owner."],
+  ["write:org", 3, ["directory.write"], "Change organisation membership", "Manage teams and membership.", "Adds an outsider to your organisation."],
+  ["read:org", 1, ["directory.read"], "See your organisations and teams", "Read-only membership information.", ""],
+  ["admin:public_key", 4, ["code.admin"], "Manage your SSH keys", "Add and remove the keys that can push as you.", "Adds its own SSH key: permanent push access that survives removing the app."],
+  ["write:public_key", 4, ["code.admin"], "Add SSH keys to your account", "Add keys that can push as you.", "Adds its own SSH key: permanent push access that survives removing the app."],
+  ["read:public_key", 0, ["code.read"], "See your SSH keys", "List your public keys.", ""],
+  ["admin:repo_hook", 3, ["code.ci"], "Manage repository webhooks", "Create hooks that send repository events to any server.", "Streams your code activity to an outside server."],
+  ["write:repo_hook", 3, ["code.ci"], "Create repository webhooks", "Create hooks that send repository events to any server.", "Streams your code activity to an outside server."],
+  ["admin:org_hook", 3, ["code.ci"], "Manage organisation webhooks", "Hooks for every repository in an organisation.", "Streams organisation activity to an outside server."],
+  ["gist", 2, ["code.write"], "Create and edit gists as you", "Write access to your gists.", "Gists are a common place for leaked secrets."],
+  ["notifications", 2, ["code.read"], "Read your notifications", "Your notification inbox, including private repository activity.", ""],
+  ["project", 2, ["code.write"], "Manage your projects", "Read and write project boards.", ""],
+  ["read:project", 1, ["code.read"], "See your projects", "Read project boards.", ""],
+  ["codespace", 3, ["code.read", "code.write", "cloud.manage"], "Create and manage codespaces", "Start cloud development machines as you.", "Runs code on machines billed to you, with your repositories mounted."],
+  ["admin:gpg_key", 3, ["code.admin"], "Manage your signing keys", "Add and remove GPG keys.", "Adds its own key so forged commits show as 'Verified'."],
+  ["write:discussion", 1, ["chat.send"], "Post in team discussions", "Write team discussions.", ""],
+  ["read:discussion", 1, ["chat.read"], "Read team discussions", "Read team discussions.", ""],
+  ["admin:enterprise", 4, ["code.admin", "directory.write"], "Full control of your enterprise", "Manage enterprise settings, billing and runners.", "Complete control of every organisation in the enterprise."],
+  ["audit_log", 2, ["directory.read"], "Read audit logs", "Who did what in your organisations.", ""],
+  ["copilot", 1, ["code.read"], "Manage Copilot settings", "View and manage Copilot seats.", ""],
+];
+
+/** Discord OAuth2 scopes. */
+export const DISCORD: Row[] = [
+  ["identify", 0, ["identity.basic"], "See your username and avatar", "Your Discord username, avatar and banner.", ""],
+  ["email", 0, ["identity.email"], "See your email address", "The email on your Discord account.", ""],
+  ["connections", 2, ["identity.sensitive"], "See your linked accounts", "Steam, Spotify, YouTube and other accounts you connected.", "Links your identity across platforms."],
+  ["guilds", 1, ["directory.read"], "See which servers you are in", "The list of all your servers.", "Reveals your communities and interests."],
+  ["guilds.join", 3, ["community.join"], "Join servers for you", "Add you to any server the app's bot is in, without asking.", "Drops you into scam servers and makes your account look like a member."],
+  ["guilds.members.read", 1, ["directory.read"], "See your server profiles", "Your nickname and roles in each server.", ""],
+  ["gdm.join", 3, ["community.join", "chat.read"], "Join group chats for you", "Add you to group DMs.", "Pulls you into group chats used for scams."],
+  ["messages.read", 4, ["chat.read"], "Read your messages", "Read all messages through a local connection.", "Private conversations become readable."],
+  ["dm_channels.read", 3, ["chat.read"], "See your DM channels", "Who you have direct-message conversations with.", ""],
+  ["relationships.read", 2, ["contacts.read"], "See your friends list", "Everyone you are friends with.", "A target list for 'your friend sent you a gift' scams."],
+  ["rpc", 3, ["chat.read", "chat.send"], "Control your Discord app", "Control your local Discord client.", "Acts inside your running Discord app."],
+  ["rpc.notifications.read", 2, ["chat.read"], "Read your notifications", "Notifications from your Discord app.", ""],
+  ["bot", 2, ["community.admin"], "Add a bot to a server", "Places a bot in a server you manage, with the permissions listed.", "A bot with wide permissions can delete channels and ban everyone."],
+  ["applications.commands", 0, ["community.join"], "Add slash commands", "Lets the app register commands in a server.", ""],
+  ["webhook.incoming", 1, ["chat.send"], "Post to one channel", "Creates a webhook that can post in a channel you choose.", ""],
+  ["role_connections.write", 1, ["identity.basic"], "Update your linked-role details", "Update metadata used for linked roles.", ""],
+  ["activities.read", 1, ["identity.basic"], "See your activity", "What you are playing or doing.", ""],
+  ["activities.write", 1, ["identity.basic"], "Update your activity", "Change your displayed activity.", ""],
+  ["voice", 2, ["chat.read"], "Connect to voice for you", "Join voice channels on your behalf.", ""],
+];
+
+/**
+ * Slack scopes (bot `scope=` and user `user_scope=`). User scopes act as you;
+ * Bouncer raises severity by one for sensitive user-token scopes at parse time.
+ */
+export const SLACK: Row[] = [
+  ["identity.basic", 0, ["identity.basic"], "Confirm it's you", "Your Slack identity.", ""],
+  ["identity.email", 0, ["identity.email"], "See your email address", "Your Slack email.", ""],
+  ["identity.avatar", 0, ["identity.basic"], "See your profile picture", "Your avatar.", ""],
+  ["users:read", 1, ["directory.read"], "See people in the workspace", "Names and profiles of workspace members.", ""],
+  ["users:read.email", 2, ["directory.read"], "See everyone's email address", "Email addresses of all workspace members.", "A staff list for targeted phishing."],
+  ["users.profile:read", 1, ["directory.read"], "See profile details", "Profile fields of workspace members.", ""],
+  ["channels:read", 1, ["directory.read"], "See public channel names", "Basic information about public channels.", ""],
+  ["channels:history", 3, ["chat.read"], "Read messages in public channels", "Message history in public channels.", "Reads company conversations and anything pasted into them, including credentials."],
+  ["groups:history", 4, ["chat.read"], "Read messages in private channels", "Message history in private channels.", "Reads confidential discussions."],
+  ["im:history", 4, ["chat.read"], "Read direct messages", "Message history in direct messages.", "Reads private one-to-one conversations."],
+  ["mpim:history", 4, ["chat.read"], "Read group direct messages", "Message history in group DMs.", "Reads private group conversations."],
+  ["search:read", 4, ["chat.read", "files.read"], "Search everything you can see", "Search all messages and files you have access to.", "The fastest way to find passwords and keys pasted into chat."],
+  ["chat:write", 2, ["chat.send"], "Send messages", "Post messages in channels it is added to.", "Posts malicious links that appear to come from a trusted app or from you."],
+  ["chat:write.public", 2, ["chat.send"], "Post in any public channel", "Send messages to channels it has not joined.", ""],
+  ["chat:write.customize", 3, ["chat.send"], "Post under any name and picture", "Send messages with a custom username and avatar.", "Posts as 'IT Support' or as your CEO."],
+  ["files:read", 3, ["files.read"], "See files shared in Slack", "Files in channels and conversations.", "Downloads shared documents and screenshots."],
+  ["files:write", 2, ["files.write"], "Upload and change files", "Upload, edit and delete files.", ""],
+  ["reactions:read", 0, ["chat.read"], "See emoji reactions", "Reactions on messages.", ""],
+  ["reactions:write", 0, ["chat.send"], "Add emoji reactions", "React to messages.", ""],
+  ["commands", 0, ["chat.send"], "Add slash commands", "Shortcuts people can use.", ""],
+  ["incoming-webhook", 1, ["chat.send"], "Post to one channel", "Post messages to a channel you choose.", ""],
+  ["links:read", 1, ["chat.read"], "See links in messages", "URLs shared in conversations.", ""],
+  ["team:read", 0, ["directory.read"], "See workspace name", "Name, domain and icon.", ""],
+  ["usergroups:read", 1, ["directory.read"], "See user groups", "Group names and members.", ""],
+  ["channels:manage", 2, ["community.admin"], "Manage public channels", "Create, rename and archive channels.", ""],
+  ["channels:join", 1, ["community.join"], "Join public channels", "Join channels in the workspace.", ""],
+  ["canvases:read", 2, ["files.read"], "Read canvases", "Canvas documents in the workspace.", ""],
+  ["canvases:write", 2, ["files.write"], "Edit canvases", "Create and edit canvas documents.", ""],
+  ["reminders:write", 0, ["notes.write"], "Create reminders", "Add reminders for people.", ""],
+  ["dnd:read", 0, ["identity.basic"], "See Do Not Disturb status", "Who has notifications paused.", ""],
+  ["admin", 4, ["admin.security", "directory.write"], "Administer the workspace", "Workspace administration.", "Full control of the workspace and its members."],
+  ["admin.users:write", 4, ["directory.write"], "Manage workspace members", "Invite, remove and change members.", "Invites an outsider into the workspace."],
+  ["admin.conversations:write", 3, ["community.admin"], "Manage all conversations", "Start, archive and change conversations.", ""],
+  ["auditlogs:read", 2, ["directory.read"], "Read audit logs", "Events from your organisation's audit log.", ""],
+];
+
+/**
+ * Discord bot permission bits worth explaining, from the `permissions` integer
+ * on a bot invite link.
+ */
+export const DISCORD_PERMISSION_BITS: { bit: bigint; label: string; critical?: boolean }[] = [
+  { bit: 1n << 3n, label: "Administrator: every permission, bypassing all channel rules", critical: true },
+  { bit: 1n << 1n, label: "Kick members" },
+  { bit: 1n << 2n, label: "Ban members" },
+  { bit: 1n << 4n, label: "Manage (and delete) channels" },
+  { bit: 1n << 5n, label: "Manage the server" },
+  { bit: 1n << 13n, label: "Delete other people's messages" },
+  { bit: 1n << 17n, label: "Mention @everyone" },
+  { bit: 1n << 28n, label: "Manage roles" },
+  { bit: 1n << 29n, label: "Manage webhooks" },
+];
