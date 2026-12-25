@@ -189,7 +189,8 @@ export const UNKNOWN_CATEGORY: AppCategory = {
 
 function countMatches(haystack: string, needle: string): number {
   const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp(`(^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`, "g");
+  // Tolerate simple word endings: "lesson" also matches "lessons", "convert" matches "converting".
+  const re = new RegExp(`(^|[^a-z0-9])${escaped}(?:s|es|ing|ed)?(?=$|[^a-z0-9])`, "g");
   return (haystack.match(re) ?? []).length;
 }
 

@@ -1,36 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { ConsentMock } from "@/components/ConsentMock";
-import { analyze, type Report } from "@/core";
+import { analyze } from "@/core";
 import { demoHints } from "@/core/demo";
+
+/** The extension marks the page when it is active here. */
+function subscribe(onChange: () => void) {
+  const obs = new MutationObserver(onChange);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-bouncer-active"] });
+  return () => obs.disconnect();
+}
+const extensionActive = () => document.documentElement.hasAttribute("data-bouncer-active");
 
 export function DemoIdp() {
   const router = useRouter();
-  const [state, setState] = useState<{ report: Report | null; appName?: string; ready: boolean }>({
-    report: null,
-    ready: false,
-  });
-  const [extension, setExtension] = useState(false);
+  const pathname = usePathname();
+  const search = useSearchParams().toString();
+  const extension = useSyncExternalStore(subscribe, extensionActive, () => false);
 
-  useEffect(() => {
-    const href = window.location.href;
-    const hints = demoHints(href);
-    setState({ report: analyze({ url: href, ...hints }), appName: hints.appName, ready: true });
+  // The engine recognises the demo provider by its path, on any host.
+  const href = `https://demo.bouncer${pathname}${search ? `?${search}` : ""}`;
+  const hints = demoHints(href);
+  const report = analyze({ url: href, ...hints });
 
-    // The extension marks the page when it is active here.
-    const check = () => setExtension(document.documentElement.hasAttribute("data-bouncer-active"));
-    check();
-    const obs = new MutationObserver(check);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-bouncer-active"] });
-    return () => obs.disconnect();
-  }, []);
-
-  if (!state.ready) return null;
-
-  if (!state.report) {
+  if (!report) {
     return (
       <div className="panel p-8">
         <h1 className="display text-[2.4rem]">Demo identity provider</h1>
@@ -46,13 +42,17 @@ export function DemoIdp() {
   }
 
   const finish = (result: "allowed" | "denied") => router.push(`/idp/done?result=${result}`);
+  const code = /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(new URLSearchParams(search).get("code") ?? "")
+    ? new URLSearchParams(search).get("code")!
+    : undefined;
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr]">
       <div className="mx-auto w-full max-w-[30rem]">
         <ConsentMock
-          report={state.report}
-          appName={state.appName}
+          report={report}
+          appName={hints.appName}
+          code={code}
           onAllow={() => finish("allowed")}
           onCancel={() => finish("denied")}
         />
@@ -79,7 +79,7 @@ export function DemoIdp() {
                 Install it
               </Link>{" "}
               to see its panel appear here, or{" "}
-              <Link href={`/playground?url=${encodeURIComponent(typeof window === "undefined" ? "" : window.location.href)}`} className="text-hi">
+              <Link href={`/playground?url=${encodeURIComponent(href)}`} className="text-hi">
                 open this request in the link checker
               </Link>
               .

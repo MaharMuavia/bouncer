@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated extension bundle and the plain-JS model worker.
+    "extension/dist/**",
+    "public/purpose-worker.js",
   ]),
 ]);
 

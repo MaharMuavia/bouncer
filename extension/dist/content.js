@@ -1358,7 +1358,7 @@
   };
   function countMatches(haystack, needle) {
     const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re = new RegExp(`(^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`, "g");
+    const re = new RegExp(`(^|[^a-z0-9])${escaped}(?:s|es|ing|ed)?(?=$|[^a-z0-9])`, "g");
     return (haystack.match(re) ?? []).length;
   }
   function inferCategoryLexical(text) {
@@ -2410,6 +2410,7 @@
     investigation: null,
     investigating: false,
     investigateError: "",
+    initiatorHost: void 0,
     site: "http://localhost:3000"
   };
   function el(tag, attrs = {}, ...children) {
@@ -2505,6 +2506,7 @@
     const appName = hints.appName ?? appNameFromPage();
     const initiatorHost = hints.initiatorHost ?? ctx?.initiatorHost;
     const purposeText = hints.purposeText ?? hostWords(initiatorHost);
+    state.initiatorHost = initiatorHost;
     const report = analyze({
       url,
       appName,
@@ -2710,11 +2712,17 @@
       el(
         "footer",
         { class: "foot" },
-        el("a", { href: `${state.site}/playground?url=${encodeURIComponent(url)}`, target: "_blank", rel: "noopener noreferrer" }, "Full report \u2197"),
+        el("a", { href: fullReportLink(r, url), target: "_blank", rel: "noopener noreferrer" }, "Full report \u2197"),
         el("span", { class: "fog" }, "Analysed on this device")
       )
     );
     shadow.append(panel);
+  }
+  function fullReportLink(r, url) {
+    const q = new URLSearchParams({ url });
+    if (r.appName) q.set("app", r.appName);
+    if (state.initiatorHost) q.set("from", state.initiatorHost);
+    return `${state.site}/playground?${q.toString()}`;
   }
   function gateAsk(r) {
     const from = r.findings.find((f) => f.id === "device-web-lure");

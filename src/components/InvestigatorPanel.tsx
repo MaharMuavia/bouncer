@@ -122,7 +122,7 @@ export function InvestigatorPanel({
                 </span>
               )}
             </dd>
-            {f.reachable && (
+            {f.reachable && f.hasPrivacyLink !== undefined && (
               <>
                 <dt className="text-paper-fog">Privacy policy</dt>
                 <dd>

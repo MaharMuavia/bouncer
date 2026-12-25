@@ -1,6 +1,6 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
-import { generateText, Output } from "ai";
+import { generateText, Output, type LanguageModel } from "ai";
 import { z } from "zod";
 import { registrableDomain } from "@/core";
 import { freeHostingSuffix } from "@/core/destination";
@@ -190,14 +190,19 @@ async function homepage(host: string, facts: Facts): Promise<void> {
     }
     facts.reachable = true;
     const html = await readCapped(res);
+    const truncated = html.length >= 290_000;
     facts.title = clean(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1], 140);
     facts.description = clean(
       /<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]*content=["']([^"']*)["']/i.exec(html)?.[1] ??
         /<meta[^>]+content=["']([^"']*)["'][^>]*(?:name|property)=["'](?:description|og:description)["']/i.exec(html)?.[1],
       300,
     );
-    facts.hasPrivacyLink = /<a[^>]+href=["'][^"']*privacy/i.test(html);
-    facts.hasTermsLink = /<a[^>]+href=["'][^"']*(terms|tos)\b/i.test(html);
+    // Footers sit at the end of a page. If the page was cut off before its end, a
+    // missing link means "not seen", not "absent".
+    const privacy = /<a[^>]+href=["'][^"']*privacy/i.test(html);
+    const terms = /<a[^>]+href=["'][^"']*(terms|tos)\b/i.test(html);
+    facts.hasPrivacyLink = privacy ? true : truncated ? undefined : false;
+    facts.hasTermsLink = terms ? true : truncated ? undefined : false;
     if (finalUrl.hostname !== host && registrableDomain(finalUrl.hostname) !== registrableDomain(host)) {
       facts.notes.push(`The website forwards visitors to a different site: ${finalUrl.hostname}.`);
     }
@@ -214,6 +219,10 @@ export async function gatherFacts(host: string): Promise<Facts> {
   const h = host.toLowerCase();
   const domain = registrableDomain(h);
   const facts: Facts = { host: h, domain, reachable: false, notes: [] };
+  if (!/^[a-z0-9.-]+$/.test(h) || !h.includes(".") || isIP(h)) {
+    facts.notes.push("The destination is not a public website name, so there is nothing to look up.");
+    return facts;
+  }
   const shared = freeHostingSuffix(h);
   if (shared) {
     facts.sharedHosting = shared;
@@ -227,7 +236,7 @@ export function aiConfigured(): boolean {
   return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
 }
 
-export const DEFAULT_MODEL = "anthropic/claude-haiku-4.5";
+export const DEFAULT_MODEL = "anthropic/claude-haiku-5.5";
 
 const INSTRUCTIONS = `You are the investigator inside Bouncer, a tool that protects people from consent phishing: malicious apps that ask for access to a Google, Microsoft, GitHub, Discord or Slack account on the provider's genuine consent screen.
 
@@ -243,15 +252,23 @@ Rules:
 - Recommend "deny" when a high-impact permission is unjustified or identity red flags are serious, "caution" when it is plausible but unproven, "allow" only when purpose, permissions and evidence all line up.
 - Write for a non-technical reader. Short sentences. No jargon, no markdown.`;
 
-export async function investigate(input: InvestigateInput): Promise<Investigation> {
-  const facts = await gatherFacts(input.host);
+export interface InvestigateOptions {
+  /** Skip the network and use these facts (tests). */
+  facts?: Facts;
+  /** Use this model instead of the configured AI Gateway model (tests). */
+  model?: LanguageModel;
+}
+
+export async function investigate(input: InvestigateInput, opts: InvestigateOptions = {}): Promise<Investigation> {
+  const facts = opts.facts ?? (await gatherFacts(input.host));
   const evidence = { domainAgeDays: facts.domainAgeDays };
 
-  if (!aiConfigured()) {
+  if (!opts.model && !aiConfigured()) {
     return { facts, evidence, ai: null, aiNote: "No AI model is configured on this server, so only the evidence is shown." };
   }
 
-  const model = process.env.BOUNCER_MODEL || DEFAULT_MODEL;
+  const model = opts.model ?? (process.env.BOUNCER_MODEL || DEFAULT_MODEL);
+  const modelName = typeof model === "string" ? model : model.modelId;
   const prompt = `Provider: ${input.providerName}
 App name (claimed): ${input.appName ?? "not shown"}
 What it says it does (claimed): ${input.purposeText ?? "nothing stated"}
@@ -266,7 +283,7 @@ Evidence about the destination:
 - Domain registered: ${facts.registeredOn ? `${facts.registeredOn} (${facts.domainAgeDays} days ago)` : "unknown"}
 - Registrar: ${facts.registrar ?? "unknown"}
 - Website reachable: ${facts.reachable ? "yes" : "no"}${facts.finalHost && facts.finalHost !== facts.host ? ` (ends at ${facts.finalHost})` : ""}
-- Links to a privacy policy: ${facts.hasPrivacyLink === undefined ? "unknown" : facts.hasPrivacyLink ? "yes" : "no"}
+- Links to a privacy policy: ${facts.hasPrivacyLink === undefined ? "not checked (page too long or unreachable)" : facts.hasPrivacyLink ? "yes" : "no"}
 - Notes: ${facts.notes.join(" ") || "none"}
 
 <website>
@@ -282,9 +299,9 @@ description: ${facts.description ?? "(none)"}
       output: Output.object({ schema: Verdict }),
       abortSignal: AbortSignal.timeout(25_000),
     });
-    return { facts, evidence, ai: result.output, model };
+    return { facts, evidence, ai: result.output, model: modelName };
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    return { facts, evidence, ai: null, model, aiNote: `The AI model could not be reached (${msg.slice(0, 140)}).` };
+    return { facts, evidence, ai: null, model: modelName, aiNote: `The AI model could not be reached (${msg.slice(0, 140)}).` };
   }
 }

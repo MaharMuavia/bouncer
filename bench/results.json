@@ -202,8 +202,8 @@
       "id": "slack-polls-app",
       "expect": "allow",
       "full": "allow",
-      "score": 12,
-      "grade": "A",
+      "score": 16,
+      "grade": "B",
       "noPurpose": "allow",
       "severityOnly": "allow"
     },

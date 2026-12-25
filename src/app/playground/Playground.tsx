@@ -1,11 +1,12 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ReportSlip } from "@/components/ReportSlip";
 import { InvestigatorPanel, type Investigation } from "@/components/InvestigatorPanel";
 import { usePurposeModel } from "@/ai/usePurposeModel";
 import { analyze, type AppCategory } from "@/core";
+import { demoHints } from "@/core/demo";
 import { SCENARIOS, type Scenario } from "@/core/scenarios";
 
 const GROUPS: { label: string; filter: (s: Scenario) => boolean }[] = [
@@ -16,31 +17,41 @@ const GROUPS: { label: string; filter: (s: Scenario) => boolean }[] = [
 
 export function Playground() {
   const params = useSearchParams();
+  // A link handed over by the extension or the demo provider carries the request in
+  // `url` and optional `app`, `purpose` and `from` hints.
+  const handed = params.get("url");
+  const hints = handed ? demoHints(handed) : {};
   const first = SCENARIOS.find((s) => s.id === (params.get("s") ?? "pdf-converter-gmail")) ?? SCENARIOS[0];
+  const start = handed
+    ? {
+        url: handed,
+        appName: params.get("app") ?? hints.appName,
+        purposeText: params.get("purpose") ?? hints.purposeText,
+        initiatorHost: params.get("from") ?? hints.initiatorHost,
+      }
+    : first;
 
-  const [activeId, setActiveId] = useState<string | null>(first.id);
-  const [url, setUrl] = useState(params.get("url") ?? first.url);
-  const [appName, setAppName] = useState(first.appName ?? "");
-  const [purposeText, setPurposeText] = useState(first.purposeText ?? "");
-  const [initiatorHost, setInitiatorHost] = useState(first.initiatorHost ?? "");
-  const [selfInitiated, setSelfInitiated] = useState(Boolean(first.selfInitiated));
-  const [evidence, setEvidence] = useState<Scenario["evidence"]>(first.evidence);
+  const [activeId, setActiveId] = useState<string | null>(handed ? null : first.id);
+  const [url, setUrl] = useState(start.url);
+  const [appName, setAppName] = useState(start.appName ?? "");
+  const [purposeText, setPurposeText] = useState(start.purposeText ?? "");
+  const [initiatorHost, setInitiatorHost] = useState(start.initiatorHost ?? "");
+  const [selfInitiated, setSelfInitiated] = useState(handed ? false : Boolean(first.selfInitiated));
+  const [evidence, setEvidence] = useState<Scenario["evidence"]>(handed ? undefined : first.evidence);
   const [investigation, setInvestigation] = useState<Investigation | null>(null);
 
   const model = usePurposeModel();
-  const [category, setCategory] = useState<AppCategory | undefined>(undefined);
-  const purposeKey = `${appName}\n${purposeText}`;
-  const latest = useRef(purposeKey);
+  // The model's answer is stored together with the text it was computed for, so a
+  // stale answer is never applied to text the person has since changed.
+  const [modelAnswer, setModelAnswer] = useState<{ key: string; category: AppCategory | null } | null>(null);
+  const purposeKey = [appName, purposeText].filter(Boolean).join(". ").trim();
+  const category = modelAnswer?.key === purposeKey ? (modelAnswer.category ?? undefined) : undefined;
 
-  // Ask the on-device model what kind of app this claims to be.
   useEffect(() => {
-    latest.current = purposeKey;
-    setCategory(undefined);
-    const text = [appName, purposeText].filter(Boolean).join(". ").trim();
-    if (!text || model.status !== "ready") return;
+    if (!purposeKey || model.status !== "ready") return;
     let cancelled = false;
-    model.classify(text).then((c) => {
-      if (!cancelled && latest.current === purposeKey) setCategory(c ?? undefined);
+    model.classify(purposeKey).then((c) => {
+      if (!cancelled) setModelAnswer({ key: purposeKey, category: c });
     });
     return () => {
       cancelled = true;

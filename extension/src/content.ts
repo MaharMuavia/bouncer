@@ -50,6 +50,7 @@ const state = {
   investigation: null as Investigation | null,
   investigating: false,
   investigateError: "" as string,
+  initiatorHost: undefined as string | undefined,
   site: __BOUNCER_SITE__,
 };
 
@@ -178,6 +179,7 @@ async function run() {
   const appName = hints.appName ?? appNameFromPage();
   const initiatorHost = hints.initiatorHost ?? ctx?.initiatorHost;
   const purposeText = hints.purposeText ?? hostWords(initiatorHost);
+  state.initiatorHost = initiatorHost;
 
   const report = analyze({
     url,
@@ -415,12 +417,20 @@ function render(r: Report, url: string) {
     el(
       "footer",
       { class: "foot" },
-      el("a", { href: `${state.site}/playground?url=${encodeURIComponent(url)}`, target: "_blank", rel: "noopener noreferrer" }, "Full report ↗"),
+      el("a", { href: fullReportLink(r, url), target: "_blank", rel: "noopener noreferrer" }, "Full report ↗"),
       el("span", { class: "fog" }, "Analysed on this device"),
     ),
   );
 
   shadow.append(panel);
+}
+
+/** Link to the full report: the sanitised request plus the app name and the sending site. */
+function fullReportLink(r: Report, url: string): string {
+  const q = new URLSearchParams({ url });
+  if (r.appName) q.set("app", r.appName);
+  if (state.initiatorHost) q.set("from", state.initiatorHost);
+  return `${state.site}/playground?${q.toString()}`;
 }
 
 function gateAsk(r: Report): HTMLElement {

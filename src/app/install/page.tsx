@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { demoPath } from "@/core/demo";
 import { SCENARIOS } from "@/core/scenarios";
 
@@ -123,7 +122,6 @@ export default function InstallPage() {
           {demos.map((s) => (
             // A plain link on purpose: a real sign-in always starts with a full page
             // load, and that is the moment the extension looks at.
-            // eslint-disable-next-line @next/next/no-html-link-for-pages
             <a
               key={s.id}
               href={demoPath(s) ?? "/playground"}
