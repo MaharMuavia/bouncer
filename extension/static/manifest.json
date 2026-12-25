@@ -25,7 +25,7 @@
     "https://*.slack.com/oauth*",
     "http://localhost/idp/*",
     "http://127.0.0.1/idp/*",
-    "https://*.vercel.app/idp/*"
+    "https://bouncer-guard.vercel.app/idp/*"
   ],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
@@ -48,7 +48,7 @@
         "https://*.slack.com/oauth*",
         "http://localhost/idp/*",
         "http://127.0.0.1/idp/*",
-        "https://*.vercel.app/idp/*"
+        "https://bouncer-guard.vercel.app/idp/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"

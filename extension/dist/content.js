@@ -2411,7 +2411,7 @@
     investigating: false,
     investigateError: "",
     initiatorHost: void 0,
-    site: "http://localhost:3000"
+    site: "https://bouncer-guard.vercel.app"
   };
   function el(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);

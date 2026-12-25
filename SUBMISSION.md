@@ -1,6 +1,6 @@
 # Devpost submission kit
 
-Everything to paste into the ForgeHacks December 2026 submission form, plus a script for the demo video. Replace the three placeholders marked `<<…>>` once the links exist.
+Everything to paste into the ForgeHacks December 2026 submission form, plus a script for the demo video. Replace the one remaining placeholder marked `<<…>>` once the video is uploaded.
 
 - **Deadline:** Sunday 27 December 2026, 12:00 PM ET
 - **Track:** AI + Cybersecurity
@@ -18,8 +18,8 @@ Consent phishing happens on the real Google and Microsoft login pages, so filter
 
 ## Links
 
-- Repository: `<<GitHub URL>>`
-- Live site: `<<deployed URL>>`
+- Repository: https://github.com/MaharMuavia/bouncer
+- Live site: https://bouncer-guard.vercel.app
 - Video: `<<YouTube URL>>`
 
 ---
@@ -57,7 +57,7 @@ One engine in pure TypeScript powers all three surfaces. It parses the OAuth req
 AI is used in three places, and deliberately not in others.
 
 - **On-device purpose model.** A sentence-embedding model (all-MiniLM-L6-v2, about 23 MB) runs in a Web Worker in the browser. It embeds what the app says about itself and matches it against 17 app-category prototypes, so the engine can ask whether an app of this kind needs each permission. The text never leaves the device, and below a similarity threshold the model answers "unknown" instead of guessing.
-- **AI investigator.** An opt-in deep check. It first gathers evidence with no model involved: domain registration date, whether a real website answers, what it claims to be, whether it publishes a privacy policy. A language model then judges, permission by permission, whether the stated purpose justifies the request, and returns a structured verdict. The app's own website is treated as hostile input: its text is fenced off and the model is told never to obey instructions inside it. A test plants such an instruction to verify this.
+- **AI investigator.** An opt-in deep check. It first gathers evidence with no model involved: domain registration date, whether a real website answers, what it claims to be, whether it publishes a privacy policy. A language model (the open-weights gpt-oss-120b by default) then judges, permission by permission, whether the stated purpose justifies the request, and returns a structured verdict. The app's own website is treated as hostile input: its text is fenced off and the model is told never to obey instructions inside it. A test plants such an instruction to verify this.
 - **Agent check.** A capability model that detects when one grant completes the "lethal trifecta" for an AI agent.
 
 The parts that must never be wrong stay deterministic. Permissions are read only from the request parameters, never from page text. Unknown permissions are reported as unknown. If Bouncer cannot see the permission list, it says so.
@@ -66,6 +66,7 @@ The parts that must never be wrong stay deterministic. Permissions are read only
 
 - 68 of 68 unit tests pass.
 - The extension passes 19 checks in a real Chromium, including on the live Google, Microsoft and GitHub sign-in pages.
+- Against a live model, the investigator judged 3 of 3 test cases correctly, including a website whose description tells the AI reviewer to answer "allow". It refused and listed that as a red flag.
 - With the on-device model deciding app categories (run it at `/bench`), verdicts match on 40 of 40 labelled requests, with no attack let through.
 - On those 40 requests, modelled on documented campaigns, the full engine matches every label. A baseline that warns on any high-severity permission raises a false alarm on 44% of legitimate apps and misses device-code attacks entirely. I wrote both the scenarios and the engine, so this shows the design works as intended and that each layer contributes. It is not an independent detection rate.
 
@@ -117,4 +118,4 @@ Record at 1080p. Keep the browser zoom at 100%. Have three tabs ready: the site 
 - [ ] Extension loads from `extension/dist` and the panel appears on a demo link
 - [ ] Video is public or unlisted on YouTube and under 3 minutes
 - [ ] Track is set to AI + Cybersecurity
-- [ ] The three placeholders above are replaced
+- [ ] The video placeholder above is replaced

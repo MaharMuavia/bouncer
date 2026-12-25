@@ -36,7 +36,7 @@ function hostOf(origin: string | undefined): string | undefined {
 
 /** Hosts that belong to a sign-in provider (or to the demo provider). */
 const PROVIDER_HOST =
-  /(^|\.)(google\.com|microsoftonline\.com|microsoft\.com|live\.com|windows\.net|github\.com|discord\.com|slack\.com|vercel\.app)$|^(localhost|127\.0\.0\.1)$/;
+  /(^|\.)(google\.com|microsoftonline\.com|microsoft\.com|live\.com|windows\.net|github\.com|discord\.com|slack\.com)$|^(localhost|127\.0\.0\.1|bouncer-guard\.vercel\.app)$/;
 
 /**
  * Per-tab notes. Kept in memory because the hops of one sign-in arrive within

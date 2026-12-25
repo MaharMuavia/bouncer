@@ -4,7 +4,7 @@
   var statusEl = document.getElementById("status");
   var api = document.getElementById("api");
   async function init() {
-    const stored = await chrome.storage.sync.get({ apiBase: "http://localhost:3000" });
+    const stored = await chrome.storage.sync.get({ apiBase: "https://bouncer-guard.vercel.app" });
     const base = String(stored.apiBase).replace(/\/$/, "");
     api.value = base;
     document.getElementById("train").href = `${base}/train`;

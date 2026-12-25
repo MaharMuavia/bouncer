@@ -2,7 +2,7 @@
 
 **The guard for the Allow button.** Bouncer checks every app at the door: it tells you what an app could really do with your account, who actually receives the access, and whether the request looks like consent phishing or device-code phishing, in the ten seconds before you click.
 
-Built for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/), track **AI + Cybersecurity**.
+**Live site: [bouncer-guard.vercel.app](https://bouncer-guard.vercel.app)** · Built for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/), track **AI + Cybersecurity**.
 
 ![Bouncer home page](docs/screenshots/site-home.png)
 
@@ -43,7 +43,7 @@ Then it shows the **blast radius**: the concrete steps an attacker would take in
 |---|---|---|
 | **Browser extension** | Sits on the real consent and device-code pages of Google, Microsoft, GitHub, Discord and Slack | [Install](#install-the-extension) |
 | **Agent tool** | An MCP server with one tool, `check_consent_request`, so a browser agent checks before it clicks Allow for you | [Connect](#give-it-to-an-ai-agent) |
-| **Website** | A link checker, a twelve-round training game built from documented attacks, a demo identity provider, and a benchmark you can run in your browser | `pnpm dev` |
+| **Website** | A link checker, a twelve-round training game built from documented attacks, a demo identity provider, and a benchmark you can run in your browser | [Open it](https://bouncer-guard.vercel.app) |
 
 The extension on Microsoft's real device-code page, and on a consent request:
 
@@ -58,7 +58,7 @@ Bouncer is a hybrid. The parts that must never be wrong are deterministic, and A
 | Layer | What it does | Where it runs |
 |---|---|---|
 | **Purpose model** | A sentence-embedding model (all-MiniLM-L6-v2, 8-bit, about 23 MB) turns "what the app says it does" into a vector and matches it against 17 app-category prototypes. Below a similarity threshold it answers "unknown" instead of guessing. | In your browser, in a Web Worker. The text never leaves the device. |
-| **Investigator** | Opt-in due diligence. It first gathers evidence without any model: domain registration date (RDAP), whether a real website answers, what it says it is, whether it links a privacy policy. Then a language model judges, permission by permission, whether the stated purpose justifies the request, and returns a structured verdict. | Server route, via Vercel AI Gateway. |
+| **Investigator** | Opt-in due diligence. It first gathers evidence without any model: domain registration date (RDAP), whether a real website answers, what it says it is, whether it links a privacy policy. Then a language model (default: the open-weights `openai/gpt-oss-120b`) judges, permission by permission, whether the stated purpose justifies the request, and returns a structured verdict. | Server route, via Vercel AI Gateway. |
 | **Agent check** | Maps every permission to capabilities and tests whether one grant completes the "lethal trifecta" for an AI agent. | On device, deterministic. |
 
 Design decisions that matter for a security tool:
@@ -110,6 +110,7 @@ One engine, three surfaces. `src/core` has no DOM, Node or network dependencies,
 | Extension in a real Chromium, demo provider | 14 of 14 checks pass |
 | Extension on live Google, Microsoft and GitHub sign-in pages (not signed in) | 5 of 5 checks pass |
 | Agent tool over the MCP protocol | 4 of 4 checks pass |
+| Investigator against a live model (`scripts/try-investigator.mts`) | 3 of 3 cases correct, including a website that tells the reviewer to answer "allow" |
 
 ### Benchmark
 
@@ -132,7 +133,7 @@ pnpm install
 pnpm build:ext
 ```
 
-Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `extension/dist` folder. Then start the site (`pnpm dev`) and open any of the demo links on `/install`.
+Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `extension/dist` folder. A built copy is committed, so the two commands above are optional. Then open any of the demo links on the [install page](https://bouncer-guard.vercel.app/install).
 
 The extension asks the browser for access to the sign-in pages of the five providers and nothing else. It has no access to your browsing history or to any other website.
 
@@ -167,7 +168,7 @@ The link checker, the training game and the demo provider need no configuration.
 cp .env.example .env.local    # then set AI_GATEWAY_API_KEY
 ```
 
-Without a key the investigator still shows the evidence it gathered. On Vercel, the gateway authenticates automatically and no key is needed.
+Without a key the investigator still shows the evidence it gathered. On Vercel, the gateway authenticates automatically and no key is needed. The default models are ones the gateway's free tier allows.
 
 ## Commands
 
@@ -179,6 +180,7 @@ Without a key the investigator still shows the evidence it gathered. On Vercel, 
 | `pnpm build:ext` | Builds the extension into `extension/dist` |
 | `node scripts/test-extension.mjs` | Extension checks in Chromium (add `--live` for real provider pages) |
 | `node scripts/test-mcp.mjs` | Agent tool checks |
+| `npx tsx scripts/try-investigator.mts` | Investigator against a live model |
 | `pnpm mcp` | Starts the MCP server |
 
 ## Layout

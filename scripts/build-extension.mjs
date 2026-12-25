@@ -1,14 +1,14 @@
 // Builds the browser extension into extension/dist (load that folder as "unpacked").
 //
-//   pnpm build:ext
-//   BOUNCER_SITE=https://your-deployment.vercel.app pnpm build:ext
+//   pnpm build:ext                                      uses the hosted site
+//   BOUNCER_SITE=http://localhost:3000 pnpm build:ext   uses your local dev server
 //
 // BOUNCER_SITE is where "Full report" links and the optional Deep check point.
 import { build } from "esbuild";
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
-const site = (process.env.BOUNCER_SITE || "http://localhost:3000").replace(/\/$/, "");
+const site = (process.env.BOUNCER_SITE || "https://bouncer-guard.vercel.app").replace(/\/$/, "");
 const out = "extension/dist";
 
 rmSync(out, { recursive: true, force: true });

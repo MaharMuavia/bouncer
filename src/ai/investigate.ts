@@ -241,7 +241,12 @@ export function aiConfigured(): boolean {
   return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL);
 }
 
-export const DEFAULT_MODEL = "anthropic/claude-haiku-5.5";
+/**
+ * Tried in order until one answers. All three are callable on Vercel AI Gateway's
+ * free tier (checked 2026-12-25); the first is an open-weights model.
+ */
+export const DEFAULT_MODELS = ["openai/gpt-oss-120b", "google/gemini-2.5-flash-lite", "openai/gpt-5-nano"];
+export const DEFAULT_MODEL = DEFAULT_MODELS[0];
 
 const INSTRUCTIONS = `You are the investigator inside Bouncer, a tool that protects people from consent phishing: malicious apps that ask for access to a Google, Microsoft, GitHub, Discord or Slack account on the provider's genuine consent screen.
 
@@ -272,8 +277,13 @@ export async function investigate(input: InvestigateInput, opts: InvestigateOpti
     return { facts, evidence, ai: null, aiNote: "No AI model is configured on this server, so only the evidence is shown." };
   }
 
-  const model = opts.model ?? (process.env.BOUNCER_MODEL || DEFAULT_MODEL);
-  const modelName = typeof model === "string" ? model : model.modelId;
+  const candidates: LanguageModel[] = opts.model
+    ? [opts.model]
+    : process.env.BOUNCER_MODEL
+      ? [process.env.BOUNCER_MODEL]
+      : DEFAULT_MODELS;
+  const nameOf = (m: LanguageModel) => (typeof m === "string" ? m : m.modelId);
+
   const prompt = `Provider: ${input.providerName}
 App name (claimed): ${input.appName ?? "not shown"}
 What it says it does (claimed): ${input.purposeText ?? "nothing stated"}
@@ -296,17 +306,26 @@ title: ${facts.title ?? "(none)"}
 description: ${facts.description ?? "(none)"}
 </website>`;
 
-  try {
-    const result = await generateText({
-      model,
-      instructions: INSTRUCTIONS,
-      prompt,
-      output: Output.object({ schema: Verdict }),
-      abortSignal: AbortSignal.timeout(25_000),
-    });
-    return { facts, evidence, ai: result.output, model: modelName };
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    return { facts, evidence, ai: null, model: modelName, aiNote: `The AI model could not be reached (${msg.slice(0, 140)}).` };
+  let lastError = "";
+  for (const model of candidates) {
+    try {
+      const result = await generateText({
+        model,
+        instructions: INSTRUCTIONS,
+        prompt,
+        output: Output.object({ schema: Verdict }),
+        abortSignal: AbortSignal.timeout(12_000),
+      });
+      return { facts, evidence, ai: result.output, model: nameOf(model) };
+    } catch (e) {
+      lastError = e instanceof Error ? e.message : String(e);
+    }
   }
+  return {
+    facts,
+    evidence,
+    ai: null,
+    model: nameOf(candidates[0]),
+    aiNote: `The AI model could not be reached (${lastError.slice(0, 140)}).`,
+  };
 }

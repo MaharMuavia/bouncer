@@ -765,7 +765,7 @@
       return void 0;
     }
   }
-  var PROVIDER_HOST = /(^|\.)(google\.com|microsoftonline\.com|microsoft\.com|live\.com|windows\.net|github\.com|discord\.com|slack\.com|vercel\.app)$|^(localhost|127\.0\.0\.1)$/;
+  var PROVIDER_HOST = /(^|\.)(google\.com|microsoftonline\.com|microsoft\.com|live\.com|windows\.net|github\.com|discord\.com|slack\.com)$|^(localhost|127\.0\.0\.1|bouncer-guard\.vercel\.app)$/;
   var notes = /* @__PURE__ */ new Map();
   function remember(tabId, ctx) {
     notes.set(tabId, ctx);
@@ -808,7 +808,7 @@
     forget(tabId);
     void chrome.storage.session.remove(`verdict:${tabId}`);
   });
-  var DEFAULT_API = "http://localhost:3000";
+  var DEFAULT_API = "https://bouncer-guard.vercel.app";
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (sender.id !== chrome.runtime.id) return;
     const tabId = sender.tab?.id;

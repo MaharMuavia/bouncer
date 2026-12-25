@@ -18,12 +18,12 @@ const SHOTS = resolve(process.env.SHOTS || "test-results");
 const dist = resolve("extension/dist");
 mkdirSync(SHOTS, { recursive: true });
 
-const build = (shadow) =>
+const build = (shadow, site) =>
   spawnSync(process.execPath, ["scripts/build-extension.mjs"], {
-    env: { ...process.env, BOUNCER_SITE: BASE, BOUNCER_SHADOW: shadow },
+    env: { ...process.env, ...(site ? { BOUNCER_SITE: site } : {}), BOUNCER_SHADOW: shadow },
     stdio: "ignore",
   });
-build("open");
+build("open", BASE);
 
 const spec = process.env.PLAYWRIGHT_CORE ? pathToFileURL(resolve(process.env.PLAYWRIGHT_CORE, "index.js")).href : "playwright-core";
 const { chromium } = (await import(spec)).default ?? (await import(spec));
@@ -144,7 +144,7 @@ try {
 } finally {
   await ctx.close();
   rmSync(profile, { recursive: true, force: true });
-  build("closed"); // leave the shippable build in place
+  build("closed"); // leave the shippable build (closed shadow root, default site) in place
 }
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll extension checks passed");
 process.exit(failed ? 1 : 0);
