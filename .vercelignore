@@ -1,0 +1,5 @@
+# Not needed to build or serve the website.
+docs
+extension/dist
+test-results
+bench/results.json

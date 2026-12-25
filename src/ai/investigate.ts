@@ -232,8 +232,13 @@ export async function gatherFacts(host: string): Promise<Facts> {
   return facts;
 }
 
+/**
+ * A key locally; on Vercel the gateway authenticates the deployment itself, so
+ * no key is needed there. If the call fails anyway, the investigator falls back
+ * to showing the evidence it gathered.
+ */
 export function aiConfigured(): boolean {
-  return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
+  return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL);
 }
 
 export const DEFAULT_MODEL = "anthropic/claude-haiku-5.5";
