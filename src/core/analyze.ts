@@ -77,6 +77,11 @@ function grade(score: number): Grade {
 
 const VERDICTS: Record<Grade, Verdict> = { A: "allow", B: "allow", C: "caution", D: "danger", F: "block" };
 
+/** Ends a phrase with a full stop unless it already ends with punctuation. */
+function sentence(s: string): string {
+  return /[.?!]$/.test(s) ? s : s + ".";
+}
+
 function lowerFirst(s: string): string {
   return s ? s[0].toLowerCase() + s.slice(1) : s;
 }
@@ -183,6 +188,21 @@ export function analyzeRequest(req: ParsedRequest, input: Omit<AnalyzeInput, "ur
       detail:
         "They are counted as medium risk rather than guessed from their names. Read the provider's own wording for them.",
       points: Math.min(8, unknown.length * 4),
+    });
+  }
+
+  // An authorize request with no visible permission list is not "low risk": it
+  // means Bouncer is blind, and it must say so rather than wave the request through.
+  const blind = !isDevice && req.flow === "authorize" && req.scopes.length === 0;
+  if (blind) {
+    add({
+      id: "no-scopes-visible",
+      kind: "permission",
+      severity: 2,
+      title: "Bouncer could not see which permissions are requested",
+      detail:
+        "This address names the app but not what it is asking for. Read the provider's own list on the screen before deciding.",
+      points: 36,
     });
   }
 
@@ -568,7 +588,7 @@ export function analyzeRequest(req: ParsedRequest, input: Omit<AnalyzeInput, "ur
       points: Math.round(score - before),
     });
   }
-  if (!isDevice && req.flow === "authorize" && maxSeverity <= 1 && !hardIdentityFlag && !client) {
+  if (!isDevice && req.flow === "authorize" && maxSeverity <= 1 && !hardIdentityFlag && !client && !blind) {
     score = Math.min(score, 12);
   }
   score = Math.max(0, Math.min(100, Math.round(score)));
@@ -589,9 +609,11 @@ export function analyzeRequest(req: ParsedRequest, input: Omit<AnalyzeInput, "ur
       ? "Looks like a sign-in you started. Check the app name on the next screen."
       : "Stop. Only enter a code that you created yourself, seconds ago.";
   } else if (verdict === "block") {
-    headline = `Don't allow this. ${top ? top.title + "." : `It could ${lowerFirst(topPowers[0])}.`}`;
+    headline = `Don't allow this. ${top ? sentence(top.title) : `It could ${lowerFirst(topPowers[0])}.`}`;
   } else if (verdict === "danger") {
-    headline = `High risk. ${top ? top.title + "." : `It could ${lowerFirst(topPowers[0])}.`}`;
+    headline = `High risk. ${top ? sentence(top.title) : `It could ${lowerFirst(topPowers[0])}.`}`;
+  } else if (blind && verdict === "caution") {
+    headline = "Read the screen carefully. Bouncer could not see the permission list.";
   } else if (verdict === "caution") {
     headline = `Think before allowing. This app could ${lowerFirst(topPowers[0])}.`;
   } else if (g === "A") {

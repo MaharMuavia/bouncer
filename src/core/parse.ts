@@ -36,7 +36,7 @@ function match(u: URL): Match | null {
   const p = u.searchParams;
 
   const demo = DEMO_PATH.exec(path);
-  if (demo) {
+  if (demo && (demo[2] === "device" || p.has("client_id"))) {
     return {
       provider: demo[1] as ProviderId,
       flow: demo[2] === "device" ? "device" : "authorize",
@@ -219,4 +219,39 @@ export function parseOAuthUrl(input: string, depth = 0): ParsedRequest | null {
 /** Cheap pre-check used by the extension before running the full parser. */
 export function looksLikeOAuth(url: string): boolean {
   return parseOAuthUrl(url) !== null;
+}
+
+/** The only request parameters Bouncer ever stores or passes on. */
+const SAFE_PARAMS = new Set([
+  "client_id", "scope", "user_scope", "redirect_uri", "response_type", "access_type", "permissions",
+  "resource", "prompt", "user_code_present",
+  // Demo identity provider hints.
+  "app", "purpose", "from",
+]);
+
+/**
+ * Rebuilds an OAuth request address with every identifying or secret value
+ * removed (state, nonce, PKCE challenge, login hint, ID-token hint, user code).
+ * Anything Bouncer keeps in memory or hands to another page goes through here.
+ */
+export function sanitizeOAuthUrl(input: string): string | null {
+  const u = tryUrl(input.trim());
+  if (!u || !parseOAuthUrl(input)) return null;
+  const inner = !u.searchParams.has("client_id")
+    ? ["continue", "redirect_url", "return_to", "next"].map((k) => u.searchParams.get(k)).find((v) => v && /client_id=/.test(v))
+    : undefined;
+  if (inner) {
+    const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
+    if (abs) return sanitizeOAuthUrl(abs.toString());
+  }
+  const out = new URL(u.origin + u.pathname);
+  for (const [k, v] of u.searchParams) {
+    if (!SAFE_PARAMS.has(k)) continue;
+    if (k === "prompt" && v !== "admin_consent") continue;
+    out.searchParams.append(k, v);
+  }
+  // Keep the flags the engine reads, without their values.
+  if (u.searchParams.has("state")) out.searchParams.set("state", "x");
+  if (u.searchParams.has("code_challenge")) out.searchParams.set("code_challenge", "x");
+  return out.toString();
 }

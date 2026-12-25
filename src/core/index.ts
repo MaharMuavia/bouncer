@@ -1,6 +1,6 @@
 export * from "./types";
 export { analyze, analyzeRequest } from "./analyze";
-export { parseOAuthUrl, looksLikeOAuth } from "./parse";
+export { parseOAuthUrl, looksLikeOAuth, sanitizeOAuthUrl } from "./parse";
 export { lookupScope, knownScopeCount } from "./scopes";
 export { classifyDestination, registrableDomain, impersonatedBrand } from "./destination";
 export { CATEGORIES, inferCategoryLexical, categoryById, UNKNOWN_CATEGORY } from "./purpose";

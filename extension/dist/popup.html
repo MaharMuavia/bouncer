@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bouncer</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { width: 320px; background: #0c0c0a; color: #ece8da; font: 13.5px/1.5 "Segoe UI", system-ui, sans-serif; }
+      .tape { height: 8px; background: repeating-linear-gradient(-45deg, #e4ff1a 0 10px, #0c0c0a 10px 20px); }
+      main { padding: 16px 16px 14px; }
+      h1 { font: 400 30px/1 Impact, "Arial Narrow Bold", sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #e4ff1a; }
+      .k { font: 10px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: #a3a091; margin-top: 14px; }
+      #status { margin-top: 6px; padding: 10px 12px; background: #15150f; border: 1px solid #2c2c22; }
+      #status b { font: 400 22px/1 Impact, sans-serif; margin-right: 8px; }
+      label { display: block; margin-top: 6px; }
+      input { width: 100%; margin-top: 4px; padding: 7px 8px; background: #15150f; border: 1px solid #2c2c22; color: #ece8da; font: 12px ui-monospace, Consolas, monospace; }
+      input:focus { outline: none; border-color: #e4ff1a; }
+      p.note { margin-top: 6px; font-size: 12px; color: #a3a091; }
+      a { color: #e4ff1a; }
+      footer { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="tape"></div>
+    <main>
+      <h1>Bouncer</h1>
+      <p class="k">This tab</p>
+      <div id="status">Not a sign-in or permission page.</div>
+      <p class="k">Deep check service</p>
+      <label>
+        <input id="api" type="url" spellcheck="false" />
+      </label>
+      <p class="note">Used only when you press “Investigate”. It receives the destination address, the app's name and the permission list.</p>
+      <footer>
+        <a id="train" target="_blank" rel="noopener">Take the door test</a>
+        <a id="check" target="_blank" rel="noopener">Check a link</a>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

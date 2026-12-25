@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyze, parseOAuthUrl, lookupScope, registrableDomain, impersonatedBrand, inferCategoryLexical } from "../src/core";
+import { analyze, parseOAuthUrl, sanitizeOAuthUrl, lookupScope, registrableDomain, impersonatedBrand, inferCategoryLexical } from "../src/core";
 import { SCENARIOS, type Expect } from "../src/core/scenarios";
 import type { Verdict } from "../src/core";
 
@@ -187,6 +187,23 @@ describe("analysis details", () => {
     const dev = analyze({ url: "https://microsoft.com/devicelogin" })!;
     expect(dev.blast[0].id).toBe("device-code-takeover");
     expect(dev.verdict).not.toBe("allow");
+  });
+
+  it("refuses to call a request low risk when it cannot see the permission list", () => {
+    const r = analyze({ url: "https://accounts.google.com/signin/oauth/consent?client_id=abc.apps.googleusercontent.com&authuser=0" })!;
+    expect(r.scopes).toHaveLength(0);
+    expect(r.verdict).toBe("caution");
+    expect(r.findings.some((f) => f.id === "no-scopes-visible")).toBe(true);
+  });
+
+  it("strips identifying values when sanitising a request address", () => {
+    const clean = sanitizeOAuthUrl(
+      "https://accounts.google.com/o/oauth2/v2/auth?client_id=abc&redirect_uri=https%3A%2F%2Fa.example%2Fcb&scope=email&state=SECRET&login_hint=me%40example.com&nonce=N&code_challenge=CH",
+    )!;
+    expect(clean).not.toMatch(/SECRET|me%40example|nonce|CH\b/);
+    expect(parseOAuthUrl(clean)!.scopes).toEqual(["email"]);
+    expect(parseOAuthUrl(clean)!.hasState).toBe(true);
+    expect(sanitizeOAuthUrl("https://example.com/")).toBeNull();
   });
 
   it("keeps identity-only sign-ins quiet even on free hosting", () => {

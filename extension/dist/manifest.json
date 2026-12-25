@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Bouncer — the guard for the Allow button",
+  "short_name": "Bouncer",
+  "version": "0.1.0",
+  "description": "Checks every app at the door. Explains what an app could really do before you click Allow, and stops device-code phishing.",
+  "icons": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "action": { "default_title": "Bouncer", "default_popup": "popup.html" },
+  "permissions": ["storage", "webRequest"],
+  "host_permissions": [
+    "https://accounts.google.com/*",
+    "https://www.google.com/device*",
+    "https://login.microsoftonline.com/*",
+    "https://login.microsoft.com/*",
+    "https://login.live.com/*",
+    "https://www.microsoft.com/devicelogin*",
+    "https://microsoft.com/devicelogin*",
+    "https://www.microsoft.com/link*",
+    "https://github.com/login*",
+    "https://discord.com/oauth2/*",
+    "https://discord.com/api/oauth2/*",
+    "https://discord.com/activate*",
+    "https://slack.com/oauth/*",
+    "https://slack.com/openid/*",
+    "https://*.slack.com/oauth*",
+    "http://localhost/idp/*",
+    "http://127.0.0.1/idp/*",
+    "https://*.vercel.app/idp/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://accounts.google.com/*",
+        "https://www.google.com/device*",
+        "https://login.microsoftonline.com/*",
+        "https://login.microsoft.com/*",
+        "https://login.live.com/*",
+        "https://www.microsoft.com/devicelogin*",
+        "https://microsoft.com/devicelogin*",
+        "https://www.microsoft.com/link*",
+        "https://github.com/login*",
+        "https://discord.com/oauth2/*",
+        "https://discord.com/api/oauth2/*",
+        "https://discord.com/activate*",
+        "https://slack.com/oauth/*",
+        "https://slack.com/openid/*",
+        "https://*.slack.com/oauth*",
+        "http://localhost/idp/*",
+        "http://127.0.0.1/idp/*",
+        "https://*.vercel.app/idp/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

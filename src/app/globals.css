@@ -1,26 +1,685 @@
 @import "tailwindcss";
 
+/*
+ * Bouncer — "door policy" visual language.
+ * A dark room, a high-visibility jacket, and a paper door slip with a rubber stamp.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0c0c0a;
+  --ink-2: #15150f;
+  --ink-3: #1e1e17;
+  --line: #2c2c22;
+  --fog: #a3a091;
+  --bone: #ece8da;
+  --hi: #e4ff1a;
+  --paper: #f2eee2;
+  --paper-2: #e5dfcd;
+  --paper-line: #cfc8b2;
+  --paper-ink: #15140e;
+  --paper-fog: #6a6657;
+  --deny: #ff4130;
+  --deny-ink: #b81a0c;
+  --think: #ffb21f;
+  --think-ink: #8f5600;
+  --ok: #2fd08a;
+  --ok-ink: #0a6f45;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-fog: var(--fog);
+  --color-bone: var(--bone);
+  --color-hi: var(--hi);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-fog: var(--paper-fog);
+  --color-deny: var(--deny);
+  --color-think: var(--think);
+  --color-ok: var(--ok);
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ink);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(228, 255, 26, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(255, 65, 48, 0.05), transparent 60%),
+    var(--ink);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* Film grain over everything, so flat fills never look sterile. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+::selection {
+  background: var(--hi);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+}
+
+/* ── Type ──────────────────────────────────────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.86;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Hazard tape ───────────────────────────────────────────────────────────── */
+.tape {
+  height: 14px;
+  background: repeating-linear-gradient(-45deg, var(--hi) 0 14px, var(--ink) 14px 28px);
+}
+
+.tape-thin {
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--hi) 0 8px, transparent 8px 16px);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.25rem 0.62rem;
+  border: 2px solid var(--hi);
+  background: var(--hi);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 4px 4px 0 0 rgba(228, 255, 26, 0.25);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 rgba(228, 255, 26, 0.35);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--bone);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  border-color: var(--hi);
+  color: var(--hi);
+  box-shadow: none;
+}
+
+.btn-deny {
+  background: var(--deny);
+  border-color: var(--deny);
+  color: #fff;
+  box-shadow: 4px 4px 0 0 rgba(255, 65, 48, 0.3);
+}
+
+.btn-sm {
+  font-size: 0.95rem;
+  padding: 0.45rem 0.8rem 0.38rem;
+}
+
+/* ── Inputs ────────────────────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  color: var(--bone);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  transition: border-color 0.15s ease;
+}
+
+.field::placeholder {
+  color: #6b6959;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--hi);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fog);
+  margin-bottom: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--bone);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+
+.chip:hover {
+  border-color: var(--hi);
+  color: var(--hi);
+}
+
+.chip[data-active="true"] {
+  background: var(--hi);
+  border-color: var(--hi);
+  color: var(--ink);
+}
+
+.chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--fog);
+  flex: none;
+}
+
+.chip .dot[data-expect="deny"] {
+  background: var(--deny);
+}
+
+.chip .dot[data-expect="caution"] {
+  background: var(--think);
+}
+
+.chip .dot[data-expect="allow"] {
+  background: var(--ok);
+}
+
+/* ── The door slip ─────────────────────────────────────────────────────────── */
+.slip {
+  position: relative;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Torn perforation on the top and bottom edges. */
+.slip::before,
+.slip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: radial-gradient(circle at 8px 0, transparent 5px, var(--paper) 5.5px) 0 0 / 16px 10px repeat-x;
+}
+
+.slip::before {
+  top: -9px;
+  transform: scaleY(-1);
+}
+
+.slip::after {
+  bottom: -9px;
+}
+
+.slip-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-fog);
+  border-bottom: 1px dashed var(--paper-line);
+}
+
+.slip-section {
+  padding: 1.1rem 1.25rem 1.2rem;
+  border-bottom: 1px dashed var(--paper-line);
+}
+
+.slip-section:last-child {
+  border-bottom: 0;
+}
+
+.slip-title {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-fog);
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.slip-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--paper-line);
+}
+
+.grade {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 5.2rem;
+  line-height: 0.8;
+  width: 5.4rem;
+  height: 5.4rem;
+  display: grid;
+  place-items: center;
+  padding-top: 0.35rem;
+  color: var(--paper);
+  background: var(--paper-ink);
+  flex: none;
+}
+
+.grade[data-verdict="allow"] {
+  background: var(--ok-ink);
+}
+
+.grade[data-verdict="caution"] {
+  background: var(--think-ink);
+}
+
+.grade[data-verdict="danger"],
+.grade[data-verdict="block"] {
+  background: var(--deny-ink);
+}
+
+.stamp {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.1rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem 0.18rem;
+  border: 4px solid currentColor;
+  border-radius: 6px;
+  transform: rotate(-9deg);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  white-space: nowrap;
+  /* Uneven ink, like a real rubber stamp. */
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='80'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25'/></filter><rect width='200' height='80' filter='url(%23r)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='80'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25'/></filter><rect width='200' height='80' filter='url(%23r)'/></svg>");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  animation: stamp-in 0.38s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.stamp[data-verdict="allow"] {
+  color: var(--ok-ink);
+}
+
+.stamp[data-verdict="caution"] {
+  color: var(--think-ink);
+}
+
+.stamp[data-verdict="danger"],
+.stamp[data-verdict="block"] {
+  color: var(--deny-ink);
+}
+
+@keyframes stamp-in {
+  0% {
+    transform: rotate(-9deg) scale(2.4);
+    opacity: 0;
+  }
+  70% {
+    transform: rotate(-9deg) scale(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-9deg) scale(1);
+    opacity: 0.88;
+  }
+}
+
+.meter {
+  height: 8px;
+  background: var(--paper-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.meter > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--paper-ink);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.meter[data-verdict="allow"] > i {
+  background: var(--ok-ink);
+}
+
+.meter[data-verdict="caution"] > i {
+  background: var(--think-ink);
+}
+
+.meter[data-verdict="danger"] > i,
+.meter[data-verdict="block"] > i {
+  background: repeating-linear-gradient(-45deg, var(--deny-ink) 0 6px, #8d1208 6px 12px);
+}
+
+.pips {
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+  margin-top: 0.42rem;
+}
+
+.pips i {
+  width: 5px;
+  height: 12px;
+  background: var(--paper-line);
+}
+
+.pips[data-sev="1"] i:nth-child(-n + 1),
+.pips[data-sev="2"] i:nth-child(-n + 2) {
+  background: var(--paper-ink);
+}
+
+.pips[data-sev="3"] i:nth-child(-n + 3) {
+  background: var(--think-ink);
+}
+
+.pips[data-sev="4"] i {
+  background: var(--deny-ink);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--paper-line);
+  color: var(--paper-fog);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tag[data-tone="bad"] {
+  border-color: var(--deny-ink);
+  color: var(--deny-ink);
+}
+
+.tag[data-tone="warn"] {
+  border-color: var(--think-ink);
+  color: var(--think-ink);
+}
+
+.tag[data-tone="good"] {
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.tag[data-tone="solid-bad"] {
+  background: var(--deny-ink);
+  border-color: var(--deny-ink);
+  color: var(--paper);
+}
+
+.dest {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.02rem;
+  word-break: break-all;
+  background: var(--paper-ink);
+  color: var(--paper);
+  padding: 0.2rem 0.5rem;
+  display: inline-block;
+}
+
+.slip details > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+}
+
+.slip details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.slip details > summary::before {
+  content: "+";
+  font-family: var(--font-mono);
+  font-weight: 600;
+  width: 1ch;
+  flex: none;
+}
+
+.slip details[open] > summary::before {
+  content: "−";
+}
+
+.steps {
+  counter-reset: step;
+  margin: 0.2rem 0 0.7rem 1.6rem;
+  border-left: 2px solid var(--paper-ink);
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.3rem;
+  font-size: 0.9rem;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: -0.72rem;
+  top: 0.38rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--paper-line);
+  border: 1px solid var(--paper-line);
+}
+
+.tri > div {
+  background: var(--paper);
+  padding: 0.6rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.tri > div[data-on="true"] {
+  background: #f7d9d4;
+}
+
+/* ── Panels on the dark stage ──────────────────────────────────────────────── */
+.panel {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.reveal {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.reveal-2 {
+  animation-delay: 0.08s;
+}
+
+.reveal-3 {
+  animation-delay: 0.16s;
+}
+
+.reveal-4 {
+  animation-delay: 0.26s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .stamp {
+    animation: none;
+  }
+}
+
+/* ── Mock consent card (training + demo identity provider) ─────────────────── */
+.consent {
+  background: #fff;
+  color: #1d1d1f;
+  border-radius: 14px;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.addressbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #eceff3;
+  color: #3b4250;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid #d9dde4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.addressbar b {
+  color: #0b6b3a;
+  font-weight: 600;
+}
+
+.consent-btn {
+  font: 600 0.92rem var(--font-sans);
+  padding: 0.6rem 1.3rem;
+  border-radius: 8px;
+  border: 1px solid #c8cdd6;
+  background: #fff;
+  color: #1a3fb0;
+  cursor: pointer;
+}
+
+.consent-btn[data-primary="true"] {
+  background: #1a56db;
+  border-color: #1a56db;
+  color: #fff;
+}
+
+.consent-btn:hover {
+  filter: brightness(0.96);
+}
+
+.demo-banner {
+  background: repeating-linear-gradient(-45deg, #111 0 12px, #222 12px 24px);
+  color: var(--hi);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.4rem 0.8rem;
 }

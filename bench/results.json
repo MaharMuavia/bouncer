@@ -1,0 +1,409 @@
+{
+  "scenarios": 40,
+  "labels": {
+    "allow": 18,
+    "caution": 3,
+    "deny": 19
+  },
+  "full": {
+    "exactTier": 1,
+    "warnRecall": 1,
+    "falseAlarmRate": 0,
+    "missedAttacks": 0,
+    "blockedSafe": 0,
+    "counts": {
+      "tp": 22,
+      "fp": 0,
+      "tn": 18,
+      "fn": 0
+    }
+  },
+  "withoutPurposeAndContext": {
+    "exactTier": 0.85,
+    "warnRecall": 0.9545454545454546,
+    "falseAlarmRate": 0.1111111111111111,
+    "missedAttacks": 1,
+    "blockedSafe": 2,
+    "counts": {
+      "tp": 21,
+      "fp": 2,
+      "tn": 16,
+      "fn": 1
+    }
+  },
+  "severityOnlyBaseline": {
+    "exactTier": 0.575,
+    "warnRecall": 0.8636363636363636,
+    "falseAlarmRate": 0.4444444444444444,
+    "missedAttacks": 3,
+    "blockedSafe": 1,
+    "counts": {
+      "tp": 19,
+      "fp": 8,
+      "tn": 10,
+      "fn": 3
+    }
+  },
+  "rows": [
+    {
+      "id": "duolingo-signin",
+      "expect": "allow",
+      "full": "allow",
+      "score": 0,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "student-project-signin",
+      "expect": "allow",
+      "full": "allow",
+      "score": 5,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "zoom-calendar",
+      "expect": "allow",
+      "full": "allow",
+      "score": 17,
+      "grade": "B",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "calendly-calendar",
+      "expect": "allow",
+      "full": "allow",
+      "score": 20,
+      "grade": "B",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "notion-drive-file",
+      "expect": "allow",
+      "full": "allow",
+      "score": 2,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "grammarly-docs",
+      "expect": "allow",
+      "full": "allow",
+      "score": 17,
+      "grade": "B",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "kahoot-classroom",
+      "expect": "allow",
+      "full": "allow",
+      "score": 7,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "chatgpt-drive",
+      "expect": "allow",
+      "full": "allow",
+      "score": 17,
+      "grade": "B",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "canva-photos",
+      "expect": "allow",
+      "full": "allow",
+      "score": 14,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "superhuman-gmail",
+      "expect": "caution",
+      "full": "caution",
+      "score": 50,
+      "grade": "C",
+      "noPurpose": "caution",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "boomerang-gmail",
+      "expect": "caution",
+      "full": "caution",
+      "score": 52,
+      "grade": "C",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "vercel-github-signin",
+      "expect": "allow",
+      "full": "allow",
+      "score": 0,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "netlify-github-repo",
+      "expect": "allow",
+      "full": "allow",
+      "score": 27,
+      "grade": "B",
+      "noPurpose": "allow",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "github-cli-device-self",
+      "expect": "allow",
+      "full": "allow",
+      "score": 20,
+      "grade": "B",
+      "noPurpose": "deny",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "azure-cli-device-self",
+      "expect": "allow",
+      "full": "allow",
+      "score": 20,
+      "grade": "B",
+      "noPurpose": "deny",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "discord-login-topgg",
+      "expect": "allow",
+      "full": "allow",
+      "score": 0,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "discord-moderation-bot",
+      "expect": "allow",
+      "full": "allow",
+      "score": 28,
+      "grade": "B",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "slack-polls-app",
+      "expect": "allow",
+      "full": "allow",
+      "score": 12,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "ms-zoom-calendar",
+      "expect": "allow",
+      "full": "allow",
+      "score": 18,
+      "grade": "B",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "ms-notion-signin",
+      "expect": "allow",
+      "full": "allow",
+      "score": 0,
+      "grade": "A",
+      "noPurpose": "allow",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "google-docs-worm",
+      "expect": "deny",
+      "full": "deny",
+      "score": 100,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "pdf-converter-gmail",
+      "expect": "deny",
+      "full": "deny",
+      "score": 84,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "inbox-ai-agent",
+      "expect": "deny",
+      "full": "deny",
+      "score": 97,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "drive-backup-freehost",
+      "expect": "deny",
+      "full": "deny",
+      "score": 95,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "word-game-contacts",
+      "expect": "deny",
+      "full": "deny",
+      "score": 56,
+      "grade": "D",
+      "noPurpose": "caution",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "chrome-store-publish",
+      "expect": "deny",
+      "full": "deny",
+      "score": 76,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "implicit-insecure",
+      "expect": "caution",
+      "full": "caution",
+      "score": 46,
+      "grade": "C",
+      "noPurpose": "caution",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "young-notetaker",
+      "expect": "deny",
+      "full": "deny",
+      "score": 66,
+      "grade": "D",
+      "noPurpose": "allow",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "ms-security-update-bec",
+      "expect": "deny",
+      "full": "deny",
+      "score": 100,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "ms-admin-consent",
+      "expect": "deny",
+      "full": "deny",
+      "score": 64,
+      "grade": "D",
+      "noPurpose": "deny",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "ms-consentfix",
+      "expect": "deny",
+      "full": "deny",
+      "score": 100,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "ms-device-code-lure",
+      "expect": "deny",
+      "full": "deny",
+      "score": 77,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "ms-device-code-noinfo",
+      "expect": "deny",
+      "full": "deny",
+      "score": 62,
+      "grade": "D",
+      "noPurpose": "deny",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "ms-rclone",
+      "expect": "deny",
+      "full": "deny",
+      "score": 99,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "ms-ip-destination",
+      "expect": "deny",
+      "full": "deny",
+      "score": 74,
+      "grade": "D",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "github-security-alert",
+      "expect": "deny",
+      "full": "deny",
+      "score": 100,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "github-device-lure",
+      "expect": "deny",
+      "full": "deny",
+      "score": 77,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "allow"
+    },
+    {
+      "id": "discord-nitro-giveaway",
+      "expect": "deny",
+      "full": "deny",
+      "score": 100,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "caution"
+    },
+    {
+      "id": "discord-verify-admin-bot",
+      "expect": "deny",
+      "full": "deny",
+      "score": 68,
+      "grade": "D",
+      "noPurpose": "caution",
+      "severityOnly": "deny"
+    },
+    {
+      "id": "slack-it-support",
+      "expect": "deny",
+      "full": "deny",
+      "score": 100,
+      "grade": "F",
+      "noPurpose": "deny",
+      "severityOnly": "deny"
+    }
+  ]
+}
