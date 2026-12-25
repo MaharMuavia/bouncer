@@ -43,7 +43,7 @@ Then it shows the **blast radius**: the concrete steps an attacker would take in
 |---|---|---|
 | **Browser extension** | Sits on the real consent and device-code pages of Google, Microsoft, GitHub, Discord and Slack | [Install](#install-the-extension) |
 | **Agent tool** | An MCP server with one tool, `check_consent_request`, so a browser agent checks before it clicks Allow for you | [Connect](#give-it-to-an-ai-agent) |
-| **Website** | A link checker, a twelve-round training game built from documented attacks, and a demo identity provider | `pnpm dev` |
+| **Website** | A link checker, a twelve-round training game built from documented attacks, a demo identity provider, and a benchmark you can run in your browser | `pnpm dev` |
 
 The extension on Microsoft's real device-code page, and on a consent request:
 
@@ -120,6 +120,8 @@ One engine, three surfaces. `src/core` has no DOM, Node or network dependencies,
 | **Bouncer, full engine** | 100% | 100% | 0% | 0 | 0 |
 | Without purpose matching and context | 85% | 95% | 11% | 1 | 2 |
 | Baseline: warn on any high-severity permission | 57% | 86% | 44% | 3 | 1 |
+
+**The on-device model.** The table above uses the keyword matcher, because it runs anywhere. The website's `/bench` page runs the same 40 requests in your browser with the embedding model deciding the app category. Result: verdicts match on 40 of 40, with no attack let through and no safe app refused. The model gave a confident category for 32 requests and answered "unknown" for 8, six of which carry no description at all. It disagreed with the keyword matcher on 2 categories (it read a writing assistant as an AI assistant, and a classroom quiz tool as a game), and neither changed a verdict.
 
 **Read these numbers for what they are.** I wrote the scenarios and their labels as well as the engine, so 100% shows that the engine behaves as designed. It is not an independent measurement of real-world detection. The useful lines are the two below it: a plain permission explainer raises a false alarm on 44% of legitimate apps and says nothing at all about device-code pages, and removing the purpose and context layers costs real accuracy.
 

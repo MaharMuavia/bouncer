@@ -66,7 +66,8 @@ The parts that must never be wrong stay deterministic. Permissions are read only
 
 - 68 of 68 unit tests pass.
 - The extension passes 19 checks in a real Chromium, including on the live Google, Microsoft and GitHub sign-in pages.
-- On 40 labelled requests modelled on documented campaigns, the full engine matches every label. A baseline that warns on any high-severity permission raises a false alarm on 44% of legitimate apps and misses device-code attacks entirely. I wrote both the scenarios and the engine, so this shows the design works as intended and that each layer contributes. It is not an independent detection rate.
+- With the on-device model deciding app categories (run it at `/bench`), verdicts match on 40 of 40 labelled requests, with no attack let through.
+- On those 40 requests, modelled on documented campaigns, the full engine matches every label. A baseline that warns on any high-severity permission raises a false alarm on 44% of legitimate apps and misses device-code attacks entirely. I wrote both the scenarios and the engine, so this shows the design works as intended and that each layer contributes. It is not an independent detection rate.
 
 ### Real-world impact
 

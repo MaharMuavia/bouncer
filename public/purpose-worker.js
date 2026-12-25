@@ -15,6 +15,8 @@ const MODEL = "Xenova/all-MiniLM-L6-v2";
 /** Below this cosine similarity the model says "I don't know" rather than guess. */
 const MIN_SIMILARITY = 0.24;
 const TEMPERATURE = 0.06;
+/** When the best category barely beats the others, that is a guess. Say "unknown". */
+const MIN_CONFIDENCE = 0.35;
 
 let extractor = null;
 let categories = [];
@@ -78,6 +80,10 @@ async function classify(id, text) {
   // Softmax over similarities gives a confidence that reflects the margin to the runner-up.
   const exps = sims.map((s) => Math.exp((s - sims[best]) / TEMPERATURE));
   const confidence = 1 / exps.reduce((a, b) => a + b, 0);
+  if (confidence < MIN_CONFIDENCE) {
+    self.postMessage({ type: "result", id, category: null, similarity: sims[best] });
+    return;
+  }
   const c = categories[best];
   self.postMessage({
     type: "result",

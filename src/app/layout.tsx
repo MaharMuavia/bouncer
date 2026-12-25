@@ -51,7 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Built for ForgeHacks, December 2026 · AI + Cybersecurity. Open source, runs on your device.
             </p>
             <p className="mono text-[0.72rem] uppercase tracking-[0.12em]">
-              Not affiliated with Google, Microsoft, GitHub, Discord or Slack.
+              <Link href="/bench" className="text-hi no-underline hover:underline">
+                Run the benchmark
+              </Link>{" "}
+              · Not affiliated with Google, Microsoft, GitHub, Discord or Slack.
             </p>
           </div>
         </footer>
