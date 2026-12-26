@@ -37,6 +37,34 @@ function normalise(provider: ProviderId, scope: string): string {
  * Look up one scope. For generic providers, the standard OpenID Connect scopes
  * are still recognised; everything else is honestly reported as unknown.
  */
+/** The standard OpenID Connect scopes mean the same thing at every provider. */
+const OIDC = new Set(["openid", "profile", "email", "offline_access"]);
+
+/**
+ * A scope that points at the app's own backend rather than at the provider's data:
+ * "api://<app-id>/access_as_user", "<app-id>/scope", or a resource on the app's own
+ * host. Granting it lets the app's website call the app's server as you. It does not
+ * by itself open your mail or files.
+ */
+function customApiScope(scope: string): ScopeInfo | undefined {
+  const s = scope.trim();
+  const ownApi =
+    /^api:\/\//i.test(s) ||
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\//i.test(s) ||
+    (/^https?:\/\//i.test(s) && !/^https?:\/\/[^/]*(microsoft|office|azure|windows|live|outlook|sharepoint|skype|bing|msn|dynamics|powerbi|visualstudio)\b/i.test(s));
+  if (!ownApi) return undefined;
+  return {
+    scope,
+    severity: 1,
+    caps: ["app.own"],
+    title: "Use the app's own service as you",
+    detail:
+      "This permission belongs to the app's own backend, not to your Microsoft data. It lets the app's website talk to the app's server in your name.",
+    abuse: "",
+    known: true,
+  };
+}
+
 export function lookupScope(provider: ProviderId, scope: string): ScopeInfo {
   const key = normalise(provider, scope);
 
@@ -57,6 +85,11 @@ export function lookupScope(provider: ProviderId, scope: string): ScopeInfo {
         };
       }
       return info;
+    }
+    if (OIDC.has(key)) return toInfo(TABLES.microsoft.get(key)!, scope);
+    if (provider === "microsoft") {
+      const own = customApiScope(scope);
+      if (own) return own;
     }
     return unknownScope(scope);
   }

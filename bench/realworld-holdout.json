@@ -1,0 +1,2255 @@
+{
+ "source": "urlscan.io public search",
+ "collectedOn": "2026-12-25",
+ "scansRead": 980,
+ "requests": [
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=1026970619743-6q708cvgp3vb11tgmk925dhacqau89if.apps.googleusercontent.com",
+   "startHost": "delivery-options-orch.pr-srcoptimization.gcp.homedepot.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=51114965032-d6pd8agsp201q1b7pb6911hebmck1t5i.apps.googleusercontent.com",
+   "startHost": "sfdc-support-portal-api.ess2dlcorep.zebra.engineering",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=142820875824-qs7dl8360m3bt6ffe0v9ajjpmk0rqrbo.apps.googleusercontent.com",
+   "startHost": "nfu-digital-archive.pages.dev",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=810640180987-tppukdeai4nqotahl76j5i288jgicngn.apps.googleusercontent.com",
+   "startHost": "shilohreadsbooks.pages.dev",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=793845464415-nb8mnebjldtjui9q23o2vl12cf473ba5.apps.googleusercontent.com",
+   "startHost": "tradermatix.pages.dev",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=635913482701-n1rfb8entu2ftmgnmf84h9reu9s8j47j.apps.googleusercontent.com",
+   "startHost": "metalsintel.pages.dev",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=sdfsafsadf",
+   "startHost": "ziraatyatirimcompliance.tr",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=203551774293-cbdt40tfgs93q80ikjk7e9l2otkeqqlt.apps.googleusercontent.com",
+   "startHost": "orqys-handbook.pages.dev",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=268999504956-vvg7b2vd4ctn03ju08qqftt3lnnafj54.apps.googleusercontent.com",
+   "startHost": "kvo-pipeline-crm.netlify.app",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "google",
+   "url": "https://accounts.google.com/signin/oauth/error?client_id=414161762355-qjmsj3ecg65erq1sne8a8lt9ep6qmmmc.apps.googleusercontent.com",
+   "startHost": "chat.relay.carbidesecure.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ca39f22a-8430-4f7f-a2da-0b70923ac0c4/oauth2/authorize?client_id=00000015-0000-0000-c000-000000000000&response_type=code+id_token&scope=openid+profile&redirect_uri=https%3A%2F%2Fgw.us-il101.gateway.prod.island.powerapps.com%2F&state=x",
+   "startHost": "ph-dataaossoap.sandbox.operations.dynamics.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/3a8ec5a1-862b-4c5d-8898-f4d8795b1b77/oauth2/authorize?client_id=00000015-0000-0000-c000-000000000000&response_type=code+id_token&scope=openid+profile&redirect_uri=https%3A%2F%2Fgw.us-il106.gateway.prod.island.powerapps.com%2F&state=x",
+   "startHost": "mms-uatdataaossoap.sandbox.operations.dynamics.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/1278b9d2-388f-4061-a328-ea5cd7313ac7/oauth2/v2.0/authorize?client_id=7cb3f944-35a5-4e03-8e1e-b713ae734665&redirect_uri=https%3A%2F%2Fauth-proxy.foodsafe.no%2F&response_type=code&scope=openid+profile&state=x",
+   "startHost": "www.grafana.foodsafe.no",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/d10e192e-7794-4dc5-b930-b087a450ec84/oauth2/v2.0/authorize?client_id=13c2f39d-5132-4a88-92bb-20d8ad36ece0&response_type=code&redirect_uri=https%3A%2F%2Fmission-control.telcodatacloud.com%2F&scope=User.Read+offline_access+openid+profile&state=x",
+   "startHost": "mission-control.telcodatacloud.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/45488fbd-2070-4d07-aa43-05c251f250c9/oauth2/v2.0/authorize?client_id=0139f1ac-7aa4-4d9c-a9cb-fb43aac95547&response_type=code&redirect_uri=https%3A%2F%2Frebooking.aeroclaimpro.com%2F&scope=offline_access+openid+profile&state=x&code_challenge=x",
+   "startHost": "easyjet.rebooking.aeroclaimpro.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/b83d1aa1-8099-469d-a004-9a73f262e8a4/oauth2/authorize?client_id=a99e7bef-d62d-4200-9673-c436a7b50efd&redirect_uri=https%3A%2F%2Ffinci.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x&code_challenge=x",
+   "startHost": "pr-328-demo-bo.xcredit.lv",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/982a2e41-9dbe-4a9c-a5a1-e2fc66363914/oauth2/v2.0/authorize?client_id=3e482c78-85f0-4e41-b88d-6e6f3068a2ef&redirect_uri=https%3A%2F%2Funnox-acceso.unnoxit.workers.dev%2F&response_type=code&scope=openid+profile+email&state=x&code_challenge=x",
+   "startHost": "unnox-acceso.unnoxit.workers.dev",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ea4d58b6-6980-4312-be9a-ab68edfa574c/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fuserhub.arrivia.com%2F&client_id=9f834f9f-eef2-4501-a6fe-34c9b9fec7f6&scope=openid+profile+email+offline_access+api%3A%2F%2F51e15934-e459-4183-aa25-fd201a8c18dc%2Faccess_as_user&state=x",
+   "startHost": "userhub.arrivia.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ea4d58b6-6980-4312-be9a-ab68edfa574c/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fservicehub.arrivia.com%2F&client_id=9f834f9f-eef2-4501-a6fe-34c9b9fec7f6&scope=openid+profile+email+offline_access+api%3A%2F%2F51e15934-e459-4183-aa25-fd201a8c18dc%2Faccess_as_user&state=x",
+   "startHost": "servicehub.arrivia.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/f8d582fc-c03d-429e-bff7-3f09189b3372/oauth2/v2.0/authorize?access_type=offline&client_id=c9cbd6d4-7312-43bb-be49-cfebe88b1f60&redirect_uri=https%3A%2F%2Faccess.tradesafe.co.za%2F&response_type=code&scope=openid+profile+email+offline_access&state=x",
+   "startHost": "admin.tradesafe.co.za",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/e5c012c3-9c88-4151-b1a1-fcbbb6280f29/oauth2/v2.0/authorize?client_id=3e62f81e-590b-425b-9531-cad6683656cf&scope=https%3A%2F%2Fservice.powerapps.com%2F%2F.default+openid+profile+offline_access&redirect_uri=https%3A%2F%2Fapps.powerapps.com%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "wachtwoord.sjabi.be",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/e339bd4b-2e3b-4035-a452-2112d502f2ff/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Ffunc-hmr-akf-dev-weu-powerapp.azurewebsites.net%2F&client_id=99575d03-bc33-4fb7-b968-2007ce57b1b2&scope=openid+profile+email&state=x",
+   "startHost": "af-powerapp-dev.sekurit-service-pmp.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/f269995a-3dfe-49d3-9c32-8b3f84fa70ac/oauth2/v2.0/authorize?client_id=660dae67-b589-460c-aa54-90f35df1d196&redirect_uri=https%3A%2F%2Falertmanager.uat.nextdoc.atlas.suedleasing-uat.cloud%2F&response_type=code&scope=openid+profile+email&state=x",
+   "startHost": "alertmanager.uat.nextdoc.atlas.suedleasing-uat.cloud",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/78d53608-54ca-4a74-8beb-8a1399c1189c/oauth2/authorize?response_type=code&client_id=d73d44f8-7d85-4a3a-839a-4c0a7a4fb44d&scope=openid&redirect_uri=https%3A%2F%2Fpartechtools.parelectric.com%2F&state=x",
+   "startHost": "parsupport.parelectric.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=9199bf20-a13f-4107-85dc-02114787ef48&scope=https%3A%2F%2Foutlook.office.com%2F.default+openid+profile+offline_access&redirect_uri=https%3A%2F%2F52.98.179.194%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "52.98.179.194",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/1bd31632-237d-4e6b-9a19-ddbd1a0a440c/oauth2/authorize?client_id=d6808137-7bf5-4ece-937f-b2b82d223c04&redirect_uri=https%3A%2F%2Flaporteeic.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "pipedrive-gateway.lceic.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/05bfbc10-8f6b-44e7-a876-15e7f003ff75/oauth2/authorize?client_id=54a96747-dda6-4160-b683-8984c4aae9b3&redirect_uri=https%3A%2F%2Fgrupopalddd.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x&code_challenge=x",
+   "startHost": "safeid.djimenez.dev",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=4765445b-32c6-49b0-83e6-1d93765276ca&redirect_uri=https%3A%2F%2Fcopilot.cloud.microsoft%2F&response_type=code+id_token&scope=openid+profile+offline_access+https%3A%2F%2Fwww.office.com%2Fv2%2FOfficeHome.All&state=x",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ecaa386b-c8df-4ce0-ad01-740cbdb5ba55/oauth2/v2.0/authorize?scope=openid+profile+email&response_type=code&redirect_uri=https%3A%2F%2Fauthor.wcms.basf.com%2F&client_id=de8976d7-3c35-4ad2-ae43-b17661b147ec&state=x",
+   "startHost": "www.medical.author.wcms.basf.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/3dd90ad9-5a69-47e7-9cbf-0e29a5824574/oauth2/v2.0/authorize?client_id=eeb685d0-d4b7-4040-8a71-a3f6c5f939d7&redirect_uri=https%3A%2F%2Fauthenticate.internal.dev-apse1-iap.risingwave-cloud.xyz%2F&response_type=code&scope=openid+profile+email+offline_access&state=x",
+   "startHost": "alertmanager.dev.risingwave-cloud.xyz",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/fd738606-95d6-4efd-906c-3373a88a6a6a/oauth2/v2.0/authorize?client_id=ddc39dbe-6313-4a4c-9734-6d875768a9df&redirect_uri=https%3A%2F%2Frechnungspruefung.dev.zelda.ewe-netz.de%2F&response_type=code&scope=openid&state=x",
+   "startHost": "rechnungspruefung.dev.zelda.ewe-netz.de",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/e20f6db1-0c59-4d26-b56c-b36bc14b34a2/oauth2/v2.0/authorize?client_id=dfe95be3-2a70-4878-9b46-1cfea628f8bd&redirect_uri=https%3A%2F%2Fid.sehlat.io%2F&response_type=code&scope=openid+profile+email+https%3A%2F%2Fgraph.microsoft.com%2F.default&state=x",
+   "startHost": "dih-mock-portfolio-service.dcr.sehlat.io",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/9fd26a03-38a2-44ed-89fc-bc030dec588f/oauth2/v2.0/authorize?client_id=fa301fac-c116-4cb4-b5ec-9ba2758e8d15&redirect_uri=https%3A%2F%2Falertmanager.int.nextdoc.atlas.suedleasing-dev.cloud%2F&response_type=code&scope=openid+profile+email&state=x",
+   "startHost": "alertmanager.int.nextdoc.atlas.suedleasing-dev.cloud",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/fcf2295a-e44c-440e-8d6e-1b0b64d050af/oauth2/authorize?client_id=00000015-0000-0000-c000-000000000000&response_type=code+id_token&scope=openid+profile&redirect_uri=https%3A%2F%2Fgw.as-il102.gateway.prod.island.powerapps.com%2F&state=x",
+   "startHost": "quick-d365fo-dev02aossoap.operations.dynamics.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/9dfb1a05-5f1d-449a-8960-62abcb479e7d/oauth2/v2.0/authorize?client_id=bb6dac04-bfc8-44f5-826b-91cddacc0c49&scope=openid+profile+offline_access&redirect_uri=https%3A%2F%2Fdev-operations-identity.iadb.org%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "dev-operations-identity.iadb.org",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/c7e7a2e2-2c64-4162-841b-ff828fea7d65/oauth2/v2.0/authorize?client_id=bee66e7b-1c91-4922-b473-129733759311&redirect_uri=https%3A%2F%2Fmitarbeiterportal.knubel.de%2F&response_type=code&scope=openid+email+profile&state=x",
+   "startHost": "mitarbeiterportal.knubel.de",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/e0793d39-0939-496d-b129-198edd916feb/oauth2/v2.0/authorize?client_id=dea4b80c-6a4a-4da7-889a-fa67fe34d868&response_type=code&redirect_uri=https%3A%2F%2Fcitizendevplatform.accenture.com%2F&scope=User.ReadBasic.All+email+offline_access+openid+profile&state=x&code_challenge=x",
+   "startHost": "citizendevplatform.accenture.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/43083d15-7273-40c1-b7db-39efd9ccc17a/oauth2/v2.0/authorize?client_id=cb51c5a4-9ee2-4972-9465-8e96d4e8d738&redirect_uri=https%3A%2F%2Fnext.horde-aks.nvidia.com%2F&response_type=code&scope=openid+profile+email&state=x&code_challenge=x",
+   "startHost": "prod-alanglands-ovrtx-public-4-desktop-cc9a79b4.horde-eks.nvidia.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/dac9cb4d-b1eb-4dc8-818c-40bee8c92e75/oauth2/v2.0/authorize?client_id=52464058-0cc4-44d1-ba77-cde23f558bca&redirect_uri=https%3A%2F%2Fvdl-stable.acc.rosemancloud.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "auth-stable.acc.rosemancloud.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/a3dc3858-49df-4b7e-ab02-f1efed8a9d40/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fportal.helpio.cz%2F&client_id=b4d656c3-71a9-4a93-8cde-239216856edc&scope=openid+profile+email&state=x",
+   "startHost": "portal.helpio.cz",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=3930e537-c676-4738-a56d-44b10352a1a0&response_type=id_token&redirect_uri=https%3A%2F%2Fsupportal.waveinternational.com%2F&scope=openid+profile+email&state=x",
+   "startHost": "supportal.waveinternational.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/720b637a-655a-40cf-816a-f22f40755c2c/oauth2/v2.0/authorize?client_id=6ead4934-39c4-47f7-ada4-5b54948c3fbc&redirect_uri=https%3A%2F%2Fsupport-tools.checkout.ingka.com%2F&scope=openid+profile+email+User.Read&response_type=code&state=x",
+   "startHost": "support-tools.checkout.ingka.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ba3db65a-902a-47d1-a7e2-25eea526e696/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fsolberg-reporting.internalprm.com%2F&client_id=794d0088-9163-4c60-a49c-90414f2d1620&scope=openid+profile+email&state=x",
+   "startHost": "solberg-reporting.internalprm.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=9199bf20-a13f-4107-85dc-02114787ef48&scope=https%3A%2F%2Foutlook.office.com%2F.default+openid+profile+offline_access&redirect_uri=https%3A%2F%2F40.99.227.34%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "40.99.227.34",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=6571c891-bedf-4485-8de6-041b91895138&scope=api%3A%2F%2F6571c891-bedf-4485-8de6-041b91895138%2Faccess_as_user+user.read+openid+profile+offline_access&redirect_uri=https%3A%2F%2Fsystem-portal-canadacentral.healthbot.microsoft.com%2F&response_type=code&state=x&code_challenge=x",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/75a0c087-5a54-4835-9e81-16669d028b95/oauth2/authorize?client_id=00000015-0000-0000-c000-000000000000&response_type=code+id_token&scope=openid+profile&redirect_uri=https%3A%2F%2Fgw.eu-il106.gateway.prod.island.powerapps.com%2F&state=x",
+   "startHost": "dsv-data.operations.eu.dynamics.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=8c59ead7-d703-4a27-9e55-c96a0054c8d2&scope=openid+profile+offline_access&redirect_uri=https%3A%2F%2Fmyaccount.microsoft.com%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "unlock.inmar.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/49307c8d-b7bd-42d1-9570-63cbd63caf1b/oauth2/v2.0/authorize?client_id=ff6a023e-0f06-4139-93b1-fbef3ae9718d&redirect_uri=https%3A%2F%2Fservicedesk.upce.cz%2F&response_type=code+id_token&scope=openid+profile+offline_access&state=x",
+   "startHost": "servicedesk.upce.cz",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/8cbc6e5c-7a12-45ac-9ba0-cf0129d9ee9f/oauth2/v2.0/authorize?response_type=code&client_id=aedd9d37-1321-48c2-be15-cbc5f86bdc75&redirect_uri=https%3A%2F%2Fhermes.fenixgate.com%2F&scope=openid+profile+email&state=x&code_challenge=x",
+   "startHost": "hermes.fenixgate.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/7e444e22-8837-4be8-8256-3817bd2eb39d/oauth2/authorize?client_id=50a7cd6a-2d4e-44c2-9167-83d1a0de74bd&redirect_uri=https%3A%2F%2Fsaferentsolutions.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "micr-asm-po.docs.saferentsolutions.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/authorize?client_id=4038041c-48b1-4f4f-8db2-4205a97ca459&redirect_uri=https%3A%2F%2Fezp-aks-prd-alert.ezeep.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "ezp-aks-prd-alert.ezeep.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/5c7b055f-b4bf-45dc-b1a3-87347b6e1b93/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Ffinance.evergentic.ai%2F&client_id=85d10ffe-e9c4-46b1-ada5-e75772e551f7&scope=openid+profile+email&state=x",
+   "startHost": "finance.evergentic.ai",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/5c4fae17-a009-4196-85fa-9b956adbd1ea/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fidentity.grupo-giga.com%2F&client_id=a5ba33aa-7931-4693-a38a-128581076efd&scope=openid+profile+email&state=x",
+   "startHost": "identity.grupo-giga.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/23cbdad1-05ee-4b0f-aca5-87d4f51f6faf/oauth2/v2.0/authorize?client_id=7b2f100b-3e26-45de-8075-622b3de9104d&redirect_uri=https%3A%2F%2Foauth-mon.dampsoft-stg.otc.intension.eu%2F&response_type=code&scope=openid+profile+email&state=x",
+   "startHost": "alertmanager.dampsoft-stg.otc.intension.eu",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/36324620-f674-44a1-9e6d-7b45f26c2f38/oauth2/v2.0/authorize?client_id=31a386eb-6205-4d20-b3c9-bb3d1de8f9db&redirect_uri=https%3A%2F%2Fauth.edds.dataciders.com%2F&response_type=code&scope=openid+email+profile&state=x",
+   "startHost": "auth.edds.dataciders.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/d0fe36bc-309f-420f-b210-ea78dece589e/oauth2/v2.0/authorize?client_id=7c265a94-10b6-4d16-8bd7-dc7694ebd40d&redirect_uri=https%3A%2F%2Fauth.apps.linear6.com%2F&response_type=code&scope=openid+profile+email&state=x",
+   "startHost": "auth.apps.linear6.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/f83c5a01-407b-45ed-b476-3b539e6db101/oauth2/v2.0/authorize?response_type=id_token&redirect_uri=https%3A%2F%2Funicef.pvt.rsn.cx%2F&client_id=e02799c5-bc3d-49d6-b006-098e60b65ba7&scope=openid+profile+email&state=x",
+   "startHost": "unicef.pvt.rsn.cx",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/8ce05edc-0d74-4847-9559-9ab7aeeaafa5/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fconvey-internal-dev.mg-analytics.nl%2F&client_id=ad652c5f-4563-462f-8088-c364a7629d09&scope=openid+profile+email+offline_access+https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&state=x",
+   "startHost": "convey-internal-dev.mg-analytics.nl",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/97758c10-a67d-4c00-b9e1-66cecc5c9daa/oauth2/v2.0/authorize?client_id=df04accd-88de-427e-b5e4-3d89972c3b7d&redirect_uri=https%3A%2F%2Fcontrol-panel.sucapp.com%2F&response_type=code&scope=openid+email+profile&state=x",
+   "startHost": "control-panel.sucapp.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/0dc74a0d-cb27-44da-aa24-25ac2b1c2277/oauth2/v2.0/authorize?client_id=1aeee179-8678-4039-b640-66f639475384&redirect_uri=https%3A%2F%2Fjira-dev-tmc-stargate-com.ap-northeast-1.waf.security.w3n.io%2F&response_type=code&scope=openid&state=x",
+   "startHost": "jira-dev-tmc-stargate-com.ap-northeast-1.waf.security.w3n.io",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/authorize?client_id=37d15bc0-cdf1-4de5-8c45-8fd665910fd9&redirect_uri=https%3A%2F%2Fdaaihub-daaihub-prechecks.microsoft.com%2F&response_type=code+id_token&scope=openid+profile+email+offline_access+user.readbasic.all&state=x",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/e2db22f8-240f-4d17-8089-739d25ebf541/oauth2/v2.0/authorize?response_type=code&client_id=88b887d3-c963-460d-ba87-2f84a0e81f1a&redirect_uri=https%3A%2F%2Fdashboard.disruptequity.com%2F&scope=openid+profile+email&state=x",
+   "startHost": "oneapp-tracker.dashboard.disruptequity.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/eb60fdaf-8d78-4294-b480-f433ccf29abe/oauth2/v2.0/authorize?client_id=60693ce9-3470-478d-aa3d-ea73a7bab11a&redirect_uri=https%3A%2F%2Fpostiz.ammermann.tech%2F&response_type=code&scope=openid+profile+email&state=x&code_challenge=x",
+   "startHost": "postiz.ammermann.tech",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/d1f7eef9-871a-453d-9996-403b8149d2b1/oauth2/v2.0/authorize?client_id=67ab9cec-a65c-424d-bcb2-cc797c09c311&redirect_uri=https%3A%2F%2Fauth-all-proxy3.safetica.cloud%2F&response_type=code&scope=openid+profile+email&state=x",
+   "startHost": "echo-proxy3.safetica.cloud",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/c536608f-1ce7-4ab4-8e70-8d041ce44ac1/oauth2/v2.0/authorize?client_id=a7a8c58e-1fd1-4abb-9241-1400c2c7bbb6&redirect_uri=https%3A%2F%2Foauth2user.thinkowl-test.com%2F&response_type=code&scope=user.read+openid+email+profile&state=x",
+   "startHost": "tbone-logs-mcp.internal.thinkowl-test.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/4a9527f8-1bf5-43d4-8358-68fa40133ea8/oauth2/v2.0/authorize?client_id=0c1d0790-0524-4550-b700-5bf03794f78d&redirect_uri=https%3A%2F%2Fticketsystem.greysolutions.de%2F&response_type=code&scope=openid+profile+email+offline_access+https%3A%2F%2Fgraph.microsoft.com%2FUser.Read+https%3A%2F%2Fgraph.microsoft.com%2FChat.Create+https%3A%2F%2Fgraph.microsoft.com%2FChatMessage.Send&state=x",
+   "startHost": "ticketsystem.greysolutions.de",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=c9a559d2-7aab-4f13-a6ed-e7e9c52aec87&redirect_uri=https%3A%2F%2Fforms.cloud.microsoft%2F&response_type=code&scope=openid+profile&state=x",
+   "startHost": "forms.office.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/4cde7cab-53ea-4cb8-9052-6748ece7567c/oauth2/v2.0/authorize?scope=openid&response_type=code&client_id=2ee48887-27ac-42ec-9620-6a727c4d936a&redirect_uri=https%3A%2F%2Flogin.test.itinero.dev%2F&state=x",
+   "startHost": "agency.test.itinero.dev",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/591669a0-183f-49a5-98f4-9aa0d0b63d81/oauth2/v2.0/authorize?client_id=54c687a0-7182-4f6c-a67c-7b9440fbc7fa&redirect_uri=https%3A%2F%2Faccount.blip.ai%2F&response_type=id_token&scope=openid+profile+email&state=x",
+   "startHost": "itaurh.desk.blip.ai",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/b223ef84-eb37-44e0-8ef9-6b666a35bdce/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Forderservice-dhub.laerdal.com%2F&client_id=5eb0a4b8-f6ce-4d21-93b6-23331589f3b8&scope=openid+profile+email&state=x",
+   "startHost": "orderservice-dhub.laerdal.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/f98695d3-cee0-4c99-b387-91a9e46e3677/oauth2/v2.0/authorize?client_id=6d64ae89-4d9c-4579-a54a-c63b8b3de88c&redirect_uri=https%3A%2F%2Flocalhost%3A44359%2F&response_type=code+id_token&scope=openid+profile&state=x",
+   "startHost": "dev.docusign.devamerigasapps.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/0a9bc7db-6c77-449f-8780-7adc882483df/oauth2/v2.0/authorize?client_id=eecd1990-b406-4c6e-9a73-5d0c0d1db3c2&redirect_uri=https%3A%2F%2Fvcloud.alt-payment.com%2F&response_type=id_token&scope=openid+profile&state=x",
+   "startHost": "vcloud-vm2.alt-payment.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/92b579dd-07c1-43bf-b289-e1e7ade47b74/oauth2/v2.0/authorize?client_id=3bf2410c-8e51-49d4-835f-dbcec358add2&redirect_uri=https%3A%2F%2Foauth.demo.tendalyzer.efs-solutions.at%2F&response_type=code&scope=openid+email+profile&state=x",
+   "startHost": "oauth.demo.tendalyzer.efs-solutions.at",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/6a51cff9-9fbf-4dea-9977-110bfbd6ed1b/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fapp-secure15.ictgroup.com.au%2F&client_id=29a1a638-97e0-47c7-849a-ab004cd7b1c8&scope=openid+profile+email&state=x",
+   "startHost": "app-secure15.ictgroup.com.au",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/dec17208-0098-4472-9a36-2d8016988ea3/oauth2/authorize?client_id=00000015-0000-0000-c000-000000000000&response_type=code+id_token&scope=openid+profile&redirect_uri=https%3A%2F%2Fgw.us-il104.gateway.prod.island.powerapps.com%2F&state=x",
+   "startHost": "pmsi-devkevin.operations.dynamics.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/authorize?client_id=74bcdadc-2fdc-4bb3-8459-76d06952a0e9&redirect_uri=https%3A%2F%2Fportal.manage.microsoft.com%2F&response_type=code&scope=openid+profile&state=x",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/21e9087c-4387-4655-beed-8392e1a03904/oauth2/authorize?client_id=250916a6-ccde-4655-93e0-6ed74e005023&redirect_uri=https%3A%2F%2Fjupus.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x&code_challenge=x",
+   "startHost": "stage.universe.internal.jupus.net",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/8940d322-177a-4ca9-aaf9-e7ab722f613c/oauth2/v2.0/authorize?client_id=cb385bc6-6f24-448a-be2d-f62a75260b93&redirect_uri=https%3A%2F%2Fteam.dogorama.app%2F&response_type=code&scope=openid+email+profile&state=x&code_challenge=x",
+   "startHost": "postal.team.dogorama.app",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/86fa1dc0-6d97-4dda-b388-bd951c3c490b/oauth2/v2.0/authorize?client_id=7ba4ef85-577c-4039-b3a7-0d4faa991420&redirect_uri=https%3A%2F%2Fvpn.twr.org%2F&response_type=code&scope=openid+openid+profile+email&state=x",
+   "startHost": "vpn.twr.org",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/bde4dffc-4b60-4cf6-8b04-a5eeb25f5c4f/oauth2/v2.0/authorize?client_id=4f828c8e-7320-45e4-878c-2eb2b8843072&scope=openid+profile+offline_access&redirect_uri=https%3A%2F%2Fmagentainfos.telekom.de%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "magentainfos.telekom.de",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/f62a3b87-8ad2-47c7-9838-1002444276d0/oauth2/v2.0/authorize?client_id=2725018b-431f-45a5-958c-5940ce3535d2&redirect_uri=https%3A%2F%2Fhub.csc.team%2F&response_type=code&scope=openid+profile+offline_access&state=x&code_challenge=x",
+   "startHost": "hub.csc.team",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ad5d7a84-4189-4a25-880c-927aca8cdbbe/oauth2/authorize?response_type=code&client_id=2001d388-9357-4ba3-9447-4320a128bfa4&scope=openid&redirect_uri=https%3A%2F%2Fn8nsso.inlumi.education%2F&state=x",
+   "startHost": "n8nsso.inlumi.education",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ec47f5ff-c7b8-4848-8659-11c2c424d120/oauth2/v2.0/authorize?client_id=ebd01795-18de-4283-a894-4692588d860e&scope=openid+profile+offline_access&redirect_uri=https%3A%2F%2Fmanagement-console.ledger-cache.myob.com%2F&response_type=code&state=x",
+   "startHost": "management-console.ledger-cache.myob.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=22ade1bc-19ec-4454-84ea-35297a95fb52&response_type=id_token&redirect_uri=https%3A%2F%2Fhelpdesk.osiristechnologies.co.uk%2F&scope=openid+profile+email&state=x",
+   "startHost": "helpdesk.osiristechnologies.co.uk",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/558f20b6-66d7-4447-b618-16bcdc5b9e46/oauth2/v2.0/authorize?client_id=13296bce-fed4-4a9b-9b05-a7522dcdfec6&scope=api%3A%2F%2F9963fd48-c1b6-4925-8120-4003bc9c0f58%2Faccess_as_user+openid+profile+offline_access&redirect_uri=https%3A%2F%2Fpms.estudiorodrigo.com%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "pms.estudiorodrigo.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/8c7a02b0-b409-4a14-8332-6772575f453b/oauth2/v2.0/authorize?client_id=fea1fbdb-d281-483b-8aaf-85236b161226&redirect_uri=https%3A%2F%2Fauth-qa.cloud.sartorius.com%2F&response_type=code&scope=openid+email+profile&state=x",
+   "startHost": "auth-qa.cloud.sartorius.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/1929b999-ed2e-4e65-87f3-ddf380135b08/oauth2/v2.0/authorize?client_id=5bf0b05e-f524-4c68-af38-1768eb72ae2e&redirect_uri=https%3A%2F%2Fit-support.wearewhisper.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "it-support.wearewhisper.com",
+   "scannedOn": "2026-12-25"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ed9aa516-5358-4016-a8b2-b6ccb99142d0/oauth2/authorize?client_id=2ff814a6-3304-4ab8-85cb-cd0e6f879c1d&response_type=id_token+code&redirect_uri=https%3A%2F%2Feastus-c3.azuredatabricks.net%2F&scope=openid3&state=x",
+   "startHost": "3cloudtraintrack.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/50e79852-3e9c-41c8-84fc-97a5079e0500/oauth2/v2.0/authorize?client_id=87d6ff37-3df5-410e-8227-52cb40c1112f&redirect_uri=https%3A%2F%2Fauth.internal.skolar.no%2F&response_type=code&scope=openid+email+profile+offline_access+User.Read&state=x",
+   "startHost": "analytics.internal.skolar.no",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/eeba9f8a-1782-49db-97d5-25b39850e59f/oauth2/authorize?client_id=24aa200d-5da6-450a-9acd-ad5e7e56718b&redirect_uri=https%3A%2F%2Ftraefikauth.auderli.com%2F&response_type=code&scope=openid+profile+email&state=x",
+   "startHost": "traefikauth.auderli.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/05d75c05-fa1a-42e7-9cf1-eb416c396f2d/oauth2/v2.0/authorize?client_id=faf99660-a7ea-4c41-abd2-c0caaefb9ae0&scope=faf99660-a7ea-4c41-abd2-c0caaefb9ae0%2F.default+openid+profile+offline_access&redirect_uri=https%3A%2F%2Fstar-dev.maersk.io%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "star-dev.maersk.io",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=6f2d169c-08f3-4a4c-a982-bcaf2d038c45&redirect_uri=https%3A%2F%2Fsso.wus.grafana.azure.com%2F&response_type=code&scope=openid+profile+offline_access+email+6f2d169c-08f3-4a4c-a982-bcaf2d038c45%2F.default&state=x&code_challenge=x",
+   "startHost": "grafana-20250211155924-dqgxd2ddatavarh4.wus.grafana.azure.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/603439c3-58ad-4a91-8ed3-b53e9a8677b3/oauth2/v2.0/authorize?client_id=b26bf7bd-4b0e-4ac3-84b1-c289072d4fd1&redirect_uri=https%3A%2F%2Fauth.udc-saas-prod.supportdash.techunicornpreprod.com%2F&response_type=code&scope=openid+profile+https%3A%2F%2Fgraph.microsoft.com%2F.default&state=x",
+   "startHost": "argocd-dev.udc-saas-prod.supportdash.techunicornpreprod.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/05d75c05-fa1a-42e7-9cf1-eb416c396f2d/oauth2/v2.0/authorize?client_id=24e1093f-36bd-4e36-8f97-01834a566312&redirect_uri=https%3A%2F%2Fsso.maersk.io%2F&response_type=code&scope=openid+email",
+   "startHost": "ocean-control-tower-dev.maersk.io",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/5d93cde7-f4ec-441c-9abc-c2bc12492808/oauth2/v2.0/authorize?client_id=a81c234d-8f4f-4b0f-982d-12b92ed5cac7&response_type=code&scope=openid+profile+email+offline_access+User.Read&redirect_uri=https%3A%2F%2Fhelpdesk.midlandgaragedoor.com%2F&state=x&code_challenge=x",
+   "startHost": "helpdesk.midlandgaragedoor.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/8a68db2a-b644-4701-a16c-4138398c7efc/oauth2/v2.0/authorize?client_id=cd2b803f-fc94-4ef2-b208-d395919f377d&redirect_uri=https%3A%2F%2Fvouch.bamtech.net%2F&response_type=code&scope=openid+profile+email&state=x",
+   "startHost": "staging.sbir-lod.bamtech.net",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/9dfb1a05-5f1d-449a-8960-62abcb479e7d/oauth2/v2.0/authorize?client_id=14b5f00b-1942-4f49-81a0-734327930d42&scope=openid+profile+offline_access&redirect_uri=https%3A%2F%2Ftest-operations-identity.iadb.org%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "test-operations-identity.iadb.org",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/f46c74ab-3df0-4c25-b29a-4036315fa5d6/oauth2/v2.0/authorize?client_id=de75edc5-6148-4978-8712-028a65e8396f&response_type=code&redirect_uri=https%3A%2F%2Fcorporate.techskill.com.au%2F&scope=openid+profile+email&state=x",
+   "startHost": "corporate.techskill.com.au",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ee02f46a-f18a-48ac-8bc5-50ae337ff038/oauth2/v2.0/authorize?client_id=09e5f985-798d-4bf4-a04c-4f455fa76396&redirect_uri=https%3A%2F%2Fportal.test.kusalava.de%2F&response_type=code&scope=openid+email+profile&state=x",
+   "startHost": "ticket.test.kusalava.de",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/03707e3f-f03c-40c7-8644-d07239923e18/oauth2/authorize?client_id=00c2f503-b206-4b86-a7fd-3231f72ed97d&redirect_uri=https%3A%2F%2Fguimadison.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x&code_challenge=x",
+   "startHost": "internal.guimadison.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/aadda40c-97d6-4321-a6ea-b27e5525411e/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Ftracker.swihsadev.com%2F&client_id=7dfef656-8507-4611-9c09-b9a5baefa6c1&scope=openid+profile+email&state=x",
+   "startHost": "tracker.swihsadev.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/65b7f243-3785-438b-a6f5-ebecebfae111/oauth2/v2.0/authorize?client_id=1c389d9b-d211-4bea-8e8f-d91b47950ca7&response_type=id_token&redirect_uri=https%3A%2F%2Fzendesk.unidadekumon.com.br%2F&scope=openid+profile+email&state=x",
+   "startHost": "zendesk.unidadekumon.com.br",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/5d93cde7-f4ec-441c-9abc-c2bc12492808/oauth2/v2.0/authorize?client_id=6efe5b87-7723-46d6-ac09-df15e2678af7&response_type=code&scope=openid+profile+email+offline_access+User.Read&redirect_uri=https%3A%2F%2Fstaging.helpdesk.midlandgaragedoor.com%2F&state=x&code_challenge=x",
+   "startHost": "staging.helpdesk.midlandgaragedoor.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/5f4b0329-7310-454a-bc25-9c767452f394/oauth2/v2.0/authorize?client_id=84d4ab88-bfea-45b8-b0cc-82482eee8da8&redirect_uri=https%3A%2F%2Fjoinmyclub.fit%2F&response_type=id_token&scope=openid+profile&state=x",
+   "startHost": "auth.joinmyclub.fit",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/33aa2eee-2528-419d-ba06-eef097bb539c/oauth2/authorize?client_id=9920775f-1476-4cc8-ac19-d0f72b6cddd7&redirect_uri=https%3A%2F%2Fhoneyhouse.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "internal.silkspun.app",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/338bd1e4-df93-4450-a288-54963913809c/oauth2/v2.0/authorize?client_id=f73f382c-2b5e-4375-936e-279a482742ce&response_type=code&redirect_uri=https%3A%2F%2Ffo.gpm.milanocortina2026.org%2F&scope=openid+profile+email&state=x",
+   "startHost": "accreditation.milanocortina2026.org",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ad78fca8-0e2b-4cc6-b251-4869604b3010/oauth2/authorize?client_id=a96e36c7-c3f8-4546-a2d2-27a9579637af&redirect_uri=https%3A%2F%2Fzero-industrial-56h-pages.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "zero-corporate.pages.dev",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=9199bf20-a13f-4107-85dc-02114787ef48&scope=https%3A%2F%2Foutlook.office.com%2F.default+openid+profile+offline_access&redirect_uri=https%3A%2F%2F52.98.179.226%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "52.98.179.226",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/f4c20ddb-8a16-4640-a3bd-c83d3921d2b5/oauth2/authorize?client_id=0056dc82-051e-4730-835f-f1212285777b&redirect_uri=https%3A%2F%2Frivetdoc-staff.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x&code_challenge=x",
+   "startHost": "rivetdoc-internal.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/fd799da1-bfc1-4234-a91c-72b3a1cb9e26/oauth2/v2.0/authorize?client_id=f3e7d131-6bac-4e02-a473-cdc0341a8756&scope=f3e7d131-6bac-4e02-a473-cdc0341a8756%2Fuser_impersonation+openid+profile+offline_access&redirect_uri=https%3A%2F%2Fwvard-dev-cvx.azurewebsites.net%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "wvard-dev.azure.chevron.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/168fa013-7efe-4309-8bec-c8373b83102c/oauth2/authorize?client_id=b531f4a2-cc20-4b10-ade6-cba38a676dd0&redirect_uri=https%3A%2F%2Faestusagency.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x",
+   "startHost": "tracker.aestus.agency",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/38ae3bcd-9579-4fd4-adda-b42e1495d55a/oauth2/v2.0/authorize?client_id=0ee61697-5254-4bea-9f9a-8ee10cf28b3f&response_type=code&redirect_uri=https%3A%2F%2Fmission-control.c2comms.cloud%2F&scope=openid+profile+email&state=x&code_challenge=x",
+   "startHost": "mission-control.c2comms.cloud",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/56beaa2e-1c55-49cc-b55c-3d28d899ffde/oauth2/v2.0/authorize?client_id=5e6523a2-12d7-4b3b-ae97-81870fc88f17&redirect_uri=https%3A%2F%2Fkunde.visueldata.dk%2F&response_type=code&scope=openid+profile+offline_access+User.Invite.All&state=x&code_challenge=x",
+   "startHost": "kunde.visueldata.dk",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/cf96ec7c-5b16-4439-bfb3-2a52c28b0369/oauth2/v2.0/authorize?client_id=33a07657-5788-48f0-a54f-11b849938c31&scope=openid+profile+email+offline_access&redirect_uri=https%3A%2F%2Fdev-portal.quickstoponline.com%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "dev-portal.quickstoponline.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/374f8026-7b54-4a3a-b87d-328fa26ec10d/oauth2/v2.0/authorize?client_id=1deb4b6e-6954-4c53-b4c8-2d902bdc446e&redirect_uri=https%3A%2F%2Foauth2.korea-search.poi.orbis.tomtom.com%2F&response_type=code&scope=openid+email+profile&state=x",
+   "startHost": "alertmanager.korea-search.poi.orbis.tomtom.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/729e116c-cf12-4f2e-8e2e-07c09a67f76b/oauth2/v2.0/authorize?client_id=ef3a0b06-ef9e-466b-ab56-7ede8627697e&redirect_uri=https%3A%2F%2Fint-vpno-cms.nutraq.com%2F&response_type=code&scope=openid+profile+offline_access+email&state=x&code_challenge=x",
+   "startHost": "int-vpno-cms.nutraq.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/23b1c05f-2ce7-48c9-a290-c8a66274a2f3/oauth2/authorize?client_id=00000015-0000-0000-c000-000000000000&response_type=code+id_token&scope=openid+profile&redirect_uri=https%3A%2F%2Fmohela-datam.operations.gov.microsoftdynamics.us%2F&state=x",
+   "startHost": "mohela-datamaossoap.operations.gov.microsoftdynamics.us",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ee301a11-6e51-4901-b7ea-5aa4f2fa958c/oauth2/authorize?client_id=734ccf21-4f3a-46a4-862b-9223ea73a3d9&redirect_uri=https%3A%2F%2Frgroupinternational.cloudflareaccess.com%2F&response_type=code&scope=openid&state=x&code_challenge=x",
+   "startHost": "fmg-ff-services1.ffv.fmg.r-group.com.au",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/09df7e57-39f5-4a04-b6d3-6c4c5aadcd01/oauth2/v2.0/authorize?client_id=04499a01-750e-40ae-b27e-a6da9d88bda8&response_type=code&redirect_uri=https%3A%2F%2Framtracking.compressedair.co.uk%2F&scope=offline_access+openid+profile&state=x&code_challenge=x",
+   "startHost": "ramtracking.compressedair.co.uk",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/3a912e3f-3894-42f4-b8c4-3fcf0825c463/oauth2/v2.0/authorize?client_id=f72ee42e-6f37-4c68-8cc0-7384d5f2de49&scope=openid+profile+email+offline_access&redirect_uri=https%3A%2F%2Fdinero.your-policy.ai%2F&response_type=code&state=x",
+   "startHost": "dinero.your-policy.ai",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/eaf489d6-50c7-470f-be05-30cafa2f665c/oauth2/v2.0/authorize?response_type=code+id_token&redirect_uri=https%3A%2F%2Fdevelopers.completesecurity.com.au%2F&client_id=cc9d74c7-14a7-40ba-b6b8-eaee38fee1fa&scope=openid+profile+email&state=x",
+   "startHost": "developers.completesecurity.com.au",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/6d1980c6-ec0b-45f0-9454-af2c03ab3a53/oauth2/authorize?response_type=code&client_id=32a82a00-1d8f-4059-b431-0f4f18a15a83&scope=openid&redirect_uri=https%3A%2F%2Finvoice.acmewidget.com%2F&state=x",
+   "startHost": "invoice.acmewidget.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/05d75c05-fa1a-42e7-9cf1-eb416c396f2d/oauth2/v2.0/authorize?client_id=c37fcdab-3ab9-406d-bdd2-af6c64578a2a&scope=api%3A%2F%2Fc37fcdab-3ab9-406d-bdd2-af6c64578a2a%2Faccess_as_user+openid+profile+offline_access&redirect_uri=https%3A%2F%2Femah-dev.maersk.io%2F&response_type=code&state=x&code_challenge=x",
+   "startHost": "emah-dev.maersk.io",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/c52c9747-1558-4fe7-bd74-7f944c2977af/oauth2/authorize?response_type=code&client_id=43a70687-3458-4e8b-8837-9974f7941eab&scope=openid&redirect_uri=https%3A%2F%2Ftrackit.co.calumet.wi.us%2F&state=x",
+   "startHost": "trackit.co.calumet.wi.us",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "microsoft",
+   "url": "https://login.microsoftonline.com/ae1a7724-4041-4462-a6dc-538cb199707e/oauth2/authorize?client_id=0b6ed511-ea5f-4c6d-9151-c21e0cb25cbf&redirect_uri=https%3A%2F%2Fmy-contact-info-test.powerappsportals.com%2F&response_type=code+id_token&scope=openid+profile&state=x",
+   "startHost": "my-contact-info-test.powerappsportals.com",
+   "scannedOn": "2026-12-24"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=d5f9d0afde1cfca6a20d&scope=read%3Aorg",
+   "startHost": "openvpn-certificate-service.deveniserv.de",
+   "scannedOn": "2026-12-15"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liORBXeRdTSoMoZk&redirect_uri=https%3A%2F%2Fauth.jrc-solutions.ovh%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.jrc-solutions.ovh",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liCRj6sdACxBeUDm&redirect_uri=https%3A%2F%2Fauth.agent.workshop.aenix.io%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.agent.workshop.aenix.io",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=e2e30a681ce763668e04&redirect_uri=https%3A%2F%2Faccess.securedrop.org%2F&response_type=code&scope=read%3Auser+read%3Aorg&state=x&code_challenge=x",
+   "startHost": "git.securedrop.org",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liVBoKulAO9VNM4y&redirect_uri=https%3A%2F%2Finternal.flockdeck.ai%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "internal.flockdeck.ai",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lipn3Q1Kp25mpA3w&redirect_uri=https%3A%2F%2Fjorgemarin.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "data.maptico.pro",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=d816fbccdbb8a025f253&redirect_uri=https%3A%2F%2Fmicael.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "postgres.micaelil.com",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li1alMcCXJcf0hP9&redirect_uri=https%3A%2F%2Fkaizenictau.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "kaizen-chief-of-staff-delivery.pages.dev",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liWxBGK7LbbXQrhK&redirect_uri=https%3A%2F%2Fmgpwppacbjjlnlqeelxu.supabase.co%2F&response_type=code&scope=user%3Aemail&state=x",
+   "startHost": "auth.tenevo.app",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=bb6865eee18ca00edc92&redirect_uri=https%3A%2F%2Foauth.docker03.netzkollektiv.com%2F&response_type=code",
+   "startHost": "traefik.docker03.netzkollektiv.com",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li4dhMemWn66c5SN&redirect_uri=https%3A%2F%2Fobservability.analytical-platform.service.justice.gov.uk%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "observability.analytical-platform.service.justice.gov.uk",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liJRCCAqUSD5W8HL&redirect_uri=https%3A%2F%2Fregenscheid.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "piv-standards.npages.org",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liFoHqNiomYfyBlZ&redirect_uri=https%3A%2F%2Fnanohostdemo.com%2F&scope=read%3Auser+user%3Aemail&state=x&code_challenge=x",
+   "startHost": "dict.nanohostdemo.com",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ctfrgpR9iCb589dO&redirect_uri=https%3A%2F%2Fhermes.qjhzzz1.com%2F&response_type=code&scope=read%3Auser&state=x&code_challenge=x",
+   "startHost": "hermes.qjhzzz1.com",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lifgvQWx2oaDsxsQ&redirect_uri=https%3A%2F%2Fkogamai.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "gta-control.kogamai.com",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liMhpoB10E3oOavo&redirect_uri=https%3A%2F%2Fauth.next.pactimo.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.next.pactimo.com",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lilrs1Q0xa4x2nxr&redirect_uri=https%3A%2F%2Fint-auth.jet.dev%2F&scope=read%3Aorg",
+   "startHost": "int-auth.jet.dev",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liGgdSV6q8YmgPTl&redirect_uri=https%3A%2F%2Fauth.hz-nbg1.destructuring-bind.org%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "crowdsec.hz-nbg1.destructuring-bind.org",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li2DfcIREq6iolYL&redirect_uri=https%3A%2F%2Ferrors.table-one.pro%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "errors.table-one.pro",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li6YWJZcBevRJv56&redirect_uri=https%3A%2F%2Fauth.phygineer.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.phygineer.com",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liJx7dNFabEb8lUL&redirect_uri=https%3A%2F%2Flellimecnar.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "passwords.miller.pub",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lipQCxiOtbpNeG85&redirect_uri=https%3A%2F%2Fsoftero.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "gps-tracker-dashboard.softero.dev",
+   "scannedOn": "2026-12-14"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liVZD1fUQJHCrvs5&redirect_uri=https%3A%2F%2Ftodo.kentekenopzoeken.nl%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "todo.kentekenopzoeken.nl",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liN0UT5rEm63M0QA&redirect_uri=https%3A%2F%2Fbank.bluejutzu.dev%2F&state=x",
+   "startHost": "bank.bluejutzu.dev",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liEid8Q26mqSRk9X&state=x",
+   "startHost": "compta.nexiostrategy.com",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23libDCzJpnpbYSgp1&redirect_uri=https%3A%2F%2Fbcr.fts360devapi.com%2F&scope=repo",
+   "startHost": "bcr.fts360devapi.com",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liU8kfIvuLaHtEk6&redirect_uri=https%3A%2F%2Fauth.zonagrigia.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.zonagrigia.com",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liJM7Ip3ysXi5EwC&redirect_uri=https%3A%2F%2Fmai-twin-d668.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "mai-twin-docs.pages.dev",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23litqa2Zo7te30euY&redirect_uri=https%3A%2F%2Fauth.workos.com%2F&scope=user%3Aemail&state=x",
+   "startHost": "nats.planboard.dev",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li9QIQAss1kJAOUu&redirect_uri=https%3A%2F%2Fauth.devclientnative.durak.ru%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.devclientnative.durak.ru",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=6f80e456b6092a29c0a7&redirect_uri=https%3A%2F%2Falerts.odin.devlabs.sans.org%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "alerts.odin.devlabs.sans.org",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li2ydXMFkk6SFNhW&redirect_uri=https%3A%2F%2Fprs.qopla.com%2F&scope=read%3Aorg&state=x",
+   "startHost": "onlineorder-pr340-ms.prs.qopla.com",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lixj3VctxM4DqZLN&redirect_uri=https%3A%2F%2Fvws.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "docs-internal.docustack.app",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23limgnTj6wzEYQJj9&redirect_uri=https%3A%2F%2Finternal.nyuolab.org%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "internal.nyuolab.org",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=0a69a612e49f02d9fec3&redirect_uri=https%3A%2F%2Fsmtpselfservice.macports.org%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "smtpselfservice.macports.org",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lik6ZLKX8FsouvnZ&redirect_uri=https%3A%2F%2Fauth.k8s.nau.ch%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.k8s.nau.ch",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liOJjUGIHiGgJAMB&redirect_uri=https%3A%2F%2Fakagifreeez.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "vcr2.akagifreeez.net",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?access_type=offline&client_id=5a593b54dc511b1875fe&redirect_uri=https%3A%2F%2Fauthenticate.kamel.network%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "authenticate.kamel.network",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23libgvYyaqzAPqzYf&redirect_uri=https%3A%2F%2Foauth.hpfd.dev%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "adsb-alertmanager.hpfd.dev",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liaTYQAd2dbLGel7&redirect_uri=https%3A%2F%2Fdex.thanawy.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "data-entry.thanawy.com",
+   "scannedOn": "2026-12-13"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv1.43971a9c2f20d0bd&redirect_uri=https%3A%2F%2Fauth.martrewes.xyz%2F&scope=read%3Auser&state=x",
+   "startHost": "track.martrewes.xyz",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lit7WroZDAzyFgPh&redirect_uri=https%3A%2F%2Frun.forge.practiv.io%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "forge-vpn.run.forge.practiv.io",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ctbUvWKnyzCgLUel&redirect_uri=https%3A%2F%2Fpfservice.998895.xyz%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "pfservice.998895.xyz",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li3XTD3ZPSMx5bNz&redirect_uri=https%3A%2F%2Fj4k4.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "github-os.j4k4.dev",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lipVNnQhbKh0h83I&scope=repo%2Cuser",
+   "startHost": "auth.finvers.hr",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liwzmByS7cK0VJPb&redirect_uri=https%3A%2F%2Fauth.studio4s.fr%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.studio4s.fr",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lirXuJ95yxUMf9jb&redirect_uri=https%3A%2F%2Ftight-bush-0cd4.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "abc.kaucus.org",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=34dba22c72b8d7641017&redirect_uri=https%3A%2F%2Fjsconfcl.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "auth.jsconf.dev",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23lipp8OXB9RUCiMya&state=x",
+   "startHost": "gloamwork.mikehollis.dev",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liKGVwxN765sxYiB&redirect_uri=https%3A%2F%2Ftracker.snaith.co%2F&scope=read%3Auser&state=x",
+   "startHost": "tracker.snaith.co",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=70e70f936ea5549a0928&redirect_uri=https%3A%2F%2Finternal-docs.siteworx.io%2F&scope=read%3Aorg+user%3Aemail&state=x",
+   "startHost": "www.internal-docs.siteworx.io",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li3vIdLlRH04dCnI&redirect_uri=https%3A%2F%2Fagent.tracker.tgworkspace.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "agent.tracker.tgworkspace.com",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ct7vWvjZF5baXOLG&redirect_uri=https%3A%2F%2Fidentity.jacons-corp.com%2F&scope=read%3Auser+user%3Aemail&state=x",
+   "startHost": "moneyflow.jacons-corp.com",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liR2k5yQPDnQ8uQB&redirect_uri=https%3A%2F%2Fidentity.7.azurestaticapps.net%2F&state=x",
+   "startHost": "blue-glacier-068bdbb03.7.azurestaticapps.net",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liMYWHR6vIwH1NlZ&redirect_uri=https%3A%2F%2Fecho-team.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "hermes.work-space.sh",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=8c73c3d543ca11ecec15&redirect_uri=https%3A%2F%2Fatlantis.internal.liferay.cloud%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "atlantis.internal.liferay.cloud",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23liSH2asVWZlT2Jz8&redirect_uri=https%3A%2F%2Fmoirai.lionrocklab.com%3A30556%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "moirai.lionrocklab.com",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liRbb4Z1now9EBAt&redirect_uri=https%3A%2F%2Fl5argentina.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "l5argentina-dashboard.pages.dev",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li9AzHo8zss860D0&redirect_uri=https%3A%2F%2Fnexiq.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "nexiq-docs.pages.dev",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lixz7pkuksaoj4lw&redirect_uri=https%3A%2F%2Fhermes.palimos.com.br%2F&response_type=code&scope=read%3Auser+user%3Aemail+read%3Aorg&state=x",
+   "startHost": "hermes.palimos.com.br",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li5SlbRa0BB4XhSF&redirect_uri=https%3A%2F%2Finternal-support-docs.cld.sr%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "internal-support-docs.cld.sr",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liCQWrL83NdJThWL&redirect_uri=https%3A%2F%2Fgithub.login.eniserv.de%2F&scope=repo%2Cread%3Auser%2Cuser%3Aemail",
+   "startHost": "github.login.eniserv.de",
+   "scannedOn": "2026-12-12"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liz1tKzi0gSRhmy8&redirect_uri=https%3A%2F%2Fauth.vm.diffcorp.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "agent-difweb-580-enasonov.vm.diffcorp.com",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liJ84RafC2EzG4sQ&redirect_uri=https%3A%2F%2Fprismalabs-dev.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "tonic-content-bank.pages.dev",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23liYU3YMwtOtRfNDW&redirect_uri=https%3A%2F%2Fauth.njop.de%2F&scope=read%3Auser&state=x",
+   "startHost": "vpn.njop.de",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23liTON0o2r7Bqcb3X&redirect_uri=https%3A%2F%2Fauth.workos.com%2F&state=x",
+   "startHost": "auth.tryarcanist.com",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liyk3e3jZMcq5F1y&redirect_uri=https%3A%2F%2Fautumn-sun-dae0.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "standards-docs.willdooit.net",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lil8wtdwrHda7K2w&redirect_uri=https%3A%2F%2Ftkat0.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "bookmark.internal.tkat0.dev",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liTwxZqcCkK2Qehc&redirect_uri=https%3A%2F%2Fadmin-fr-staging.internal.leadbay.app%2F&response_type=code&state=x",
+   "startHost": "admin-fr-staging.internal.leadbay.app",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li5p1y2shLnVWLTv&redirect_uri=https%3A%2F%2F53627.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "ops.support.poa.net",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ctvc22js2qWfiPmU&redirect_uri=https%3A%2F%2Fwayloai.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "internal-docs.wayloai.com",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liuC1g8ROLRS8l0j&redirect_uri=https%3A%2F%2Foauth.ssops.click%2F&response_type=code&scope=user%3Aemail+repo&state=x",
+   "startHost": "cpa.ssops.click",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ligoOwe10JAjc2oQ&redirect_uri=https%3A%2F%2Fdev.theaisechandbook.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "dev.theaisechandbook.com",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li97QsLbOMTm1Nre&redirect_uri=https%3A%2F%2Fdex.hosting.lh.jacum.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.hosting.lh.jacum.com",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liuzReaC8gWce1EE&redirect_uri=https%3A%2F%2Fdex.wachs.software%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "master.blob.mgmt.wachs.software",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=76aa6a048b92b823fe4f&redirect_uri=https%3A%2F%2Fsamboland.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "control.samc.io",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=b333ba3fdff41947432a&redirect_uri=https%3A%2F%2Fzaun-dex.binpar.online%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "zaun-login.binpar.online",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=e37913a4da667cdb33d8&redirect_uri=https%3A%2F%2Fylarod.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "chatgpt-next-web-d4j.pages.dev",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=6589c12e3426677f55c2&redirect_uri=https%3A%2F%2Fmindblast-games.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "ts-packages.pages.dev",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23lieFG10uOnChW4TN&redirect_uri=https%3A%2F%2Fauth.entire.io%2F&state=x",
+   "startHost": "sg.auth.entire.io",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=d8c828399d2253fd7276&redirect_uri=https%3A%2F%2Fhelp.github.com%2F&state=x",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lijjUqu4wwAQaq5J&redirect_uri=https%3A%2F%2Foauth-test.do.smikes.dev%2F&scope=read%3Aorg&state=x",
+   "startHost": "oauth-test.do.smikes.dev",
+   "scannedOn": "2026-12-11"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li3mv4zP3ouNGOiq&redirect_uri=https%3A%2F%2Fauth.dev-dailycode.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.dev-dailycode.com",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li3V2BfDDAbfmKwf&redirect_uri=https%3A%2F%2Fstratapex.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "qoc-internal.stratapex.app",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liaYgdET5PM7uQSr&redirect_uri=https%3A%2F%2Fdarwin-intelligence.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "darwin-docs-internal.pages.dev",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liYBJBSeWMYFOH6v&redirect_uri=https%3A%2F%2Fdex.glueopshosted.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "github-app-creator.glueopshosted.rocks",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23liVuaPhY8PcqiyCl&redirect_uri=https%3A%2F%2Fdex.lab.allinops.com.br%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.lab.allinops.com.br",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liBYaESHEZ5vXxa5&redirect_uri=https%3A%2F%2Fauth.fraction.jp%2F&state=x",
+   "startHost": "gmail-agent.fraction.jp",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lidtO1Hq0JsE19Y4&redirect_uri=https%3A%2F%2Fauth.jouhcard.com%2F&scope=repo%2Cuser",
+   "startHost": "auth.jouhcard.com",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liSklyWZcTZn9f8y&redirect_uri=https%3A%2F%2Fsweet-scene-b265.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "docs.internal.quettaflop.ai",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liL0Zx8W4F15ib3V&redirect_uri=https%3A%2F%2Fziyixi.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "graph-gateway.ziyixi.science",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lidh1o9s9InsjcZi&redirect_uri=https%3A%2F%2Fboogles.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "n5.boogawooga.co.uk",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=d9f55d61a59dfc920ff3&redirect_uri=https%3A%2F%2Fatlantis.internal.liferay.st%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "atlantis.internal.liferay.st",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liqKWCEXc84yOwCW&redirect_uri=https%3A%2F%2Fblack-mode-15aa.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "upload.wuwapedia.com",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liWPGvboRLwCpq7Z&redirect_uri=https%3A%2F%2Finternal.xubianai.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "internal.xubianai.com",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liUHMcdiVwPWRv6m&redirect_uri=https%3A%2F%2Fetylix.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "speedtest.etylix.com",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lidovt3AwYPwesui&redirect_uri=https%3A%2F%2Fhub.mxcli.org%2F&scope=read%3Auser&state=x",
+   "startHost": "packtrack.mxcli.org",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li7ZDpyCc0RLpUEY&redirect_uri=https%3A%2F%2Fcms-auth.unfuss.app%2F&scope=repo%2Cuser&state=x",
+   "startHost": "cms-auth.unfuss.app",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liXlhNUCtXYLNBsL&redirect_uri=https%3A%2F%2Fcyberlegion.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "docs.cyberlegion.dev",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv1.ce14d8b08488222f&redirect_uri=https%3A%2F%2Fdeliverybot.kimche.cl%2F&scope=user",
+   "startHost": "deliverybot.kimche.cl",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li3wEHRKlPjr1q8T&redirect_uri=https%3A%2F%2Fauth.qdr.cmconsulting-pl.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.qdr.cmconsulting-pl.com",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=3ec09e2e2ba2977971e1&redirect_uri=https%3A%2F%2Ftrustbank.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "oem-product-components.dev.trustbank-system.com",
+   "scannedOn": "2026-12-10"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liwvtKPuHcg58L4a&redirect_uri=https%3A%2F%2Fauth.qvist.dev%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.qvist.dev",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23liAVVqR7rN65N0em&redirect_uri=https%3A%2F%2Fgateway.de-braighter.cloud%2F&scope=read%3Aorg&state=x",
+   "startHost": "gateway.de-braighter.cloud",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liOMLWEUeayEV3jP&redirect_uri=https%3A%2F%2Faccess.gsio.ltd%2F&scope=read%3Auser+read%3Aorg&state=x",
+   "startHost": "accounts.gsio.ltd",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liQQCtn8BIqSaIwk&redirect_uri=https%3A%2F%2Fauth.deciphertech.io%2F&scope=repo%2Cuser&state=x",
+   "startHost": "auth.deciphertech.io",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23liLhhdMoD3ppQSFi&redirect_uri=https%3A%2F%2Fbilling.devocracy.cloud%2F&response_type=code&scope=read%3Auser+user%3Aemail&state=x&code_challenge=x",
+   "startHost": "billing.devocracy.cloud",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23litULg6yiQdgOhFm&redirect_uri=https%3A%2F%2Fsshermes.raulstartup.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "sshermes.raulstartup.com",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=01ab8ac9400c4e429b23&redirect_uri=https%3A%2F%2Fvscode.dev%2F&scope=read%3Auser+repo+user%3Aemail+workflow&state=x&code_challenge=x",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liceqcfl4xKXkZcX&redirect_uri=https%3A%2F%2Fauth.preview.carddeals.co%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.preview.carddeals.co",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23litEJA9q00eFqJ5p&redirect_uri=https%3A%2F%2Ftrack.angelplayer.org%2F&scope=&state=x",
+   "startHost": "track.angelplayer.org",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23linq8vja2JXfxzV0&redirect_uri=https%3A%2F%2F20qdcrt98f.execute-api.us-east-1.amazonaws.com%2F&state=x&code_challenge=x",
+   "startHost": "control.joewrites.com",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=4daf6f5241da2036baa6&redirect_uri=https%3A%2F%2Foauth2.coretechonomy.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "netdata.coretechonomy.com",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liEI78Rr11HOKJKY&redirect_uri=https%3A%2F%2Fcasemgmntpro.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "billing.spodglabs.com",
+   "scannedOn": "2026-12-09"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23likqp4f1FdVZ1M17&redirect_uri=https%3A%2F%2Fauth.wardplatform.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.wardplatform.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liVVD0q0lM5AIrII&scope=repo&state=x",
+   "startHost": "oauth.katacollection.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=45ba564756eb04a3d222&redirect_uri=https%3A%2F%2Fidentity.6.azurestaticapps.net%2F&state=x",
+   "startHost": "docs.bananasplitlabs.dev",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lipW4BxXGyGiiEAX&redirect_uri=https%3A%2F%2Flogs.internal.gm.juicyorange.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "logs.internal.gm.juicyorange.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lisPNoVXJbR1qbOF&redirect_uri=https%3A%2F%2Fboagent.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "login.boagent.co",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=00f703c29bc19b9c2819&redirect_uri=https%3A%2F%2Fidentity.5.azurestaticapps.net%2F&state=x",
+   "startHost": "demo-authent.manuel-doemer.ch",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=5527521fded6dc52f97e&redirect_uri=https%3A%2F%2Fdex.myoact.io%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "alertmanager.myoact.io",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liGRCRPG5d6DbP6q&redirect_uri=https%3A%2F%2Ftowerview.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "credit-staging.towerview.ai",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liHxbQaA887jV2CT&redirect_uri=https%3A%2F%2Fkraken.helixprime.cloud%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x&code_challenge=x",
+   "startHost": "smart-alarm.helixprime.cloud",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li64862mvJswRrL5&redirect_uri=https%3A%2F%2Fprimary-access.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "pr-582.preview.oakslot.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ctvgUFzSf07WqusE&redirect_uri=https%3A%2F%2Fauth.privy.io%2F&response_type=code&scope=&state=x",
+   "startHost": "hermes.ebits.cl",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li9QIQAss1kJAOUu&redirect_uri=https%3A%2F%2Fauth.devstand.durak.ru%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.devstand.durak.ru",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liTe7XxeCgtiVMIs&redirect_uri=https%3A%2F%2Fgrafana.ms.hippodigital.cloud%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "alertmanager.ms.hippodigital.cloud",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lidhPh2aixrWyrKL&redirect_uri=https%3A%2F%2Fid.metorial.com%2F&scope=user%3Aemail&state=x",
+   "startHost": "auth.metorial.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liKVRyxOfS9h9tky&redirect_uri=https%3A%2F%2Fshiny-lake-0b74.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "embodata.ai",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lidvILJQPDUKiBcG&redirect_uri=https%3A%2F%2Fnoxferna.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "noxferna.de",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=1be0e5049e741f78ca4d&redirect_uri=https%3A%2F%2Fauth.stably.ai%2F&response_type=code&scope=user%3Aemail&state=x",
+   "startHost": "auth.stably.ai",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv1.a971bc9451863aa9&redirect_uri=https%3A%2F%2Fauth.kater.ai%2F&response_type=code&scope=user%3Aemail&state=x",
+   "startHost": "auth.kater.ai",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lilxbdbsAvzzPk0f&redirect_uri=https%3A%2F%2Fargocd.tail021abe.ts.net%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "argocd.tail021abe.ts.net",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liFZwmtu6O98Lkm7&redirect_uri=https%3A%2F%2Fmaicteam.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "minio.maicpay.eu",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liIDx2a6K14RiDMN&redirect_uri=https%3A%2F%2Fhermes.lecoupsur.com%2F&response_type=code&scope=read%3Auser+user%3Aemail&state=x&code_challenge=x",
+   "startHost": "hermes.lecoupsur.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=1d81c2f9f69b8d160b8b&redirect_uri=https%3A%2F%2Fdex.mon.sefaria.org%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "alertmanager.mon.sefaria.org",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=9c8044f3b6ea284a1e46&redirect_uri=https%3A%2F%2Fdex.kubernetes.lib.umich.edu%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "macc.alerts.prometheus.lib.umich.edu",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liGMvznrdoESJ6gb&redirect_uri=https%3A%2F%2Fnodekat.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "docs-internal.nodekat.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lidT9cBiQhxsEfFp&redirect_uri=https%3A%2F%2Flogin.kleiner-gleich.de%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "login.kleiner-gleich.de",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liXVZzPFfeFot9fx&redirect_uri=https%3A%2F%2Flogs.internal.juicyorange.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "logs.internal.juicyorange.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li8X01sV1pz0aBgc&redirect_uri=https%3A%2F%2Fhumanbacked.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "pr-143-coreframe-docs-staging.humanbacked.com",
+   "scannedOn": "2026-12-08"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lir2QUNCvfqezZz5&redirect_uri=https%3A%2F%2Fdex.aws-prod.cielo.finance%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "openvpn-admin.aws-prod.cielo.finance",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?access_type=offline&client_id=c0545ef250dd2dae8b73&redirect_uri=https%3A%2F%2Fauthenticate.observe.northbound.app%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "authenticate.observe.northbound.app",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23li3mQyK9Ff0JxYKk&redirect_uri=https%3A%2F%2Fauth.apps.electropolis.es%2F&state=x&code_challenge=x",
+   "startHost": "app-analitica-clientes.apps.electropolis.es",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?access_type=offline&client_id=Ov23liqIpkxUc63d8kOc&redirect_uri=https%3A%2F%2Fmemory-auth.thesobercoder.in%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "memory-auth.thesobercoder.in",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liZkQe7Gkx8LmKJi&redirect_uri=https%3A%2F%2Fdeveloper-service.kebormed.com%2F&response_type=code&scope=read%3Auser&state=x",
+   "startHost": "developer-service.kebormed.com",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liacChlymfzZTrVr&redirect_uri=https%3A%2F%2Fsm.betstamp.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "umbra-login.betstamp.com",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv1.f2b7be412024131e&redirect_uri=https%3A%2F%2Fkonn-san.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "discord-resume-upload.konn-san.com",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lioobhVCXoHuNYV3&redirect_uri=https%3A%2F%2Fterm.w47s0n.dev%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "hermes.w47s0n.dev",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=98488b8d936c0fb7158e&redirect_uri=https%3A%2F%2Fuss-pages.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "uss-specs-with-github-actions-and-cloudflare-pages.pages.dev",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liFhAYwYNJxY2q0D&redirect_uri=https%3A%2F%2Fagent.updategame.ir%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x&code_challenge=x",
+   "startHost": "agent.updategame.ir",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liLfEmh2ectdlG5W&redirect_uri=https%3A%2F%2Fauth.apps.qix.it%2F&response_type=code&scope=user%3Aemail+read%3Auser+read%3Aorg&state=x",
+   "startHost": "auth.apps.qix.it",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=26114075e0f90e6df6d4&redirect_uri=https%3A%2F%2Fdex.dev.sefaria.org%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "alertmanager.dev.sefaria.org",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liqePR4dWKc0Oand&redirect_uri=https%3A%2F%2Fcrms-auth.vexeye.dev%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "crms-auth.vexeye.dev",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23likxrhogP9ODl7Yv&redirect_uri=https%3A%2F%2Faipost.foodgreen.com.tw%2F&state=x",
+   "startHost": "aipost.foodgreen.com.tw",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=2f4c5c3bbf491a27690c&redirect_uri=https%3A%2F%2Fwww.ixsystems.com%2F&response_type=code&scope=read%3Auser%2Cuser%3Aemail&state=x",
+   "startHost": "www.ixsystems.com",
+   "scannedOn": "2026-12-07"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23limh5qffKZoJXg22&redirect_uri=https%3A%2F%2Ftournamenti.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "internal.tournamenti.dev",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liGoR1xS9LHv5x8M&redirect_uri=https%3A%2F%2Fgh.simplerauth.com%2F&scope=user%3Aemail&state=x&code_challenge=x",
+   "startHost": "gh.simplerauth.com",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=8f5cc51fb60b78473f16&redirect_uri=https%3A%2F%2Fsukka.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "jp-softbank-ssh.noc.one",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liXgZN9NsDi9BnKK&redirect_uri=https%3A%2F%2Fhkhbc.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "github-approver-pages.pages.dev",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liTXccd74T0ULm43&redirect_uri=https%3A%2F%2Fcms-auth.ooblik.com%2F&scope=repo+user",
+   "startHost": "cms-auth.ooblik.com",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?access_type=offline&client_id=Ov23libEs8OhA3BXPGBk&redirect_uri=https%3A%2F%2Fauth.glossary.ubiq.is%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.glossary.ubiq.is",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lit93TLTd5ZYGPAs&redirect_uri=https%3A%2F%2Fbitter-queen-7e4e.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "feedback.erithion.com",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liUzentH0FvHHJKF&redirect_uri=https%3A%2F%2Fauth.pgoell.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.pgoell.com",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=b87977e571a480068625&redirect_uri=https%3A%2F%2Faccount.composer.space%2F&scope=read%3Auser%2Cread%3Aorg&state=x",
+   "startHost": "account.composer.space",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23listlkD1XuaYdbCm&redirect_uri=https%3A%2F%2Fauth.dev.smallfi.sh%2F&response_type=code&scope=read%3Aorg+read%3Auser+user%3Aemail&state=x",
+   "startHost": "auth.dev.smallfi.sh",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=ad21abe4c1fc32db8443&redirect_uri=https%3A%2F%2Fauth-qa.internal.wantedly.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "ats-graphql-gateway-qa.internal.wantedly.com",
+   "scannedOn": "2026-12-06"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=10e6cdde598f634024a0&redirect_uri=https%3A%2F%2Fdex.prod.i.flockpool.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "alertmanager.prod.i.flockpool.com",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liwpzGgQxrCxMMoj&redirect_uri=https%3A%2F%2Fmonitoring.k8s.dataahead.de%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "monitoring.k8s.dataahead.de",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ct11Rz5hpRpsBEKd&redirect_uri=https%3A%2F%2Fknihy.inven.cz%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "kod.inven.cz",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liajWHc3YiUv7xdu&redirect_uri=https%3A%2F%2Fauth.kmin.io%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.kmin.io",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li3Xxqw9AbpAp0m2&redirect_uri=https%3A%2F%2Fhelper.menteous.com%2F&state=x",
+   "startHost": "helper.menteous.com",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liqn8TBKYllPOkC2&redirect_uri=https%3A%2F%2Fmaghzaz.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "alertmanager.shifa.ma",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lieuxLJXSbSIES7L&redirect_uri=https%3A%2F%2Fauth.pradeepr.cloud%2F&response_type=code&scope=user%3Aemail&state=x",
+   "startHost": "auth.pradeepr.cloud",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lig019ub4slPxaAM&redirect_uri=https%3A%2F%2Ffernandoasensiogros01.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "mobile-auth.whats-left.app",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liqL5ZLojaZmvBuV&redirect_uri=https%3A%2F%2Fhomolog.v2.auth.alfatracking.com.br%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "homolog.v2.storage.alfatracking.com.br",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liaisDzkudTAzqK8&redirect_uri=https%3A%2F%2Fleader.sqs.chat%2F&scope=read%3Auser&state=x",
+   "startHost": "leader.sqs.chat",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li9LTJTbWk2kgq2d&redirect_uri=https%3A%2F%2Ffsbl.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "cfzt-auth-login.webservice.sh",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lic1lXbO0tstZurU&redirect_uri=https%3A%2F%2Ffox-directories.cloudflareaccess.com%2F&response_type=code&scope=user%3Aemail%2Cread%3Aorg&state=x",
+   "startHost": "accounting.o-bi.com",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=556a5e8e9690b75a09b5&redirect_uri=https%3A%2F%2Falerts-prod.meshbot.co%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "alerts-prod.meshbot.co",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li5UuT8aUHiZQYBg&redirect_uri=https%3A%2F%2Fauth.preview.clouds.so%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.preview.clouds.so",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23ctYhQAr3fZSTb1Tv&redirect_uri=https%3A%2F%2Fauth.dbpprt.com%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "hermes.dbpprt.com",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liomTvXVRdOmmYcM&redirect_uri=https%3A%2F%2Fauth.bjornslingerland.nl%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.bjornslingerland.nl",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23liYJBEpXsfOJGPrn&redirect_uri=https%3A%2F%2Fbouncer.research.rsync-builder.xyz%2F&state=x&code_challenge=x",
+   "startHost": "bouncer.research.rsync-builder.xyz",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=7124156e3a7a6fd07a6d",
+   "startHost": "services.exolin.org",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23li8MVZLgdU2v9Rmr&redirect_uri=https%3A%2F%2Fpo.maiaone.net%2F&state=x",
+   "startHost": "po.maiaone.net",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liVYAHhcgFd46unZ&redirect_uri=https%3A%2F%2Fdev.edler.ai%2F&state=x",
+   "startHost": "billing.dev.edler.ai",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Iv23li7Qz27LizNIZBcI&redirect_uri=https%3A%2F%2Fgrafana.management.datacdn.de%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "grafana.management.datacdn.de",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23liw7DoKWxdZp0oPR&redirect_uri=https%3A%2F%2Fpr-tracker.performx.dev%2F&state=x",
+   "startHost": "pr-tracker.performx.dev",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23licAcVewhJ0VSGMF&redirect_uri=https%3A%2F%2Finfra.voxgateway.ai%2F&response_type=code&scope=read%3Aorg+user%3Aemail&state=x",
+   "startHost": "infra.voxgateway.ai",
+   "scannedOn": "2026-12-05"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23likQOn6vzucY9ld2&scope=repo&state=x",
+   "startHost": "oauth.sixdegreesaway.com",
+   "scannedOn": "2026-12-04"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23lip0qoDPi0nU1lO7&redirect_uri=https%3A%2F%2Fn8n.t-lechner.at%2F&response_type=code&scope=user%3Aemail+read%3Aorg&state=x",
+   "startHost": "auth.t-lechner.at",
+   "scannedOn": "2026-12-04"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=d2846a907ab3415542b2&redirect_uri=https%3A%2F%2Fauth-tier-2.tools.c3spectra.com%2F&response_type=code&scope=read%3Aorg+user%3Aemail&state=x",
+   "startHost": "auth-tier-2.tools.c3spectra.com",
+   "scannedOn": "2026-12-04"
+  },
+  {
+   "provider": "github",
+   "url": "https://github.com/login/oauth/authorize?client_id=Ov23li1H9JVBHSc091Cu&redirect_uri=https%3A%2F%2Fhermes-hq.dtechdigital.com.br%2F&scope=&state=x&code_challenge=x",
+   "startHost": "hermes-hq.dtechdigital.com.br",
+   "scannedOn": "2026-12-04"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?response_type=code&redirect_uri=https%3A%2F%2Fauth.ufplanets.com%2F&scope=identify+guilds+guilds.members.read&client_id=1425577209179148348",
+   "startHost": "auth.ufplanets.com",
+   "scannedOn": "2026-12-02"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1551955677579190282&redirect_uri=https%3A%2F%2Fstudio-bot.pro%2F&response_type=code&scope=identify+email+guilds&state=x",
+   "startHost": "studio-bot.pro",
+   "scannedOn": "2026-12-02"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1574941559013773443&redirect_uri=https%3A%2F%2Fowner.lazeclient.com%2F&response_type=code&scope=identify&state=x&code_challenge=x",
+   "startHost": "owner.lazeclient.com",
+   "scannedOn": "2026-12-02"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1539917963866415114&response_type=code&redirect_uri=https%3A%2F%2Fbingo.thebrokenscript.net%2F&scope=identify",
+   "startHost": "bingo.thebrokenscript.net",
+   "scannedOn": "2026-12-02"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1562887737491853393&redirect_uri=https%3A%2F%2Fsupport.playhazemc.net%2F&response_type=code&scope=identify&state=x",
+   "startHost": "support.playhazemc.net",
+   "scannedOn": "2026-12-02"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?client_id=1274048370775687198&redirect_uri=https%3A%2F%2Fdashboard.discordmessageplannerbot.com%2F&response_type=code&scope=identify+guilds&state=x",
+   "startHost": "dashboard.discordmessageplannerbot.com",
+   "scannedOn": "2026-12-02"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?response_type=code&client_id=1569910244145102858&scope=identify&redirect_uri=https%3A%2F%2Fadjustments.renaissance.ph%2F&state=x",
+   "startHost": "adjustments.renaissance.ph",
+   "scannedOn": "2026-12-02"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1500985656745267330&redirect_uri=https%3A%2F%2Froleverify.132-226-3-144.nip.io%2F&response_type=code&scope=identify+guilds&state=x",
+   "startHost": "roleverify.132-226-3-144.nip.io",
+   "scannedOn": "2026-12-01"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1574178673932771429&redirect_uri=https%3A%2F%2Fauth.rabbit.llc%2F&response_type=code&scope=email+guilds+guilds.members.read+identify&state=x",
+   "startHost": "auth.rabbit.llc",
+   "scannedOn": "2026-12-01"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1525632590751731833&redirect_uri=https%3A%2F%2Fcrosscurrentracing.com%2F&response_type=code&scope=identify&state=x",
+   "startHost": "data.crosscurrentracing.com",
+   "scannedOn": "2026-12-01"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1511793094847365242&redirect_uri=https%3A%2F%2Fdiscordadmin.teapk.gg%2F&response_type=code&scope=identify&state=x",
+   "startHost": "discordadmin.teapk.gg",
+   "scannedOn": "2026-11-30"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?response_type=code&client_id=884988587987324939&scope=identify+guilds+guilds.join+email&redirect_uri=https%3A%2F%2Fverify.guildmergers.com%2F&state=x",
+   "startHost": "discord.aerisvgc.com",
+   "scannedOn": "2026-11-30"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1550747467002290276",
+   "startHost": "mjhelper-bot-redirect.pages.dev",
+   "scannedOn": "2026-11-30"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?client_id=1455538262772023296&redirect_uri=https%3A%2F%2Fdcauth.pages.dev%2F&response_type=code&scope=identify&state=x",
+   "startHost": "dcauth.pages.dev",
+   "scannedOn": "2026-11-30"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1506324980130906232&redirect_uri=https%3A%2F%2Fstaging.discordadmin.teapk.gg%2F&response_type=code&scope=identify&state=x",
+   "startHost": "staging.discordadmin.teapk.gg",
+   "scannedOn": "2026-11-30"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1568326089728590076&redirect_uri=https%3A%2F%2Fvaultcord.win%2F&response_type=code&scope=identify+guilds.join&state=x",
+   "scannedOn": "2026-11-30"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1441120712243810509&redirect_uri=https%3A%2F%2Fgatorvalley.org%2F&scope=identify+email&response_type=code&state=x",
+   "startHost": "support.gatorvalley.org",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?client_id=1528097974465335517&redirect_uri=https%3A%2F%2Fmoneyglitch.gg%2F&response_type=code&scope=identify&state=x",
+   "startHost": "video.moneyglitch.gg",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1576522307466428556&redirect_uri=https%3A%2F%2Fauthentik.garrigue.me%2F&response_type=code&scope=email+guilds+guilds.members.read+identify&state=x",
+   "startHost": "authentik.garrigue.me",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?client_id=1523681196842946640&redirect_uri=https%3A%2F%2Fmo2-secure-map.pages.dev%2F&response_type=code&scope=identify",
+   "startHost": "mo2-secure-map.pages.dev",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1510673476585918464&redirect_uri=https%3A%2F%2Ftmysteriando.zrh.vpn.shyym.com%2F&response_type=code&scope=identify&state=x",
+   "startHost": "tmysteriando.zrh.vpn.shyym.com",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1554811440735723530&redirect_uri=https%3A%2F%2Fdmservice.p-e.kr%2F&response_type=code&scope=identify&state=x",
+   "startHost": "dmservice.p-e.kr",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1555585399684862024&response_type=code&redirect_uri=https%3A%2F%2Fauth.vanguards.gg%2F&scope=identify+guilds.members.read&state=x",
+   "startHost": "depth.vanguards.gg",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1294787000100192316&redirect_uri=https%3A%2F%2Fvaultcord.win%2F&response_type=code&scope=identify+guilds.join&state=x",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1575804876724637729&redirect_uri=https%3A%2F%2Fauth-bloxlink.com%2F&response_type=code&scope=identify+email&state=x&code_challenge=x",
+   "startHost": "auth-bloxlink.com",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1565252540621127711&redirect_uri=https%3A%2F%2Fcontrol.ptun.me%2F&response_type=code&scope=identify&state=x",
+   "startHost": "control.ptun.me",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?response_type=code&client_id=1564638642113085530&scope=identify&redirect_uri=https%3A%2F%2Fpm.themaddenacademy.com%2F&state=x&code_challenge=x",
+   "startHost": "pm.themaddenacademy.com",
+   "scannedOn": "2026-11-29"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1570611328282927206&response_type=code&redirect_uri=https%3A%2F%2Fdash-discord-bots.quc.fr%2F&scope=identify&state=x",
+   "startHost": "admin-discord-bots.quc.fr",
+   "scannedOn": "2026-11-28"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1277677102258454649&redirect_uri=https%3A%2F%2Fverify.skyhighv.net%2F&response_type=code&scope=identify+guilds.join+guilds+email",
+   "startHost": "verify.skyhighv.net",
+   "scannedOn": "2026-11-28"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=308667680842579981&redirect_uri=https%3A%2F%2Fauth.united-blueberries.de%2F&response_type=code&scope=identify&state=x",
+   "startHost": "wl.united-blueberries.de",
+   "scannedOn": "2026-11-28"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1326111676352692270&redirect_uri=https%3A%2F%2Fverify.outcastrbx.com%2F&response_type=code&scope=identify+connections+role_connections.write&state=x",
+   "startHost": "verify.outcastrbx.com",
+   "scannedOn": "2026-11-28"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1444264949558804481&redirect_uri=https%3A%2F%2Fmap.elysiumrp.fr%2F&response_type=code&scope=identify+guilds.members.read&state=x",
+   "startHost": "core.elysiumrp.fr",
+   "scannedOn": "2026-11-28"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?client_id=1395788197908316250&scope=identify+guilds.join+email+guilds&response_type=code&redirect_uri=https%3A%2F%2Fverify.venomcommunity.com%2F&state=x",
+   "startHost": "verify.venomcommunity.com",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1037404893822074991&permissions=67585&scope=bot+applications.commands",
+   "startHost": "discord-kitchen.pages.dev",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1575893408206037012&redirect_uri=https%3A%2F%2Fsupport.onboardops.org%2F&response_type=code&scope=identify+guilds",
+   "startHost": "support.onboardops.org",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1053402954306162748&redirect_uri=https%3A%2F%2Fapp-dev.ticketbot.xyz%2F&response_type=code&scope=identify+guilds+email+guilds.members.read&state=x",
+   "startHost": "cp-dev.ticketbot.xyz",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1447458400484196443&redirect_uri=https%3A%2F%2Fauth.ryo0121.com%2F&response_type=code&scope=identify&state=x",
+   "startHost": "auth.ryo0121.com",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?response_type=code&client_id=1535923901266264134&scope=identify+guilds.members.read&redirect_uri=https%3A%2F%2Fauth.owc.events%2F&state=x",
+   "startHost": "internal.owc.events",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1510934374340628500&redirect_uri=https%3A%2F%2Fauth.9arm.co%2F&response_type=code&scope=email+guilds+guilds.members.read+identify&state=x",
+   "startHost": "auth.9arm.co",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1489367303224299656&response_type=code&redirect_uri=https%3A%2F%2Fchecker.thealphadevs.com%2F&scope=identify+guilds&state=x",
+   "startHost": "checker.thealphadevs.com",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?response_type=code&client_id=1573457105757806702&scope=identify+guilds.join&redirect_uri=https%3A%2F%2Flukonshop-verify.duckdns.org%2F&state=x",
+   "startHost": "lukonshop-verify.duckdns.org",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1575118048921256108&response_type=code&redirect_uri=https%3A%2F%2Fverify-map.srcore.dev%2F&scope=identify+email+guilds+guilds.members.read&state=x",
+   "startHost": "verify-map.srcore.dev",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1492075857341321339&redirect_uri=https%3A%2F%2Fphn.swiss-hacking-challenge.com%2F&response_type=code&scope=identify+email&state=x&code_challenge=x",
+   "startHost": "phn.swiss-hacking-challenge.com",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=491628430748680193",
+   "startHost": "postoad.beastslash.com",
+   "scannedOn": "2026-11-27"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1519355625161756682&response_type=code&scope=identify&redirect_uri=https%3A%2F%2Fesmp.fun%2F&state=x",
+   "startHost": "docs.prooflineac.fun",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1317944173482999849&permissions=75776&scope=applications.commands+bot",
+   "startHost": "discordbot.upgrader.cc",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?client_id=1575312329271152761&redirect_uri=https%3A%2F%2Flogin.accessre.quest%2F&response_type=code&scope=email+identify&state=x",
+   "startHost": "login.accessre.quest",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1563961560618242179&response_type=code&redirect_uri=https%3A%2F%2Fshootingpoint.xyz%2F&scope=identify&state=x",
+   "startHost": "shootingpoint.xyz",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1364660054074200104&permissions=2147535872&scope=bot+applications.commands",
+   "startHost": "discord.oddsteamreviews.com",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?client_id=932302788506042430&redirect_uri=https%3A%2F%2Fdiscord.com%2F&response_type=code&scope=identify&response_type=token&scope=identify",
+   "startHost": "aircrafts-verify.pages.dev",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1365651983528362085&redirect_uri=http%3A%2F%2Fauth.leafmc.one%2F&response_type=code&scope=identify+connections+role_connections.write",
+   "startHost": "auth.leafmc.one",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=775337312380387348&response_type=code&redirect_uri=https%3A%2F%2Fsmh.sa%2F&scope=identify+guilds.join&state=x",
+   "startHost": "smh.sa",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/api/oauth2/authorize?response_type=code&client_id=853327905357561948&scope=identify+guilds+applications.commands&redirect_uri=https%3A%2F%2Fappy.bot%2F&state=x",
+   "startHost": "appy.bot",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1531727460356456628&redirect_uri=https%3A%2F%2Fnamauth.sakustream.win%2F&response_type=code&scope=identify&state=x",
+   "startHost": "auth.getnam.xyz",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1462213349638017223&redirect_uri=https%3A%2F%2Fhermes.app.vrts.me%2F&response_type=code&scope=identify&state=x",
+   "startHost": "hermes.app.vrts.me",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1145123360917954660&redirect_uri=https%3A%2F%2Fupdater.notzyprox.info%2F&response_type=code&scope=identify&state=x",
+   "startHost": "updater.notzyprox.info",
+   "scannedOn": "2026-11-26"
+  },
+  {
+   "provider": "discord",
+   "url": "https://discord.com/oauth2/authorize?client_id=1528105004571955392&response_type=code&redirect_uri=https%3A%2F%2Frankhouse.app%2F&scope=identify+guilds.members.read&state=x",
+   "startHost": "support.rankhouse.app",
+   "scannedOn": "2026-11-25"
+  }
+ ]
+}

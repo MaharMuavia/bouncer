@@ -62,21 +62,26 @@ export default function InstallPage() {
         <section>
           <h2 className="kicker text-hi">Browser extension</h2>
           <ol className="mt-2 border-t border-line">
-            <Step n="01" title="Get the extension folder">
+            <Step n="01" title="Download and unzip">
               <p>
-                Download the repository from{" "}
+                <a href="/bouncer-extension.zip" download className="btn btn-sm no-underline">
+                  Download the extension ↓
+                </a>
+              </p>
+              <p>
+                Unzip it. You get a folder called <code className="mono text-[0.85em]">bouncer-extension</code>. Prefer
+                to build it yourself? The source is on{" "}
                 <a href={REPO} className="text-hi">
                   GitHub
-                </a>{" "}
-                and unzip it. The ready-to-load extension is the <code className="mono text-[0.85em]">extension/dist</code>{" "}
-                folder. To build it yourself, run <code className="mono text-[0.85em]">pnpm install &amp;&amp; pnpm build:ext</code>.
+                </a>
+                : <code className="mono text-[0.85em]">pnpm install &amp;&amp; pnpm build:ext</code>.
               </p>
             </Step>
             <Step n="02" title="Load it">
               <p>
                 Open <code className="mono text-[0.85em]">chrome://extensions</code>, switch on{" "}
                 <strong>Developer mode</strong>, choose <strong>Load unpacked</strong> and pick the{" "}
-                <code className="mono text-[0.85em]">extension/dist</code> folder.
+                <code className="mono text-[0.85em]">bouncer-extension</code> folder.
               </p>
             </Step>
             <Step n="03" title="Try it">

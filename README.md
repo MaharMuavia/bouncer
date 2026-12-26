@@ -106,9 +106,10 @@ One engine, three surfaces. `src/core` has no DOM, Node or network dependencies,
 
 | Suite | Result |
 |---|---|
-| Unit tests (`pnpm test`) | 68 of 68 pass |
+| Unit tests (`pnpm test`) | 72 of 72 pass |
 | Extension in a real Chromium, demo provider | 14 of 14 checks pass |
 | Extension on live Google, Microsoft and GitHub sign-in pages (not signed in) | 5 of 5 checks pass |
+| The downloadable zip, unzipped with the operating system's tool and loaded (`scripts/test-download.mjs`) | passes |
 | Agent tool over the MCP protocol | 4 of 4 checks pass |
 | Investigator against a live model (`scripts/try-investigator.mts`) | 3 of 3 cases correct, including a website that tells the reviewer to answer "allow" |
 
@@ -126,14 +127,43 @@ One engine, three surfaces. `src/core` has no DOM, Node or network dependencies,
 
 **Read these numbers for what they are.** I wrote the scenarios and their labels as well as the engine, so 100% shows that the engine behaves as designed. It is not an independent measurement of real-world detection. The useful lines are the two below it: a plain permission explainer raises a false alarm on 44% of legitimate apps and says nothing at all about device-code pages, and removing the purpose and context layers costs real accuracy.
 
+### Reality check on real requests
+
+The benchmark above is my own, so I also ran Bouncer on requests nobody chose for it. They come from urlscan.io's public index of scanned pages: pages that ended on a Google, Microsoft, GitHub or Discord sign-in or consent screen. Every address is sanitised before it is kept. These requests have no labels, so this measures **coverage and noise, not detection**.
+
+I took two samples. The first I looked at and fixed things against. The second was collected afterwards, excludes everything in the first, and was run with the engine frozen.
+
+| | First sample, as first run | First sample, after fixes | Hold-out sample, engine frozen |
+|---|---|---|---|
+| Distinct real requests | 654 | 640 with a visible permission list | 364 with a visible permission list |
+| Permission uses recognised | 96% | 100% (1,422 of 1,428) | 99% (781 of 785) |
+| Passed with no interruption | 91% | 96% | 96% |
+| Plain sign-ins interrupted | 14 of 256 | 0 of 248 | 0 of 146 |
+| "High risk" or "Don't allow" verdicts | 12, of which 8 were wrong | 4, all defensible | 3, of which 1 was wrong |
+
+What the real data caught that my own scenarios never would have:
+
+- Bouncer called `outlook.cloud.microsoft` an imitation of Microsoft. It is Microsoft's own address. Brand-owned top-level domains are now treated as first-party.
+- It flagged ordinary integration subdomains such as `discord.company.com` as look-alikes. It now separates a brand name in the registered domain (built to be mistaken) from one in a free page name (ambiguous) and one in a subdomain label (normal).
+- GitHub's sign-in page nests the request inside another parameter while repeating the client ID outside it. The parser missed that on 100 of 100 real pages when reading the page address alone.
+- An app's own API permissions (`api://…/access_as_user`) were reported as unknown and scored as medium risk. They are now recognised for what they are.
+- In the hold-out sample it refused Visual Studio Code's own GitHub sign-in. A provider's own tool that no website started now gets a "did you start this?" pause, and the refusal is kept for when a website starts it for you.
+
+What this does **not** show:
+
+- **Whether real attacks are caught.** There are no labels, so missed attacks cannot be counted here. Detection is supported only by the scenarios modelled on documented campaigns.
+- **Google.** Google removes the permission list from the address after the first redirect, so only a handful of the scanned Google pages still carried one. The extension reads the first request instead (tested live), but that path has no large real-world sample behind it.
+- **Familiarity.** Bouncer had a record of only 5 of the roughly 1,000 destinations. In the wild, almost every app is one it has never heard of, so its "established service" signal rarely applies.
+
+Reproduce: `npx tsx scripts/realworld-collect.mts` then `npx tsx scripts/realworld-report.mts`. Results are in `bench/`.
+
 ## Install the extension
 
-```bash
-pnpm install
-pnpm build:ext
-```
+1. Download [bouncer-extension.zip](https://bouncer-guard.vercel.app/bouncer-extension.zip) and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the unzipped `bouncer-extension` folder.
+3. Open any of the demo links on the [install page](https://bouncer-guard.vercel.app/install). The panel appears on the page.
 
-Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `extension/dist` folder. A built copy is committed, so the two commands above are optional. Then open any of the demo links on the [install page](https://bouncer-guard.vercel.app/install).
+To build it from source instead: `pnpm install && pnpm build:ext`, then load `extension/dist`.
 
 The extension asks the browser for access to the sign-in pages of the five providers and nothing else. It has no access to your browsing history or to any other website.
 
@@ -180,6 +210,7 @@ Without a key the investigator still shows the evidence it gathered. On Vercel, 
 | `pnpm build:ext` | Builds the extension into `extension/dist` |
 | `node scripts/test-extension.mjs` | Extension checks in Chromium (add `--live` for real provider pages) |
 | `node scripts/test-mcp.mjs` | Agent tool checks |
+| `npx tsx scripts/realworld-collect.mts` then `realworld-report.mts` | Reality check on real requests |
 | `npx tsx scripts/try-investigator.mts` | Investigator against a live model |
 | `pnpm mcp` | Starts the MCP server |
 
@@ -209,12 +240,14 @@ I looked for prior work before building. The closest is [OAuth Consent Diff](htt
 
 ## Limits
 
-- The benchmark labels are mine. See the note above.
+- The benchmark labels are mine, and the real-request samples have no labels. Nothing here measures how many real attacks Bouncer would catch. See the notes above.
+- The first run on real requests got 8 of its 12 high-risk verdicts wrong, and the hold-out found one more mistake. Those are fixed, but rules written from knowledge rather than data will have more.
 - The purpose model is zero-shot prototype matching, not a classifier trained on labelled consent requests. A labelled corpus of real consent screens would be the next step.
 - In the extension, app categories come from the keyword matcher. The embedding model currently runs on the website only.
 - Live tests reach the real sign-in, device-code and error pages without signing in. The final consent screen for a signed-in account, and the real Discord and Slack pages, are covered by the parser tests but have not been exercised in a browser.
 - The list of known clients is small (16 entries) and hand-curated.
-- Bouncer does not know every legitimate vendor. An established app on a domain it has no record of gets a harsher verdict until the investigator confirms the domain's age.
+- Bouncer knows almost none of the apps in the wild (5 of about 1,000 destinations in the real samples). An unfamiliar app asking for large permissions gets a harsh verdict whether or not it is legitimate, until the investigator checks its website.
+- On a real consent page the extension usually knows only the app's name and the site that sent you, which is often too little to judge purpose. The purpose check then stays silent, and the judgement falls to the opt-in investigator.
 
 ## Built during the hackathon
 

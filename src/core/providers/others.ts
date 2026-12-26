@@ -43,6 +43,9 @@ export const GITHUB: Row[] = [
 /** Discord OAuth2 scopes. */
 export const DISCORD: Row[] = [
   ["identify", 0, ["identity.basic"], "See your username and avatar", "Your Discord username, avatar and banner.", ""],
+  ["openid", 0, ["identity.basic"], "Confirm it's you", "Lets the app know you signed in with Discord.", ""],
+  ["sdk.social_layer_presence", 1, ["identity.basic"], "Show your game activity", "Lets a game show what you are playing to your friends.", ""],
+  ["applications.commands.permissions.update", 1, ["community.join"], "Change who can use its commands", "Update command permissions in a server you manage.", ""],
   ["email", 0, ["identity.email"], "See your email address", "The email on your Discord account.", ""],
   ["connections", 2, ["identity.sensitive"], "See your linked accounts", "Steam, Spotify, YouTube and other accounts you connected.", "Links your identity across platforms."],
   ["guilds", 1, ["directory.read"], "See which servers you are in", "The list of all your servers.", "Reveals your communities and interests."],

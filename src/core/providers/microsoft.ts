@@ -21,6 +21,15 @@ export const MICROSOFT: Row[] = [
   ["people.read", 1, ["contacts.read"], "See people you work with", "A list of people relevant to you.", ""],
   ["people.read.all", 2, ["directory.read"], "See people across your organisation", "Relevant-people lists for all users.", ""],
 
+  // ── Microsoft account (consumer) and Xbox ─────────────────────────────────
+  ["xboxlive.signin", 1, ["identity.basic"], "Sign in to Xbox Live as you", "Use your Xbox profile and gamertag. Standard for games and launchers.", ""],
+  ["xboxlive.offline_access", 1, ["offline"], "Stay signed in to Xbox Live", "Keeps the Xbox sign-in without asking again.", ""],
+  ["wl.signin", 0, ["identity.basic"], "Sign you in", "Older Microsoft-account sign-in permission.", ""],
+  ["wl.basic", 1, ["identity.basic", "contacts.read"], "See your profile and contact list", "Older Microsoft-account permission: basic profile and the names of your contacts.", ""],
+  ["wl.emails", 0, ["identity.email"], "See your email addresses", "The addresses on your Microsoft account.", ""],
+  ["wl.offline_access", 1, ["offline"], "Keep access to what you granted", "Older Microsoft-account form of offline access.", "Access survives a password reset. Only removing the app ends it."],
+  ["wl.photos", 2, ["photos.read"], "See your photos", "Photos and albums stored with your Microsoft account.", "Private photos become readable."],
+
   // ── Mail ──────────────────────────────────────────────────────────────────
   ["mail.read", 4, ["mail.read"], "Read your email", "Every message and attachment in your mailbox.", "Password-reset links, invoices and private conversations are all readable."],
   ["mail.readbasic", 2, ["mail.read"], "See who you email and when", "Senders, recipients and subjects, without message bodies.", "Subject lines alone reveal your bank, employer and travel plans."],
@@ -53,6 +62,11 @@ export const MICROSOFT: Row[] = [
   // ── Calendar, contacts, notes, tasks ──────────────────────────────────────
   ["calendars.read", 2, ["calendar.read"], "See your calendar", "Your events, guest lists and meeting links.", "Shows when you are away and who you meet."],
   ["calendars.read.shared", 2, ["calendar.read"], "See calendars shared with you", "Your calendar plus calendars others shared.", ""],
+  ["calendars.readbasic", 1, ["calendar.read"], "See when your events are", "Event times and subjects, without attendees or message bodies.", ""],
+  ["contacts.read.shared", 2, ["contacts.read"], "See your contacts and shared contacts", "Your contacts plus contact folders others shared.", "A ready-made target list for scams that pretend to be you."],
+  ["contacts.readwrite.shared", 3, ["contacts.read", "contacts.write"], "See and change your contacts and shared contacts", "Your contacts plus contact folders others shared.", "A ready-made target list for scams that pretend to be you."],
+  ["tasks.read.shared", 1, ["notes.read"], "See your tasks and shared tasks", "Your tasks plus task lists others shared.", ""],
+  ["tasks.readwrite.shared", 1, ["notes.read", "notes.write"], "See and change your tasks and shared tasks", "Your tasks plus task lists others shared.", ""],
   ["calendars.readwrite", 3, ["calendar.read", "calendar.write"], "See and change your calendar", "Create, edit and delete events.", "Adds invites with malicious links that look like they come from you."],
   ["calendars.readwrite.shared", 3, ["calendar.read", "calendar.write"], "See and change shared calendars", "Your calendar plus calendars others shared.", ""],
   ["contacts.read", 2, ["contacts.read"], "See your contacts", "Names, emails and phone numbers you saved.", "A ready-made target list for scams that pretend to be you."],
@@ -71,6 +85,9 @@ export const MICROSOFT: Row[] = [
   ["channelmessage.read.all", 3, ["chat.read"], "Read all channel messages", "Messages in every team channel you belong to.", ""],
   ["channelmessage.send", 2, ["chat.send"], "Post in channels as you", "Send messages to team channels.", ""],
   ["team.readbasic.all", 1, ["directory.read"], "See the teams you belong to", "Names and descriptions of your teams.", ""],
+  ["chat.readbasic", 2, ["directory.read"], "See who you chat with", "Names of your chats and their members, without messages.", "Shows who you talk to."],
+  ["chatmember.read", 2, ["directory.read"], "See the members of your chats", "Who is in each of your chats.", "Shows who you talk to."],
+  ["channel.readbasic.all", 1, ["directory.read"], "See channel names", "Names and descriptions of channels in your teams.", ""],
   ["onlinemeetings.readwrite", 2, ["calendar.write"], "Create and manage online meetings", "Set up Teams meetings as you.", ""],
   ["onlinemeetings.read", 1, ["calendar.read"], "See your online meetings", "Details of your Teams meetings.", ""],
 

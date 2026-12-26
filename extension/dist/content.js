@@ -415,6 +415,7 @@
       label: "see classes, rosters and student work",
       privateData: true
     },
+    "app.own": { id: "app.own", label: "use the app's own service as you" },
     unknown: { id: "unknown", label: "use a permission Bouncer does not recognise" }
   };
 
@@ -741,6 +742,23 @@
     steam: ["steampowered.com", "steamcommunity.com"],
     nitro: FIRST_PARTY.discord
   };
+  var BRAND_TLDS = {
+    microsoft: "microsoft",
+    azure: "microsoft",
+    office: "microsoft",
+    xbox: "microsoft",
+    windows: "microsoft",
+    bing: "microsoft",
+    skype: "microsoft",
+    google: "google",
+    youtube: "google",
+    gmail: "google",
+    android: "google",
+    chrome: "google"
+  };
+  function brandTldOwner(host2) {
+    return BRAND_TLDS[host2.toLowerCase().replace(/\.$/, "").split(".").pop() ?? ""];
+  }
   function isIp(host2) {
     return /^\d{1,3}(\.\d{1,3}){3}$/.test(host2) || host2.includes(":");
   }
@@ -768,14 +786,17 @@
     if (TWO_PART_TLDS.has(lastTwo)) return parts.slice(-3).join(".");
     return lastTwo;
   }
-  function impersonatedBrand(host2) {
+  function brandInForeignHost(host2) {
     const h = host2.toLowerCase();
+    if (brandTldOwner(h)) return void 0;
     const reg = registrableDomain(h);
+    const free = freeHostingSuffix(h);
     for (const [brand, domains] of Object.entries(BRAND_DOMAINS)) {
       if (!h.includes(brand)) continue;
       if (domains.some((d) => endsWithDomain(h, d))) continue;
-      if (!reg.includes(brand) && !h.replace(reg, "").includes(brand)) continue;
-      return brand;
+      const own = free ? reg.slice(0, -(free.length + 1)) : reg;
+      if (own.includes(brand)) return { brand, where: free ? "tenant" : "domain" };
+      if (h.slice(0, -reg.length).includes(brand)) return { brand, where: "subdomain" };
     }
     return void 0;
   }
@@ -815,7 +836,7 @@
     if (scheme === "http") {
       return { host: host2, registrable: reg, kind: "insecure", note: `Access is sent to ${host2} without encryption.` };
     }
-    if (FIRST_PARTY[req.provider].some((d) => endsWithDomain(host2, d))) {
+    if (FIRST_PARTY[req.provider].some((d) => endsWithDomain(host2, d)) || brandTldOwner(host2) === req.provider) {
       return {
         host: host2,
         registrable: reg,
@@ -960,7 +981,7 @@
     if (!raw) return [];
     const seen = /* @__PURE__ */ new Set();
     const out = [];
-    for (const s of raw.split(/[\s,]+/)) {
+    for (const s of raw.split(/[\s,+]+/)) {
       const t = s.trim();
       if (!t || seen.has(t.toLowerCase())) continue;
       seen.add(t.toLowerCase());
@@ -976,6 +997,7 @@
       return void 0;
     }
   }
+  var NESTED_KEYS = ["continue", "return_to", "redirect_url", "next"];
   function tryUrl(s) {
     try {
       return new URL(s);
@@ -987,17 +1009,18 @@
     const u = tryUrl(input.trim());
     if (!u || !/^https?:$/.test(u.protocol)) return null;
     const p = u.searchParams;
-    if (depth === 0 && !p.has("client_id")) {
-      for (const key of ["continue", "redirect_url", "return_to", "next"]) {
+    const direct = match(u);
+    if (depth === 0) {
+      const directScopes = direct ? splitScopes(p.get("scope")).length : -1;
+      for (const key of NESTED_KEYS) {
         const inner = p.get(key);
-        if (inner && /client_id=/.test(inner)) {
-          const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
-          const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
-          if (parsed) return parsed;
-        }
+        if (!inner || !/client_id=/.test(inner)) continue;
+        const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
+        const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
+        if (parsed && parsed.scopes.length > directScopes) return parsed;
       }
     }
-    const m = match(u);
+    const m = direct;
     if (!m) return null;
     let scopes = splitScopes(p.get("scope"));
     const userScopes = m.provider === "slack" ? splitScopes(p.get("user_scope")) : [];
@@ -1071,10 +1094,14 @@
   function sanitizeOAuthUrl(input) {
     const u = tryUrl(input.trim());
     if (!u || !parseOAuthUrl(input)) return null;
-    const inner = !u.searchParams.has("client_id") ? ["continue", "redirect_url", "return_to", "next"].map((k) => u.searchParams.get(k)).find((v) => v && /client_id=/.test(v)) : void 0;
-    if (inner) {
+    const outer = match(u);
+    const outerScopes = outer ? splitScopes(u.searchParams.get("scope")).length : -1;
+    for (const key of NESTED_KEYS) {
+      const inner = u.searchParams.get(key);
+      if (!inner || !/client_id=/.test(inner)) continue;
       const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
-      if (abs) return sanitizeOAuthUrl(abs.toString());
+      const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
+      if (abs && parsed && parsed.scopes.length > outerScopes) return sanitizeOAuthUrl(abs.toString());
     }
     const out = new URL(u.origin + u.pathname);
     for (const [k, v] of u.searchParams) {
@@ -1128,6 +1155,9 @@
   ];
   var DISCORD = [
     ["identify", 0, ["identity.basic"], "See your username and avatar", "Your Discord username, avatar and banner.", ""],
+    ["openid", 0, ["identity.basic"], "Confirm it's you", "Lets the app know you signed in with Discord.", ""],
+    ["sdk.social_layer_presence", 1, ["identity.basic"], "Show your game activity", "Lets a game show what you are playing to your friends.", ""],
+    ["applications.commands.permissions.update", 1, ["community.join"], "Change who can use its commands", "Update command permissions in a server you manage.", ""],
     ["email", 0, ["identity.email"], "See your email address", "The email on your Discord account.", ""],
     ["connections", 2, ["identity.sensitive"], "See your linked accounts", "Steam, Spotify, YouTube and other accounts you connected.", "Links your identity across platforms."],
     ["guilds", 1, ["directory.read"], "See which servers you are in", "The list of all your servers.", "Reveals your communities and interests."],
@@ -1225,7 +1255,7 @@
       id: "documents",
       label: "a document tool",
       description: "A document utility that converts, edits, compresses, merges or signs PDF, Word and other files.",
-      keywords: ["pdf", "convert", "converter", "document", "e-sign", "esign", "signature", "compress", "merge files", "resume", "cv builder", "word", "editor", "viewer"],
+      keywords: ["pdf", "convert", "converter", "document", "e-sign", "esign", "signature", "compress", "merge files", "resume", "cv builder", "word document", "editor", "viewer"],
       expected: ["files.app"],
       plausible: ["files.read", "files.write", "offline"]
     },
@@ -1381,10 +1411,10 @@
     }
     if (!best || best.score === 0) return UNKNOWN_CATEGORY;
     const confidence = Math.min(1, best.score / (best.score + second + 1));
-    return { id: best.def.id, label: best.def.label, confidence, method: "lexical" };
+    return { id: best.def.id, label: best.def.label, confidence, method: "lexical", hits: best.score };
   }
   function expectationFor(category, capId) {
-    if (capId === "identity.basic" || capId === "identity.email") return "expected";
+    if (capId === "identity.basic" || capId === "identity.email" || capId === "app.own") return "expected";
     if (category.method === "none") return "plausible";
     const def = BY_ID.get(category.id);
     if (!def) return "plausible";
@@ -1521,6 +1551,14 @@
     ["user.readwrite.all", 4, ["directory.write"], "Read and change every user's profile", "Edit any user in your organisation.", "Changes another person's recovery details to take over their account."],
     ["people.read", 1, ["contacts.read"], "See people you work with", "A list of people relevant to you.", ""],
     ["people.read.all", 2, ["directory.read"], "See people across your organisation", "Relevant-people lists for all users.", ""],
+    // ── Microsoft account (consumer) and Xbox ─────────────────────────────────
+    ["xboxlive.signin", 1, ["identity.basic"], "Sign in to Xbox Live as you", "Use your Xbox profile and gamertag. Standard for games and launchers.", ""],
+    ["xboxlive.offline_access", 1, ["offline"], "Stay signed in to Xbox Live", "Keeps the Xbox sign-in without asking again.", ""],
+    ["wl.signin", 0, ["identity.basic"], "Sign you in", "Older Microsoft-account sign-in permission.", ""],
+    ["wl.basic", 1, ["identity.basic", "contacts.read"], "See your profile and contact list", "Older Microsoft-account permission: basic profile and the names of your contacts.", ""],
+    ["wl.emails", 0, ["identity.email"], "See your email addresses", "The addresses on your Microsoft account.", ""],
+    ["wl.offline_access", 1, ["offline"], "Keep access to what you granted", "Older Microsoft-account form of offline access.", "Access survives a password reset. Only removing the app ends it."],
+    ["wl.photos", 2, ["photos.read"], "See your photos", "Photos and albums stored with your Microsoft account.", "Private photos become readable."],
     // ── Mail ──────────────────────────────────────────────────────────────────
     ["mail.read", 4, ["mail.read"], "Read your email", "Every message and attachment in your mailbox.", "Password-reset links, invoices and private conversations are all readable."],
     ["mail.readbasic", 2, ["mail.read"], "See who you email and when", "Senders, recipients and subjects, without message bodies.", "Subject lines alone reveal your bank, employer and travel plans."],
@@ -1551,6 +1589,11 @@
     // ── Calendar, contacts, notes, tasks ──────────────────────────────────────
     ["calendars.read", 2, ["calendar.read"], "See your calendar", "Your events, guest lists and meeting links.", "Shows when you are away and who you meet."],
     ["calendars.read.shared", 2, ["calendar.read"], "See calendars shared with you", "Your calendar plus calendars others shared.", ""],
+    ["calendars.readbasic", 1, ["calendar.read"], "See when your events are", "Event times and subjects, without attendees or message bodies.", ""],
+    ["contacts.read.shared", 2, ["contacts.read"], "See your contacts and shared contacts", "Your contacts plus contact folders others shared.", "A ready-made target list for scams that pretend to be you."],
+    ["contacts.readwrite.shared", 3, ["contacts.read", "contacts.write"], "See and change your contacts and shared contacts", "Your contacts plus contact folders others shared.", "A ready-made target list for scams that pretend to be you."],
+    ["tasks.read.shared", 1, ["notes.read"], "See your tasks and shared tasks", "Your tasks plus task lists others shared.", ""],
+    ["tasks.readwrite.shared", 1, ["notes.read", "notes.write"], "See and change your tasks and shared tasks", "Your tasks plus task lists others shared.", ""],
     ["calendars.readwrite", 3, ["calendar.read", "calendar.write"], "See and change your calendar", "Create, edit and delete events.", "Adds invites with malicious links that look like they come from you."],
     ["calendars.readwrite.shared", 3, ["calendar.read", "calendar.write"], "See and change shared calendars", "Your calendar plus calendars others shared.", ""],
     ["contacts.read", 2, ["contacts.read"], "See your contacts", "Names, emails and phone numbers you saved.", "A ready-made target list for scams that pretend to be you."],
@@ -1568,6 +1611,9 @@
     ["channelmessage.read.all", 3, ["chat.read"], "Read all channel messages", "Messages in every team channel you belong to.", ""],
     ["channelmessage.send", 2, ["chat.send"], "Post in channels as you", "Send messages to team channels.", ""],
     ["team.readbasic.all", 1, ["directory.read"], "See the teams you belong to", "Names and descriptions of your teams.", ""],
+    ["chat.readbasic", 2, ["directory.read"], "See who you chat with", "Names of your chats and their members, without messages.", "Shows who you talk to."],
+    ["chatmember.read", 2, ["directory.read"], "See the members of your chats", "Who is in each of your chats.", "Shows who you talk to."],
+    ["channel.readbasic.all", 1, ["directory.read"], "See channel names", "Names and descriptions of channels in your teams.", ""],
     ["onlinemeetings.readwrite", 2, ["calendar.write"], "Create and manage online meetings", "Set up Teams meetings as you.", ""],
     ["onlinemeetings.read", 1, ["calendar.read"], "See your online meetings", "Details of your Teams meetings.", ""],
     // ── Directory & administration ────────────────────────────────────────────
@@ -1615,6 +1661,21 @@
     }
     return s.toLowerCase();
   }
+  var OIDC = /* @__PURE__ */ new Set(["openid", "profile", "email", "offline_access"]);
+  function customApiScope(scope) {
+    const s = scope.trim();
+    const ownApi = /^api:\/\//i.test(s) || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\//i.test(s) || /^https?:\/\//i.test(s) && !/^https?:\/\/[^/]*(microsoft|office|azure|windows|live|outlook|sharepoint|skype|bing|msn|dynamics|powerbi|visualstudio)\b/i.test(s);
+    if (!ownApi) return void 0;
+    return {
+      scope,
+      severity: 1,
+      caps: ["app.own"],
+      title: "Use the app's own service as you",
+      detail: "This permission belongs to the app's own backend, not to your Microsoft data. It lets the app's website talk to the app's server in your name.",
+      abuse: "",
+      known: true
+    };
+  }
   function lookupScope(provider, scope) {
     const key = normalise(provider, scope);
     if (provider !== "generic") {
@@ -1633,6 +1694,11 @@
           };
         }
         return info;
+      }
+      if (OIDC.has(key)) return toInfo(TABLES.microsoft.get(key), scope);
+      if (provider === "microsoft") {
+        const own = customApiScope(scope);
+        if (own) return own;
       }
       return unknownScope(scope);
     }
@@ -2037,15 +2103,33 @@
           break;
       }
       if (destination.host) {
-        const brand = impersonatedBrand(destination.host);
-        if (brand) {
+        const use = brandInForeignHost(destination.host);
+        if (use?.where === "domain") {
           add({
             id: "dest-lookalike",
             kind: "identity",
             severity: 4,
-            title: `The destination imitates \u201C${brand}\u201D but is not theirs`,
-            detail: `${destination.host} contains the word \u201C${brand}\u201D, yet it does not belong to that company. Look-alike addresses exist to be mistaken for the real thing.`,
+            title: `The destination imitates \u201C${use.brand}\u201D but is not theirs`,
+            detail: `${destination.host} has \u201C${use.brand}\u201D in its registered name, yet it does not belong to that company. Look-alike addresses exist to be mistaken for the real thing.`,
             points: 30
+          });
+        } else if (use?.where === "tenant") {
+          add({
+            id: "dest-lookalike-tenant",
+            kind: "identity",
+            severity: 3,
+            title: `A free page that puts \u201C${use.brand}\u201D in its name`,
+            detail: `${destination.host} is a free page anyone can create and name. Hobby projects do this, and so does phishing.`,
+            points: 15
+          });
+        } else if (use?.where === "subdomain") {
+          add({
+            id: "dest-brand-label",
+            kind: "identity",
+            severity: 1,
+            title: `The address starts with \u201C${use.brand}\u201D, but the site is ${destination.registrable}`,
+            detail: `Companies often name an integration this way. What matters is whether you trust ${destination.registrable}.`,
+            points: 2
           });
         }
         if (/(^|\.)xn--/.test(destination.host)) {
@@ -2124,7 +2208,8 @@
         points: 10
       });
     }
-    const mismatched = scopes.filter((s) => s.expectation === "unexpected" && s.severity >= 2).sort((a, b) => b.severity - a.severity);
+    const sureOfPurpose = category.method === "embedding" || (category.hits ?? 0) >= 2;
+    const mismatched = scopes.filter((s) => sureOfPurpose && s.expectation === "unexpected" && s.severity >= 2).sort((a, b) => b.severity - a.severity);
     let mismatchPoints = 0;
     mismatched.slice(0, 3).forEach((s) => {
       const want = s.severity >= 4 ? 16 : s.severity === 3 ? 10 : 4;
@@ -2177,6 +2262,8 @@
         points: Math.round(score - before)
       });
     }
+    const ownToolNoLure = client?.kind === "first-party-cli" && !isDevice && !webInitiated && !hardIdentityFlag;
+    if (ownToolNoLure) score = Math.min(score * 0.6, 48);
     if (!isDevice && req.flow === "authorize" && maxSeverity <= 1 && !hardIdentityFlag && !client && !blind) {
       score = Math.min(score, 12);
     }

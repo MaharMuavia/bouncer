@@ -5,8 +5,8 @@
 //
 // BOUNCER_SITE is where "Full report" links and the optional Deep check point.
 import { build } from "esbuild";
-import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { deflateSync } from "node:zlib";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { deflateRawSync, deflateSync } from "node:zlib";
 
 const site = (process.env.BOUNCER_SITE || "https://bouncer-guard.vercel.app").replace(/\/$/, "");
 const out = "extension/dist";
@@ -98,5 +98,31 @@ function icon(size) {
   ]);
 }
 for (const s of [16, 48, 128]) writeFileSync(`${out}/icon-${s}.png`, icon(s));
+
+// ── Download: the shipping build as one zip, served by the website, so trying the
+//    extension does not require cloning the repository. Test builds are never zipped.
+const shipping = process.env.BOUNCER_SHADOW !== "open" && !process.env.BOUNCER_SITE;
+if (shipping) {
+  const folder = "bouncer-extension";
+  const local = [];
+  const central = [];
+  let offset = 0;
+  const u16 = (n) => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
+  const u32 = (n) => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b; };
+  for (const file of readdirSync(out).sort()) {
+    const data = readFileSync(`${out}/${file}`);
+    const name = Buffer.from(`${folder}/${file}`);
+    const packed = deflateRawSync(data, { level: 9 });
+    // Fixed timestamp (1 Jan 2026) so the same source always gives the same zip.
+    const meta = Buffer.concat([u16(20), u16(0), u16(8), u16(0), u16(((2026 - 1980) << 9) | (1 << 5) | 1), u32(crc32(data)), u32(packed.length), u32(data.length), u16(name.length), u16(0)]);
+    local.push(u32(0x04034b50), meta, name, packed);
+    central.push(Buffer.concat([u32(0x02014b50), u16(20), meta, u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
+    offset += 4 + meta.length + name.length + packed.length;
+  }
+  const dir = Buffer.concat(central);
+  const end = Buffer.concat([u32(0x06054b50), u16(0), u16(0), u16(central.length), u16(central.length), u32(dir.length), u32(offset), u16(0)]);
+  writeFileSync("public/bouncer-extension.zip", Buffer.concat([...local, dir, end]));
+  console.log(`Download built  → public/bouncer-extension.zip (${central.length} files)`);
+}
 
 console.log(`\nExtension built → ${out}  (site: ${site})`);

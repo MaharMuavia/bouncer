@@ -1,0 +1,72 @@
+{
+  "source": "urlscan.io public search",
+  "collectedOn": "2026-12-25",
+  "requests": 364,
+  "leftOutNoPermissionList": 12,
+  "coverage": {
+    "uses": 785,
+    "recognisedUses": 781,
+    "distinct": 38,
+    "recognisedDistinct": 34
+  },
+  "unrecognised": [
+    {
+      "permission": "microsoft:https://www.office.com/v2/officehome.all",
+      "uses": 1
+    },
+    {
+      "permission": "microsoft:https://graph.microsoft.com/chat.create",
+      "uses": 1
+    },
+    {
+      "permission": "microsoft:openid3",
+      "uses": 1
+    },
+    {
+      "permission": "microsoft:user.invite.all",
+      "uses": 1
+    }
+  ],
+  "verdicts": {
+    "allow": 349,
+    "caution": 12,
+    "danger": 2,
+    "block": 1
+  },
+  "byProvider": {
+    "microsoft": {
+      "allow": 111,
+      "caution": 4,
+      "danger": 0,
+      "block": 0
+    },
+    "github": {
+      "allow": 183,
+      "caution": 8,
+      "danger": 2,
+      "block": 1
+    },
+    "discord": {
+      "allow": 55,
+      "caution": 0,
+      "danger": 0,
+      "block": 0
+    }
+  },
+  "identityOnly": {
+    "allow": 146,
+    "caution": 0,
+    "danger": 0,
+    "block": 0
+  },
+  "destinations": {
+    "unknown": 329,
+    "free-hosting": 9,
+    "ip": 3,
+    "first-party": 10,
+    "local": 1,
+    "none": 10,
+    "well-known": 1,
+    "insecure": 1
+  }
+}

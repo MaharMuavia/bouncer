@@ -14,7 +14,7 @@ import type {
 import { blastRadius } from "./blast";
 import { CAPABILITIES } from "./capabilities";
 import { knownClient } from "./clients";
-import { classifyDestination, impersonatedBrand } from "./destination";
+import { brandInForeignHost, classifyDestination } from "./destination";
 import { parseOAuthUrl } from "./parse";
 import { DISCORD_PERMISSION_BITS } from "./providers/others";
 import { REVOKE_URLS } from "./providers/shared";
@@ -426,15 +426,33 @@ export function analyzeRequest(req: ParsedRequest, input: Omit<AnalyzeInput, "ur
     }
 
     if (destination.host) {
-      const brand = impersonatedBrand(destination.host);
-      if (brand) {
+      const use = brandInForeignHost(destination.host);
+      if (use?.where === "domain") {
         add({
           id: "dest-lookalike",
           kind: "identity",
           severity: 4,
-          title: `The destination imitates “${brand}” but is not theirs`,
-          detail: `${destination.host} contains the word “${brand}”, yet it does not belong to that company. Look-alike addresses exist to be mistaken for the real thing.`,
+          title: `The destination imitates “${use.brand}” but is not theirs`,
+          detail: `${destination.host} has “${use.brand}” in its registered name, yet it does not belong to that company. Look-alike addresses exist to be mistaken for the real thing.`,
           points: 30,
+        });
+      } else if (use?.where === "tenant") {
+        add({
+          id: "dest-lookalike-tenant",
+          kind: "identity",
+          severity: 3,
+          title: `A free page that puts “${use.brand}” in its name`,
+          detail: `${destination.host} is a free page anyone can create and name. Hobby projects do this, and so does phishing.`,
+          points: 15,
+        });
+      } else if (use?.where === "subdomain") {
+        add({
+          id: "dest-brand-label",
+          kind: "identity",
+          severity: 1,
+          title: `The address starts with “${use.brand}”, but the site is ${destination.registrable}`,
+          detail: `Companies often name an integration this way. What matters is whether you trust ${destination.registrable}.`,
+          points: 2,
         });
       }
       if (/(^|\.)xn--/.test(destination.host)) {
@@ -519,8 +537,11 @@ export function analyzeRequest(req: ParsedRequest, input: Omit<AnalyzeInput, "ur
   }
 
   // ── 5. Purpose ↔ power mismatch ────────────────────────────────────────────
+  // One matching word is too little evidence to say what an app is for, and so too
+  // little to say a permission does not fit it.
+  const sureOfPurpose = category.method === "embedding" || (category.hits ?? 0) >= 2;
   const mismatched = scopes
-    .filter((s) => s.expectation === "unexpected" && s.severity >= 2)
+    .filter((s) => sureOfPurpose && s.expectation === "unexpected" && s.severity >= 2)
     .sort((a, b) => b.severity - a.severity);
   let mismatchPoints = 0;
   mismatched.slice(0, 3).forEach((s) => {
@@ -588,6 +609,13 @@ export function analyzeRequest(req: ParsedRequest, input: Omit<AnalyzeInput, "ur
       points: Math.round(score - before),
     });
   }
+  // A provider's own tool that nobody lured you into (no website started it) is the
+  // ordinary case: VS Code or a command-line tool asking to sign in. It deserves a
+  // "did you start this?" pause, not a refusal. (The hold-out sample of real requests
+  // showed Bouncer blocking VS Code's own GitHub sign-in before this rule existed.)
+  const ownToolNoLure = client?.kind === "first-party-cli" && !isDevice && !webInitiated && !hardIdentityFlag;
+  if (ownToolNoLure) score = Math.min(score * 0.6, 48);
+
   if (!isDevice && req.flow === "authorize" && maxSeverity <= 1 && !hardIdentityFlag && !client && !blind) {
     score = Math.min(score, 12);
   }

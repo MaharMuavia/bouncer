@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analyze, parseOAuthUrl, sanitizeOAuthUrl, lookupScope, registrableDomain, impersonatedBrand, inferCategoryLexical } from "../src/core";
+import { brandInForeignHost } from "../src/core/destination";
 import { SCENARIOS, type Expect } from "../src/core/scenarios";
 import type { Verdict } from "../src/core";
 
@@ -34,6 +35,18 @@ describe("parseOAuthUrl", () => {
     const r = parseOAuthUrl(`https://accounts.google.com/v3/signin/identifier?continue=${encodeURIComponent(inner)}&flowName=GeneralOAuthFlow`)!;
     expect(r.clientId).toBe("abc");
     expect(r.scopes).toEqual(["email"]);
+  });
+
+  it("reads the request wrapped in GitHub's sign-in page even though the client ID is repeated outside it", () => {
+    // Shape seen on 100 of 100 real GitHub sign-in pages in the urlscan sample.
+    const inner = "/login/oauth/authorize?client_id=abc123&redirect_uri=https%3A%2F%2Fapp.example%2Fcb&scope=repo+workflow&state=s";
+    const page = `https://github.com/login?client_id=abc123&return_to=${encodeURIComponent(inner)}`;
+    const r = parseOAuthUrl(page)!;
+    expect(r.provider).toBe("github");
+    expect(r.scopes).toEqual(["repo", "workflow"]);
+    expect(r.redirectHost).toBe("app.example");
+    const clean = sanitizeOAuthUrl(page)!;
+    expect(parseOAuthUrl(clean)!.scopes).toEqual(["repo", "workflow"]);
   });
 
   it("recognises Microsoft authorize, admin-consent and device endpoints", () => {
@@ -111,12 +124,39 @@ describe("destination", () => {
     expect(registrableDomain("x.y.pages.dev")).toBe("y.pages.dev");
   });
 
-  it("spots brand names in hosts that do not belong to the brand", () => {
-    expect(impersonatedBrand("googledocs.docs-share.example")).toBe("google");
-    expect(impersonatedBrand("discord-nitro-claim.example")).toBeDefined();
-    expect(impersonatedBrand("accounts.google.com")).toBeUndefined();
-    expect(impersonatedBrand("zoom.us")).toBeUndefined();
-    expect(impersonatedBrand("calendly.com")).toBeUndefined();
+  it("tells a look-alike domain from an ordinary integration subdomain", () => {
+    // In the registered name: built to be mistaken.
+    expect(brandInForeignHost("discord-nitro-claim.example")).toEqual({ brand: "discord", where: "domain" });
+    expect(impersonatedBrand("microsoft-secure-login.example")).toBe("microsoft");
+    // A free page that names itself after the brand.
+    expect(brandInForeignHost("discord-oauth-1ynv.onrender.com")?.where).toBe("tenant");
+    // A label in front of someone's own domain: how integrations are normally named.
+    expect(brandInForeignHost("discord.fintokei.com")?.where).toBe("subdomain");
+    expect(impersonatedBrand("discord.fintokei.com")).toBeUndefined();
+    expect(brandInForeignHost("googledocs.docs-share.example")?.where).toBe("subdomain");
+    // The brand's own addresses, including brand-owned top-level domains.
+    expect(brandInForeignHost("accounts.google.com")).toBeUndefined();
+    expect(brandInForeignHost("outlook.cloud.microsoft")).toBeUndefined();
+    expect(brandInForeignHost("zoom.us")).toBeUndefined();
+    expect(brandInForeignHost("calendly.com")).toBeUndefined();
+  });
+
+  it("treats Microsoft's own .microsoft addresses as first-party (a real false alarm, now fixed)", () => {
+    const r = analyze({
+      url: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=x&response_type=code&state=s&redirect_uri=https%3A%2F%2Foutlook.cloud.microsoft%2Fmail%2F&scope=openid%20profile%20offline_access%20https%3A%2F%2Foutlook.office.com%2F.default",
+    })!;
+    expect(r.destination.kind).toBe("first-party");
+    expect(r.findings.some((f) => f.id.startsWith("dest-lookalike"))).toBe(false);
+    expect(r.verdict).toBe("allow");
+  });
+
+  it("recognises an app's own API permission instead of calling it unknown", () => {
+    const own = lookupScope("microsoft", "api://6bc51b9c-4f73-4ba7-abc7-57bff32b59c3/access_as_user");
+    expect(own.known).toBe(true);
+    expect(own.severity).toBe(1);
+    expect(lookupScope("microsoft", "https://m365.cloud.microsoft/v2/M365Copilot.Read.All").known).toBe(false);
+    expect(lookupScope("github", "email").known).toBe(true);
+    expect(lookupScope("discord", "openid").known).toBe(true);
   });
 });
 
@@ -158,6 +198,17 @@ describe("analysis details", () => {
     const own = analyze({ url })!;
     expect(own.findings.some((f) => f.id === "consentfix")).toBe(false);
     expect(own.findings.some((f) => f.id === "first-party-tool")).toBe(true);
+  });
+
+  it("pauses on, but does not refuse, a provider's own tool that no website started", () => {
+    // VS Code's real GitHub sign-in, as seen in the hold-out sample of real requests.
+    const url =
+      "https://github.com/login/oauth/authorize?client_id=01ab8ac9400c4e429b23&redirect_uri=https%3A%2F%2Fvscode.dev%2Fredirect&scope=repo%20workflow%20user%3Aemail&state=s";
+    const own = analyze({ url })!;
+    expect(own.verdict).toBe("caution");
+    expect(own.findings.some((f) => f.id === "first-party-tool")).toBe(true);
+    // The same request started by an unrelated website is the attack.
+    expect(analyze({ url, initiatorHost: "free-copilot-pro.example" })!.verdict).toBe("block");
   });
 
   it("reports the lethal trifecta for an AI agent with read + send", () => {

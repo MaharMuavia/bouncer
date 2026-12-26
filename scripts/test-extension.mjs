@@ -42,6 +42,8 @@ const check = (name, ok, extra = "") => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${extra ? "  " + extra : ""}`);
 };
 const page = await ctx.newPage();
+// Real provider pages can be slow to answer; do not mistake a slow network for a failure.
+if (LIVE) page.setDefaultNavigationTimeout(120_000);
 const root = page.locator("#bouncer-extension-root");
 const panel = root.locator(".panel");
 const shot = async (name) => {
@@ -110,30 +112,30 @@ try {
       "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=04b07795-8ddb-461a-bbee-02f9e1bf7b46&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A8400&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2F.default%20offline_access%20openid%20profile&state=x",
       { waitUntil: "domcontentloaded" },
     );
-    await panel.waitFor({ timeout: 20000 });
+    await panel.waitFor({ timeout: 60000 });
     check("live: Microsoft sign-in page recognises Azure CLI", (await panel.innerText()).includes("Azure CLI"));
     await shot("live-microsoft-azure-cli");
 
     await page.goto("https://www.microsoft.com/devicelogin", { waitUntil: "domcontentloaded" });
-    await root.locator(".gate").waitFor({ timeout: 20000 });
+    await root.locator(".gate").waitFor({ timeout: 60000 });
     check("live: Microsoft device-code page is gated", true, page.url().split("?")[0]);
     await shot("live-microsoft-device");
 
     await page.goto("https://github.com/login/oauth/authorize?client_id=178c6fc778ccc68e1d6a&scope=repo%20workflow%20delete_repo&state=x", { waitUntil: "domcontentloaded" });
-    await panel.waitFor({ timeout: 20000 });
+    await panel.waitFor({ timeout: 60000 });
     const gh = await panel.innerText();
     check("live: GitHub login page shows the captured request", /delete your repositories/i.test(gh), page.url().split("?")[0]);
     await shot("live-github");
 
     await page.goto("https://github.com/login/device", { waitUntil: "domcontentloaded" });
-    await root.locator(".gate").waitFor({ timeout: 20000 });
+    await root.locator(".gate").waitFor({ timeout: 60000 });
     check("live: GitHub device-code page is gated", true);
 
     await page.goto(
       "https://accounts.google.com/o/oauth2/v2/auth?client_id=000000000000-bouncertest.apps.googleusercontent.com&redirect_uri=https%3A%2F%2Fquickpdf-tools.web.app%2Fcb&response_type=code&access_type=offline&state=x&scope=openid%20email%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fgmail.readonly",
       { waitUntil: "domcontentloaded" },
     );
-    await panel.waitFor({ timeout: 20000 });
+    await panel.waitFor({ timeout: 60000 });
     check("live: Google page shows the captured request after redirects", /read all your email/i.test(await panel.innerText()), page.url().split("?")[0]);
     await shot("live-google");
   }

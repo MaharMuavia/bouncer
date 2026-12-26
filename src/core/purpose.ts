@@ -56,7 +56,7 @@ export const CATEGORIES: CategoryDef[] = [
     label: "a document tool",
     description:
       "A document utility that converts, edits, compresses, merges or signs PDF, Word and other files.",
-    keywords: ["pdf", "convert", "converter", "document", "e-sign", "esign", "signature", "compress", "merge files", "resume", "cv builder", "word", "editor", "viewer"],
+    keywords: ["pdf", "convert", "converter", "document", "e-sign", "esign", "signature", "compress", "merge files", "resume", "cv builder", "word document", "editor", "viewer"],
     expected: ["files.app"],
     plausible: ["files.read", "files.write", "offline"],
   },
@@ -217,7 +217,7 @@ export function inferCategoryLexical(text: string | undefined): AppCategory {
   }
   if (!best || best.score === 0) return UNKNOWN_CATEGORY;
   const confidence = Math.min(1, best.score / (best.score + second + 1));
-  return { id: best.def.id, label: best.def.label, confidence, method: "lexical" };
+  return { id: best.def.id, label: best.def.label, confidence, method: "lexical", hits: best.score };
 }
 
 export function categoryById(id: string): CategoryDef | undefined {
@@ -226,7 +226,7 @@ export function categoryById(id: string): CategoryDef | undefined {
 
 /** Does an app of this category normally need this capability? */
 export function expectationFor(category: AppCategory, capId: CapabilityId): Expectation {
-  if (capId === "identity.basic" || capId === "identity.email") return "expected";
+  if (capId === "identity.basic" || capId === "identity.email" || capId === "app.own") return "expected";
   // Without a known purpose there is nothing to compare against.
   if (category.method === "none") return "plausible";
   const def = BY_ID.get(category.id);

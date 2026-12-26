@@ -162,7 +162,7 @@
     if (!raw) return [];
     const seen = /* @__PURE__ */ new Set();
     const out = [];
-    for (const s of raw.split(/[\s,]+/)) {
+    for (const s of raw.split(/[\s,+]+/)) {
       const t = s.trim();
       if (!t || seen.has(t.toLowerCase())) continue;
       seen.add(t.toLowerCase());
@@ -178,6 +178,7 @@
       return void 0;
     }
   }
+  var NESTED_KEYS = ["continue", "return_to", "redirect_url", "next"];
   function tryUrl(s) {
     try {
       return new URL(s);
@@ -189,17 +190,18 @@
     const u = tryUrl(input.trim());
     if (!u || !/^https?:$/.test(u.protocol)) return null;
     const p = u.searchParams;
-    if (depth === 0 && !p.has("client_id")) {
-      for (const key2 of ["continue", "redirect_url", "return_to", "next"]) {
+    const direct = match(u);
+    if (depth === 0) {
+      const directScopes = direct ? splitScopes(p.get("scope")).length : -1;
+      for (const key2 of NESTED_KEYS) {
         const inner = p.get(key2);
-        if (inner && /client_id=/.test(inner)) {
-          const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
-          const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
-          if (parsed) return parsed;
-        }
+        if (!inner || !/client_id=/.test(inner)) continue;
+        const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
+        const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
+        if (parsed && parsed.scopes.length > directScopes) return parsed;
       }
     }
-    const m = match(u);
+    const m = direct;
     if (!m) return null;
     let scopes = splitScopes(p.get("scope"));
     const userScopes = m.provider === "slack" ? splitScopes(p.get("user_scope")) : [];
@@ -273,10 +275,14 @@
   function sanitizeOAuthUrl(input) {
     const u = tryUrl(input.trim());
     if (!u || !parseOAuthUrl(input)) return null;
-    const inner = !u.searchParams.has("client_id") ? ["continue", "redirect_url", "return_to", "next"].map((k) => u.searchParams.get(k)).find((v) => v && /client_id=/.test(v)) : void 0;
-    if (inner) {
+    const outer = match(u);
+    const outerScopes = outer ? splitScopes(u.searchParams.get("scope")).length : -1;
+    for (const key2 of NESTED_KEYS) {
+      const inner = u.searchParams.get(key2);
+      if (!inner || !/client_id=/.test(inner)) continue;
       const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
-      if (abs) return sanitizeOAuthUrl(abs.toString());
+      const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
+      if (abs && parsed && parsed.scopes.length > outerScopes) return sanitizeOAuthUrl(abs.toString());
     }
     const out = new URL(u.origin + u.pathname);
     for (const [k, v] of u.searchParams) {
@@ -330,6 +336,9 @@
   ];
   var DISCORD = [
     ["identify", 0, ["identity.basic"], "See your username and avatar", "Your Discord username, avatar and banner.", ""],
+    ["openid", 0, ["identity.basic"], "Confirm it's you", "Lets the app know you signed in with Discord.", ""],
+    ["sdk.social_layer_presence", 1, ["identity.basic"], "Show your game activity", "Lets a game show what you are playing to your friends.", ""],
+    ["applications.commands.permissions.update", 1, ["community.join"], "Change who can use its commands", "Update command permissions in a server you manage.", ""],
     ["email", 0, ["identity.email"], "See your email address", "The email on your Discord account.", ""],
     ["connections", 2, ["identity.sensitive"], "See your linked accounts", "Steam, Spotify, YouTube and other accounts you connected.", "Links your identity across platforms."],
     ["guilds", 1, ["directory.read"], "See which servers you are in", "The list of all your servers.", "Reveals your communities and interests."],
@@ -427,7 +436,7 @@
       id: "documents",
       label: "a document tool",
       description: "A document utility that converts, edits, compresses, merges or signs PDF, Word and other files.",
-      keywords: ["pdf", "convert", "converter", "document", "e-sign", "esign", "signature", "compress", "merge files", "resume", "cv builder", "word", "editor", "viewer"],
+      keywords: ["pdf", "convert", "converter", "document", "e-sign", "esign", "signature", "compress", "merge files", "resume", "cv builder", "word document", "editor", "viewer"],
       expected: ["files.app"],
       plausible: ["files.read", "files.write", "offline"]
     },
@@ -671,6 +680,14 @@
     ["user.readwrite.all", 4, ["directory.write"], "Read and change every user's profile", "Edit any user in your organisation.", "Changes another person's recovery details to take over their account."],
     ["people.read", 1, ["contacts.read"], "See people you work with", "A list of people relevant to you.", ""],
     ["people.read.all", 2, ["directory.read"], "See people across your organisation", "Relevant-people lists for all users.", ""],
+    // ── Microsoft account (consumer) and Xbox ─────────────────────────────────
+    ["xboxlive.signin", 1, ["identity.basic"], "Sign in to Xbox Live as you", "Use your Xbox profile and gamertag. Standard for games and launchers.", ""],
+    ["xboxlive.offline_access", 1, ["offline"], "Stay signed in to Xbox Live", "Keeps the Xbox sign-in without asking again.", ""],
+    ["wl.signin", 0, ["identity.basic"], "Sign you in", "Older Microsoft-account sign-in permission.", ""],
+    ["wl.basic", 1, ["identity.basic", "contacts.read"], "See your profile and contact list", "Older Microsoft-account permission: basic profile and the names of your contacts.", ""],
+    ["wl.emails", 0, ["identity.email"], "See your email addresses", "The addresses on your Microsoft account.", ""],
+    ["wl.offline_access", 1, ["offline"], "Keep access to what you granted", "Older Microsoft-account form of offline access.", "Access survives a password reset. Only removing the app ends it."],
+    ["wl.photos", 2, ["photos.read"], "See your photos", "Photos and albums stored with your Microsoft account.", "Private photos become readable."],
     // ── Mail ──────────────────────────────────────────────────────────────────
     ["mail.read", 4, ["mail.read"], "Read your email", "Every message and attachment in your mailbox.", "Password-reset links, invoices and private conversations are all readable."],
     ["mail.readbasic", 2, ["mail.read"], "See who you email and when", "Senders, recipients and subjects, without message bodies.", "Subject lines alone reveal your bank, employer and travel plans."],
@@ -701,6 +718,11 @@
     // ── Calendar, contacts, notes, tasks ──────────────────────────────────────
     ["calendars.read", 2, ["calendar.read"], "See your calendar", "Your events, guest lists and meeting links.", "Shows when you are away and who you meet."],
     ["calendars.read.shared", 2, ["calendar.read"], "See calendars shared with you", "Your calendar plus calendars others shared.", ""],
+    ["calendars.readbasic", 1, ["calendar.read"], "See when your events are", "Event times and subjects, without attendees or message bodies.", ""],
+    ["contacts.read.shared", 2, ["contacts.read"], "See your contacts and shared contacts", "Your contacts plus contact folders others shared.", "A ready-made target list for scams that pretend to be you."],
+    ["contacts.readwrite.shared", 3, ["contacts.read", "contacts.write"], "See and change your contacts and shared contacts", "Your contacts plus contact folders others shared.", "A ready-made target list for scams that pretend to be you."],
+    ["tasks.read.shared", 1, ["notes.read"], "See your tasks and shared tasks", "Your tasks plus task lists others shared.", ""],
+    ["tasks.readwrite.shared", 1, ["notes.read", "notes.write"], "See and change your tasks and shared tasks", "Your tasks plus task lists others shared.", ""],
     ["calendars.readwrite", 3, ["calendar.read", "calendar.write"], "See and change your calendar", "Create, edit and delete events.", "Adds invites with malicious links that look like they come from you."],
     ["calendars.readwrite.shared", 3, ["calendar.read", "calendar.write"], "See and change shared calendars", "Your calendar plus calendars others shared.", ""],
     ["contacts.read", 2, ["contacts.read"], "See your contacts", "Names, emails and phone numbers you saved.", "A ready-made target list for scams that pretend to be you."],
@@ -718,6 +740,9 @@
     ["channelmessage.read.all", 3, ["chat.read"], "Read all channel messages", "Messages in every team channel you belong to.", ""],
     ["channelmessage.send", 2, ["chat.send"], "Post in channels as you", "Send messages to team channels.", ""],
     ["team.readbasic.all", 1, ["directory.read"], "See the teams you belong to", "Names and descriptions of your teams.", ""],
+    ["chat.readbasic", 2, ["directory.read"], "See who you chat with", "Names of your chats and their members, without messages.", "Shows who you talk to."],
+    ["chatmember.read", 2, ["directory.read"], "See the members of your chats", "Who is in each of your chats.", "Shows who you talk to."],
+    ["channel.readbasic.all", 1, ["directory.read"], "See channel names", "Names and descriptions of channels in your teams.", ""],
     ["onlinemeetings.readwrite", 2, ["calendar.write"], "Create and manage online meetings", "Set up Teams meetings as you.", ""],
     ["onlinemeetings.read", 1, ["calendar.read"], "See your online meetings", "Details of your Teams meetings.", ""],
     // ── Directory & administration ────────────────────────────────────────────

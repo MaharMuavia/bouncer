@@ -95,6 +95,22 @@ const BRAND_DOMAINS: Record<string, string[]> = {
   nitro: FIRST_PARTY.discord,
 };
 
+/**
+ * Top-level domains that belong to a provider outright. "outlook.cloud.microsoft"
+ * is Microsoft's own address, however unusual it looks.
+ * (Found by running Bouncer on real requests: it had called these imitations.)
+ */
+const BRAND_TLDS: Record<string, ProviderId> = {
+  microsoft: "microsoft", azure: "microsoft", office: "microsoft", xbox: "microsoft", windows: "microsoft",
+  bing: "microsoft", skype: "microsoft",
+  google: "google", youtube: "google", gmail: "google", android: "google", chrome: "google",
+};
+
+/** The provider that owns this host's top-level domain, if it is a brand-owned one. */
+export function brandTldOwner(host: string): ProviderId | undefined {
+  return BRAND_TLDS[host.toLowerCase().replace(/\.$/, "").split(".").pop() ?? ""];
+}
+
 function isIp(host: string): boolean {
   return /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(":");
 }
@@ -128,18 +144,38 @@ export function registrableDomain(host: string): string {
   return lastTwo;
 }
 
-/** A brand name that appears in the host although the host is not that brand's. */
-export function impersonatedBrand(host: string): string | undefined {
+export interface BrandUse {
+  brand: string;
+  /**
+   * "domain"    – in the name someone registered (discord-nitro-claim.com): built to be mistaken.
+   * "tenant"    – in a free-hosting page name (discord-login.onrender.com): cheap to create, used by
+   *               hobby projects and phishing alike.
+   * "subdomain" – a label in front of an unrelated company's own domain (discord.acme.com): the
+   *               ordinary way to name an integration.
+   */
+  where: "domain" | "tenant" | "subdomain";
+}
+
+/** A brand name that appears in a host that does not belong to that brand, and where it appears. */
+export function brandInForeignHost(host: string): BrandUse | undefined {
   const h = host.toLowerCase();
+  if (brandTldOwner(h)) return undefined;
   const reg = registrableDomain(h);
+  const free = freeHostingSuffix(h);
   for (const [brand, domains] of Object.entries(BRAND_DOMAINS)) {
     if (!h.includes(brand)) continue;
     if (domains.some((d) => endsWithDomain(h, d))) continue;
-    // Skip when the brand word is only part of a free-hosting suffix (e.g. sites.google.com handled above).
-    if (!reg.includes(brand) && !h.replace(reg, "").includes(brand)) continue;
-    return brand;
+    const own = free ? reg.slice(0, -(free.length + 1)) : reg;
+    if (own.includes(brand)) return { brand, where: free ? "tenant" : "domain" };
+    if (h.slice(0, -reg.length).includes(brand)) return { brand, where: "subdomain" };
   }
   return undefined;
+}
+
+/** A brand name in the registered part of a host that is not that brand's. */
+export function impersonatedBrand(host: string): string | undefined {
+  const use = brandInForeignHost(host);
+  return use && use.where !== "subdomain" ? use.brand : undefined;
 }
 
 export function classifyDestination(req: ParsedRequest): Destination {
@@ -184,7 +220,7 @@ export function classifyDestination(req: ParsedRequest): Destination {
   if (scheme === "http") {
     return { host, registrable: reg, kind: "insecure", note: `Access is sent to ${host} without encryption.` };
   }
-  if (FIRST_PARTY[req.provider].some((d) => endsWithDomain(host, d))) {
+  if (FIRST_PARTY[req.provider].some((d) => endsWithDomain(host, d)) || brandTldOwner(host) === req.provider) {
     return {
       host,
       registrable: reg,

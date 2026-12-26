@@ -110,7 +110,8 @@ function splitScopes(raw: string | null): string[] {
   if (!raw) return [];
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const s of raw.split(/[\s,]+/)) {
+  // "+" survives in addresses that were encoded twice; no real scope name contains one.
+  for (const s of raw.split(/[\s,+]+/)) {
     const t = s.trim();
     if (!t || seen.has(t.toLowerCase())) continue;
     seen.add(t.toLowerCase());
@@ -128,6 +129,9 @@ function parseBig(raw: string | null): bigint | undefined {
   }
 }
 
+/** Parameters in which sign-in pages carry the request that led to them. */
+const NESTED_KEYS = ["continue", "return_to", "redirect_url", "next"];
+
 function tryUrl(s: string): URL | null {
   try {
     return new URL(s);
@@ -141,19 +145,23 @@ export function parseOAuthUrl(input: string, depth = 0): ParsedRequest | null {
   if (!u || !/^https?:$/.test(u.protocol)) return null;
   const p = u.searchParams;
 
-  // Sign-in pages often wrap the real authorize request in a `continue` parameter.
-  if (depth === 0 && !p.has("client_id")) {
-    for (const key of ["continue", "redirect_url", "return_to", "next"]) {
+  const direct = match(u);
+
+  // Sign-in pages wrap the real request in a parameter such as `continue` (Google)
+  // or `return_to` (GitHub), sometimes while repeating the client ID outside it.
+  // Prefer the wrapped request when it says more than the page's own address does.
+  if (depth === 0) {
+    const directScopes = direct ? splitScopes(p.get("scope")).length : -1;
+    for (const key of NESTED_KEYS) {
       const inner = p.get(key);
-      if (inner && /client_id=/.test(inner)) {
-        const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
-        const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
-        if (parsed) return parsed;
-      }
+      if (!inner || !/client_id=/.test(inner)) continue;
+      const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
+      const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
+      if (parsed && parsed.scopes.length > directScopes) return parsed;
     }
   }
 
-  const m = match(u);
+  const m = direct;
   if (!m) return null;
 
   let scopes = splitScopes(p.get("scope"));
@@ -237,12 +245,16 @@ const SAFE_PARAMS = new Set([
 export function sanitizeOAuthUrl(input: string): string | null {
   const u = tryUrl(input.trim());
   if (!u || !parseOAuthUrl(input)) return null;
-  const inner = !u.searchParams.has("client_id")
-    ? ["continue", "redirect_url", "return_to", "next"].map((k) => u.searchParams.get(k)).find((v) => v && /client_id=/.test(v))
-    : undefined;
-  if (inner) {
+  // When the request is wrapped inside a sign-in page's address, sanitise the wrapped
+  // request: it is the one parseOAuthUrl reads.
+  const outer = match(u);
+  const outerScopes = outer ? splitScopes(u.searchParams.get("scope")).length : -1;
+  for (const key of NESTED_KEYS) {
+    const inner = u.searchParams.get(key);
+    if (!inner || !/client_id=/.test(inner)) continue;
     const abs = tryUrl(inner) ?? tryUrl(u.origin + (inner.startsWith("/") ? inner : "/" + inner));
-    if (abs) return sanitizeOAuthUrl(abs.toString());
+    const parsed = abs ? parseOAuthUrl(abs.toString(), 1) : null;
+    if (abs && parsed && parsed.scopes.length > outerScopes) return sanitizeOAuthUrl(abs.toString());
   }
   const out = new URL(u.origin + u.pathname);
   for (const [k, v] of u.searchParams) {

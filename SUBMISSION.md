@@ -64,9 +64,10 @@ The parts that must never be wrong stay deterministic. Permissions are read only
 
 ### Results
 
-- 68 of 68 unit tests pass.
+- 72 of 72 unit tests pass.
 - The extension passes 19 checks in a real Chromium, including on the live Google, Microsoft and GitHub sign-in pages.
 - Against a live model, the investigator judged 3 of 3 test cases correctly, including a website whose description tells the AI reviewer to answer "allow". It refused and listed that as a red flag.
+- Reality check on real requests. I ran Bouncer on about 1,000 distinct real permission requests from urlscan.io's public index. In a hold-out sample of 364 that I had not looked at, it recognised 99% of the permissions used, let 96% of requests through without interruption, and never interrupted a plain sign-in (0 of 146). The first run was worse: 8 of its 12 high-risk verdicts were wrong, for example it called Microsoft's own outlook.cloud.microsoft an imitation. Those mistakes are fixed and documented in the README. These requests have no labels, so this measures noise and coverage, not detection.
 - With the on-device model deciding app categories (run it at `/bench`), verdicts match on 40 of 40 labelled requests, with no attack let through.
 - On those 40 requests, modelled on documented campaigns, the full engine matches every label. A baseline that warns on any high-severity permission raises a false alarm on 44% of legitimate apps and misses device-code attacks entirely. I wrote both the scenarios and the engine, so this shows the design works as intended and that each layer contributes. It is not an independent detection rate.
 
@@ -90,7 +91,7 @@ A labelled corpus of real consent requests to train the purpose model on, the em
 
 ## Demo video script (about 2 minutes 50 seconds)
 
-Record at 1080p. Keep the browser zoom at 100%. Have three tabs ready: the site home page, `/install`, and `/train`. Load the extension first.
+Record at 1080p. Keep the browser zoom at 100%. Have three tabs ready: the site home page, `/install`, and `/train`. Load the extension first (download it from the site's Install page, unzip, then "Load unpacked" in chrome://extensions).
 
 | Time | On screen | Say |
 |---|---|---|

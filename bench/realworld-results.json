@@ -1,0 +1,76 @@
+{
+  "source": "urlscan.io public search",
+  "collectedOn": "2026-12-25",
+  "requests": 640,
+  "leftOutNoPermissionList": 14,
+  "coverage": {
+    "uses": 1428,
+    "recognisedUses": 1422,
+    "distinct": 86,
+    "recognisedDistinct": 81
+  },
+  "unrecognised": [
+    {
+      "permission": "microsoft:https://www.office.com/v2/officehome.all",
+      "uses": 2
+    },
+    {
+      "permission": "microsoft:https://m365.cloud.microsoft/v2/m365copilot.read.all",
+      "uses": 1
+    },
+    {
+      "permission": "microsoft:opendid",
+      "uses": 1
+    },
+    {
+      "permission": "microsoft:https://clients.account.live.com/mfa",
+      "uses": 1
+    },
+    {
+      "permission": "microsoft:https://clients.account.live.com/sapi",
+      "uses": 1
+    }
+  ],
+  "verdicts": {
+    "allow": 617,
+    "caution": 19,
+    "danger": 3,
+    "block": 1
+  },
+  "byProvider": {
+    "microsoft": {
+      "allow": 199,
+      "caution": 1,
+      "danger": 2,
+      "block": 1
+    },
+    "github": {
+      "allow": 215,
+      "caution": 5,
+      "danger": 1,
+      "block": 0
+    },
+    "discord": {
+      "allow": 203,
+      "caution": 13,
+      "danger": 0,
+      "block": 0
+    }
+  },
+  "identityOnly": {
+    "allow": 248,
+    "caution": 0,
+    "danger": 0,
+    "block": 0
+  },
+  "destinations": {
+    "first-party": 28,
+    "unknown": 563,
+    "well-known": 4,
+    "none": 22,
+    "free-hosting": 18,
+    "local": 1,
+    "insecure": 2,
+    "ip": 2
+  }
+}

@@ -164,6 +164,7 @@ export const CAPABILITIES: Record<CapabilityId, Capability> = {
     label: "see classes, rosters and student work",
     privateData: true,
   },
+  "app.own": { id: "app.own", label: "use the app's own service as you" },
   unknown: { id: "unknown", label: "use a permission Bouncer does not recognise" },
 };
 

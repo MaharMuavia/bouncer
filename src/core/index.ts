@@ -2,7 +2,7 @@ export * from "./types";
 export { analyze, analyzeRequest } from "./analyze";
 export { parseOAuthUrl, looksLikeOAuth, sanitizeOAuthUrl } from "./parse";
 export { lookupScope, knownScopeCount } from "./scopes";
-export { classifyDestination, registrableDomain, impersonatedBrand } from "./destination";
+export { classifyDestination, registrableDomain, impersonatedBrand, brandInForeignHost } from "./destination";
 export { CATEGORIES, inferCategoryLexical, categoryById, UNKNOWN_CATEGORY } from "./purpose";
 export { CAPABILITIES } from "./capabilities";
 export { knownClient } from "./clients";

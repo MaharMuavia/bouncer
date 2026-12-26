@@ -52,6 +52,7 @@ export type CapabilityId =
   | "community.join"
   | "community.admin"
   | "education.read"
+  | "app.own"
   | "unknown";
 
 export interface Capability {
@@ -155,6 +156,8 @@ export interface AppCategory {
   confidence: number;
   /** "lexical" (keywords), "embedding" (on-device model) or "none". */
   method: "lexical" | "embedding" | "none";
+  /** For the keyword matcher: how many keyword matches support the category. */
+  hits?: number;
 }
 
 export interface Destination {
